@@ -30,14 +30,16 @@
     #desktop-sidebar.collapsed { width: 72px; }
     #desktop-sidebar.collapsed .sb-text { display: none !important; }
     #desktop-sidebar.collapsed .sb-center { justify-content: center; padding-left: 0; padding-right: 0; }
+    /* Sembunyikan elemen cetak di layar HP/Laptop */
+    .print-only { display: none !important; }
     @media print {
       .no-print { display: none !important; }
       body, html { background: #fff !important; }
       #main-content { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
       .print-only { display: block !important; }
+      .print-only.grid { display: grid !important; }
       .card-box { border: none !important; box-shadow: none !important; padding: 0 !important; }
     }
-    .print-only { display: none; }
     @page { size: A4; margin: 12mm; }
   </style>
 </head>
@@ -162,7 +164,7 @@
       </div>
     </header>
 
-    <!-- KOP CETAK RESMI -->
+    <!-- KOP CETAK RESMI (Hanya tampil saat Print A4) -->
     <div id="print-header" class="print-only mb-4 pb-3 border-b-2 border-slate-800">
       <div class="flex items-center gap-4">
         <img id="print-logo" src="./logo.png" onerror="this.style.display='none'" class="w-16 h-16 object-contain">
@@ -396,7 +398,7 @@
         </div>
       </section>
 
-      <!-- TANDA TANGAN CETAK -->
+      <!-- TANDA TANGAN CETAK (Hanya tampil saat Print A4) -->
       <div class="print-only mt-8 pt-4 grid grid-cols-2 gap-8 text-xs text-center">
         <div>
           <p>Mengetahui,<br>Kepala Madrasah</p>
