@@ -1,4 +1,4 @@
-html_code = r'''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
@@ -26,7 +26,6 @@ html_code = r'''<!DOCTYPE html>
       input, select, textarea { font-size: 13px !important; }
     }
     .hidden { display: none !important; }
-    /* Sidebar collapse */
     #desktop-sidebar { transition: width 0.22s ease; }
     #desktop-sidebar.collapsed { width: 72px; }
     #desktop-sidebar.collapsed .sb-text { display: none !important; }
@@ -63,10 +62,8 @@ html_code = r'''<!DOCTYPE html>
       <p class="text-xs text-slate-500">Pilih tempat mengajar Anda • Offline-First • RDM Kurikulum Merdeka</p>
     </div>
 
-    <!-- Daftar Madrasah -->
     <div id="madrasah-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
 
-    <!-- Form Tambah Madrasah Baru -->
     <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
       <div class="flex items-center justify-between">
         <h2 class="text-xs font-bold text-emerald-800 uppercase tracking-wide">+ Tambah Tempat Mengajar</h2>
@@ -118,28 +115,28 @@ html_code = r'''<!DOCTYPE html>
     </div>
 
     <nav class="flex-1 p-2.5 space-y-1 overflow-y-auto" id="sidebar-nav">
-      <button onclick="switchTab('beranda')" data-tab="beranda" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold bg-emerald-700 text-white sb-center">
+      <button type="button" onclick="switchTab('beranda')" data-tab="beranda" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold bg-emerald-700 text-white sb-center">
         <span>🏠</span><span class="sb-text">Beranda & Alarm</span>
       </button>
-      <button onclick="switchTab('siswa')" data-tab="siswa" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-emerald-100 hover:bg-emerald-700/70 sb-center">
+      <button type="button" onclick="switchTab('siswa')" data-tab="siswa" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-emerald-100 hover:bg-emerald-700/70 sb-center">
         <span>👨‍🎓</span><span class="sb-text">Rombel & EMIS 4.0</span>
       </button>
-      <button onclick="switchTab('absensi')" data-tab="absensi" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-emerald-100 hover:bg-emerald-700/70 sb-center">
+      <button type="button" onclick="switchTab('absensi')" data-tab="absensi" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-emerald-100 hover:bg-emerald-700/70 sb-center">
         <span>✅</span><span class="sb-text">Absensi 1 Ketuk</span>
       </button>
-      <button onclick="switchTab('nilai')" data-tab="nilai" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-emerald-100 hover:bg-emerald-700/70 sb-center">
+      <button type="button" onclick="switchTab('nilai')" data-tab="nilai" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-emerald-100 hover:bg-emerald-700/70 sb-center">
         <span>📊</span><span class="sb-text">Nilai RDM Merdeka</span>
       </button>
-      <button onclick="switchTab('jurnal')" data-tab="jurnal" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-emerald-100 hover:bg-emerald-700/70 sb-center">
+      <button type="button" onclick="switchTab('jurnal')" data-tab="jurnal" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-emerald-100 hover:bg-emerald-700/70 sb-center">
         <span>📘</span><span class="sb-text">Jurnal Mengajar</span>
       </button>
-      <button onclick="switchTab('profil')" data-tab="profil" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-emerald-100 hover:bg-emerald-700/70 sb-center">
+      <button type="button" onclick="switchTab('profil')" data-tab="profil" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-emerald-100 hover:bg-emerald-700/70 sb-center">
         <span>⚙️</span><span class="sb-text">Profil & Backup</span>
       </button>
     </nav>
 
     <div class="p-2.5 border-t border-emerald-700">
-      <button onclick="logoutMadrasah()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold bg-emerald-900 hover:bg-emerald-950 text-emerald-100 sb-center">
+      <button type="button" onclick="logoutMadrasah()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold bg-emerald-900 hover:bg-emerald-950 text-emerald-100 sb-center">
         <span>🚪</span><span class="sb-text">Ganti Madrasah</span>
       </button>
     </div>
@@ -153,19 +150,19 @@ html_code = r'''<!DOCTYPE html>
       <div class="flex items-center gap-2.5 min-w-0">
         <img id="hdr-logo" src="./logo.png" onerror="this.style.display='none'" class="w-8 h-8 md:hidden rounded-lg bg-white p-0.5 object-contain shrink-0">
         <div class="min-w-0">
-          <h1 id="hdr-title" class="text-sm md:text-base font-bold truncate">Beranda</h1>
+          <h1 id="hdr-title" class="text-sm md:text-base font-bold truncate">Beranda & Alarm</h1>
           <p id="hdr-subtitle" class="text-[11px] text-emerald-100 md:text-slate-500 truncate">Asisten Guru</p>
         </div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
-        <button onclick="switchTab('profil')" class="text-xs px-2.5 py-1.5 rounded-lg bg-emerald-800 md:bg-emerald-50 md:text-emerald-800 font-semibold">
+        <button type="button" id="hdr-profil-btn" onclick="switchTab('profil')" class="text-xs px-2.5 py-1.5 rounded-lg bg-emerald-800 md:bg-emerald-50 md:text-emerald-800 font-semibold">
           👤 <span class="hidden sm:inline" id="hdr-guru-short">Profil</span>
         </button>
-        <button onclick="logoutMadrasah()" class="md:hidden text-xs px-2.5 py-1.5 rounded-lg bg-emerald-900 font-semibold">Keluar</button>
+        <button type="button" onclick="logoutMadrasah()" class="md:hidden text-xs px-2.5 py-1.5 rounded-lg bg-emerald-900 font-semibold">Keluar</button>
       </div>
     </header>
 
-    <!-- KOP CETAK RESMI (Hanya tampil saat Print A4/F4) -->
+    <!-- KOP CETAK RESMI -->
     <div id="print-header" class="print-only mb-4 pb-3 border-b-2 border-slate-800">
       <div class="flex items-center gap-4">
         <img id="print-logo" src="./logo.png" onerror="this.style.display='none'" class="w-16 h-16 object-contain">
@@ -187,7 +184,7 @@ html_code = r'''<!DOCTYPE html>
             <h2 class="text-xl font-extrabold" id="dash-sapaan">Assalamu'alaikum, Bapak/Ibu Guru</h2>
             <p class="text-xs text-emerald-100" id="dash-info-guru">NIP/NPK: - • Mapel: -</p>
           </div>
-          <button onclick="testAlarmTTS()" class="shrink-0 bg-white text-emerald-800 hover:bg-emerald-50 font-bold text-xs px-4 py-2.5 rounded-2xl shadow">
+          <button type="button" onclick="testAlarmTTS()" class="shrink-0 bg-white text-emerald-800 hover:bg-emerald-50 font-bold text-xs px-4 py-2.5 rounded-2xl shadow">
             🔔 Tes Alarm Suara (TTS)
           </button>
         </div>
@@ -211,7 +208,6 @@ html_code = r'''<!DOCTYPE html>
           </div>
         </div>
 
-        <!-- Pengingat Jadwal Sederhana -->
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
           <div class="flex items-center justify-between gap-2">
             <h3 class="font-bold text-sm text-emerald-900">Jadwal & Pengingat Mengajar</h3>
@@ -242,10 +238,10 @@ html_code = r'''<!DOCTYPE html>
                 📥 Impor CSV EMIS
                 <input type="file" id="import-emis-csv" accept=".csv" class="hidden" onchange="handleImportEMIS(event)">
               </label>
-              <button onclick="loadSampleEMIS()" class="bg-teal-50 border border-teal-200 text-teal-800 text-xs font-semibold px-3 py-2 rounded-xl">
+              <button type="button" onclick="loadSampleEMIS()" class="bg-teal-50 border border-teal-200 text-teal-800 text-xs font-semibold px-3 py-2 rounded-xl">
                 Muat Data Contoh
               </button>
-              <button onclick="exportSiswaCSV()" class="bg-slate-800 text-white text-xs font-semibold px-3 py-2 rounded-xl">
+              <button type="button" onclick="exportSiswaCSV()" class="bg-slate-800 text-white text-xs font-semibold px-3 py-2 rounded-xl">
                 Ekspor CSV
               </button>
             </div>
@@ -264,7 +260,7 @@ html_code = r'''<!DOCTYPE html>
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm overflow-x-auto card-box">
           <div class="flex items-center justify-between gap-2 mb-3 no-print">
             <select id="filter-rombel-siswa" onchange="renderSiswa()" class="border border-slate-300 rounded-xl px-3 py-1.5 text-xs"></select>
-            <button onclick="window.print()" class="bg-slate-700 text-white text-xs font-semibold px-3 py-1.5 rounded-xl">🖨️ Cetak A4</button>
+            <button type="button" onclick="window.print()" class="bg-slate-700 text-white text-xs font-semibold px-3 py-1.5 rounded-xl">🖨️ Cetak A4</button>
           </div>
           <table class="w-full text-xs text-left border-collapse">
             <thead>
@@ -285,8 +281,8 @@ html_code = r'''<!DOCTYPE html>
             <select id="abs-rombel" onchange="renderAbsensi()" class="border border-slate-300 rounded-xl px-3 py-2 text-xs"></select>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button onclick="markAllHadir()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-2 rounded-xl">✅ Semua Hadir</button>
-            <button onclick="window.print()" class="bg-slate-700 text-white text-xs font-semibold px-3 py-2 rounded-xl">🖨️ Cetak</button>
+            <button type="button" onclick="markAllHadir()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-2 rounded-xl">✅ Semua Hadir</button>
+            <button type="button" onclick="window.print()" class="bg-slate-700 text-white text-xs font-semibold px-3 py-2 rounded-xl">🖨️ Cetak</button>
           </div>
         </div>
 
@@ -302,7 +298,6 @@ html_code = r'''<!DOCTYPE html>
 
       <!-- ===== TAB: NILAI RDM KURIKULUM MERDEKA ===== -->
       <section id="tab-nilai" class="hidden space-y-4">
-        <!-- Master TP/LM & KKTP -->
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3 no-print">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h2 class="font-bold text-sm text-emerald-900">1. Master TP / LM & KKTP (Kurikulum Merdeka)</h2>
@@ -318,7 +313,6 @@ html_code = r'''<!DOCTYPE html>
           <div id="list-tp" class="flex flex-wrap gap-2"></div>
         </div>
 
-        <!-- Tabel Input Nilai RDM (Identitas Terkunci) -->
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3 card-box overflow-x-auto">
           <div class="flex flex-wrap items-center justify-between gap-2 no-print">
             <div>
@@ -327,9 +321,9 @@ html_code = r'''<!DOCTYPE html>
             </div>
             <div class="flex flex-wrap gap-2">
               <select id="nilai-rombel" onchange="renderNilai()" class="border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs"></select>
-              <button onclick="addSumatifCol()" class="bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold px-3 py-1.5 rounded-xl">+ Sumatif</button>
-              <button onclick="exportNilaiCSV()" class="bg-emerald-700 text-white text-xs font-semibold px-3 py-1.5 rounded-xl">CSV RDM</button>
-              <button onclick="window.print()" class="bg-slate-700 text-white text-xs font-semibold px-3 py-1.5 rounded-xl">🖨️ Cetak A4</button>
+              <button type="button" onclick="addSumatifCol()" class="bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold px-3 py-1.5 rounded-xl">+ Sumatif</button>
+              <button type="button" onclick="exportNilaiCSV()" class="bg-emerald-700 text-white text-xs font-semibold px-3 py-1.5 rounded-xl">CSV RDM</button>
+              <button type="button" onclick="window.print()" class="bg-slate-700 text-white text-xs font-semibold px-3 py-1.5 rounded-xl">🖨️ Cetak A4</button>
             </div>
           </div>
 
@@ -361,7 +355,7 @@ html_code = r'''<!DOCTYPE html>
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm card-box space-y-3">
           <div class="flex items-center justify-between no-print">
             <h3 class="font-bold text-sm text-slate-800">Riwayat Jurnal Mengajar</h3>
-            <button onclick="window.print()" class="bg-slate-700 text-white text-xs font-semibold px-3 py-1.5 rounded-xl">🖨️ Cetak A4</button>
+            <button type="button" onclick="window.print()" class="bg-slate-700 text-white text-xs font-semibold px-3 py-1.5 rounded-xl">🖨️ Cetak A4</button>
           </div>
           <div id="list-jurnal" class="space-y-2.5"></div>
         </div>
@@ -370,7 +364,12 @@ html_code = r'''<!DOCTYPE html>
       <!-- ===== TAB: PROFIL GURU & BACKUP ===== -->
       <section id="tab-profil" class="hidden space-y-4">
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
-          <h2 class="font-bold text-sm text-emerald-900">Profil Guru & Identitas Madrasah</h2>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-bold text-sm text-emerald-900">Profil Guru & Identitas Madrasah</h2>
+            <button type="button" onclick="switchTab('beranda')" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold">
+              ← Kembali ke Dashboard
+            </button>
+          </div>
           <form id="form-profil" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div><label class="text-[11px] font-semibold text-slate-500">Nama Lengkap & Gelar</label><input id="p-nama" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2 mt-1"></div>
             <div><label class="text-[11px] font-semibold text-slate-500">NIP / NPK</label><input id="p-nip" type="text" class="w-full border border-slate-300 rounded-xl px-3 py-2 mt-1"></div>
@@ -388,7 +387,7 @@ html_code = r'''<!DOCTYPE html>
           <h2 class="font-bold text-sm text-emerald-900">Backup & Restore Data Madrasah Ini (JSON)</h2>
           <p class="text-xs text-slate-500">Simpan cadangan berkala ke HP/Google Drive agar aman jika ganti perangkat atau hapus cache browser.</p>
           <div class="flex flex-wrap gap-2">
-            <button onclick="backupJSON()" class="bg-emerald-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl">💾 Unduh Backup JSON</button>
+            <button type="button" onclick="backupJSON()" class="bg-emerald-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl">💾 Unduh Backup JSON</button>
             <label class="cursor-pointer bg-slate-800 text-white text-xs font-semibold px-4 py-2.5 rounded-xl">
               📤 Pulihkan Backup JSON
               <input type="file" accept=".json" class="hidden" onchange="restoreJSON(event)">
@@ -397,7 +396,7 @@ html_code = r'''<!DOCTYPE html>
         </div>
       </section>
 
-      <!-- TANDA TANGAN CETAK (Hanya tampil saat Print) -->
+      <!-- TANDA TANGAN CETAK -->
       <div class="print-only mt-8 pt-4 grid grid-cols-2 gap-8 text-xs text-center">
         <div>
           <p>Mengetahui,<br>Kepala Madrasah</p>
@@ -418,11 +417,12 @@ html_code = r'''<!DOCTYPE html>
 
   <!-- BOTTOM NAV MOBILE -->
   <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 flex justify-around py-2 z-30 no-print">
-    <button onclick="switchTab('beranda')" data-mtab="beranda" class="mnav-btn flex flex-col items-center text-[10px] font-semibold text-emerald-700"><span class="text-lg">🏠</span>Beranda</button>
-    <button onclick="switchTab('siswa')" data-mtab="siswa" class="mnav-btn flex flex-col items-center text-[10px] text-slate-500"><span class="text-lg">👨‍🎓</span>EMIS</button>
-    <button onclick="switchTab('absensi')" data-mtab="absensi" class="mnav-btn flex flex-col items-center text-[10px] text-slate-500"><span class="text-lg">✅</span>Absen</button>
-    <button onclick="switchTab('nilai')" data-mtab="nilai" class="mnav-btn flex flex-col items-center text-[10px] text-slate-500"><span class="text-lg">📊</span>Nilai</button>
-    <button onclick="switchTab('jurnal')" data-mtab="jurnal" class="mnav-btn flex flex-col items-center text-[10px] text-slate-500"><span class="text-lg">📘</span>Jurnal</button>
+    <button type="button" onclick="switchTab('beranda')" data-mtab="beranda" class="mnav-btn flex flex-col items-center text-[10px] font-semibold text-emerald-700"><span class="text-lg">🏠</span>Beranda</button>
+    <button type="button" onclick="switchTab('siswa')" data-mtab="siswa" class="mnav-btn flex flex-col items-center text-[10px] text-slate-500"><span class="text-lg">👨‍🎓</span>EMIS</button>
+    <button type="button" onclick="switchTab('absensi')" data-mtab="absensi" class="mnav-btn flex flex-col items-center text-[10px] text-slate-500"><span class="text-lg">✅</span>Absen</button>
+    <button type="button" onclick="switchTab('nilai')" data-mtab="nilai" class="mnav-btn flex flex-col items-center text-[10px] text-slate-500"><span class="text-lg">📊</span>Nilai</button>
+    <button type="button" onclick="switchTab('jurnal')" data-mtab="jurnal" class="mnav-btn flex flex-col items-center text-[10px] text-slate-500"><span class="text-lg">📘</span>Jurnal</button>
+    <button type="button" onclick="switchTab('profil')" data-mtab="profil" class="mnav-btn flex flex-col items-center text-[10px] text-slate-500"><span class="text-lg">⚙️</span>Profil</button>
   </nav>
 </div>
 
@@ -580,9 +580,16 @@ html_code = r'''<!DOCTYPE html>
       const act = b.dataset.mtab === tab;
       b.className = `mnav-btn flex flex-col items-center text-[10px] ${act ? 'font-semibold text-emerald-700' : 'text-slate-500'}`;
     });
+    const hdrProfil = document.getElementById('hdr-profil-btn');
+    if (hdrProfil) {
+      hdrProfil.className = tab === 'profil'
+        ? 'text-xs px-2.5 py-1.5 rounded-lg bg-emerald-900 md:bg-emerald-700 text-white font-semibold ring-2 ring-emerald-300'
+        : 'text-xs px-2.5 py-1.5 rounded-lg bg-emerald-800 md:bg-emerald-50 md:text-emerald-800 font-semibold';
+    }
     if (tab === 'absensi') renderAbsensi();
     if (tab === 'nilai') renderNilai();
     if (tab === 'jurnal') renderJurnal();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function todayStr() {
@@ -627,7 +634,6 @@ html_code = r'''<!DOCTYPE html>
     document.getElementById('ttd-guru-nip').textContent = `NIP/NPK. ${p.nip || '-'}`;
     document.getElementById('ttd-tgl').innerHTML = `Bati-Bati, ${now.toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' })}<br>Guru Mata Pelajaran`;
 
-    // Fill profil form
     document.getElementById('p-nama').value = p.nama || '';
     document.getElementById('p-nip').value = p.nip || '';
     document.getElementById('p-nuptk').value = p.nuptk || '';
@@ -664,7 +670,6 @@ html_code = r'''<!DOCTYPE html>
     }
   }
 
-  // JADWAL
   document.getElementById('form-jadwal').addEventListener('submit', e => {
     e.preventDefault();
     db.jadwal.push({
@@ -680,13 +685,12 @@ html_code = r'''<!DOCTYPE html>
     el.innerHTML = db.jadwal.length ? db.jadwal.map(j => `
       <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
         <div><span class="font-bold text-emerald-700">${j.hari} • ${j.jam}</span> — ${j.mapel}</div>
-        <button onclick="delJadwal(${j.id})" class="text-rose-500 px-2">Hapus</button>
+        <button type="button" onclick="delJadwal(${j.id})" class="text-rose-500 px-2">Hapus</button>
       </div>
     `).join('') : '<p class="text-xs text-slate-400">Belum ada jadwal mengajar.</p>';
   }
   function delJadwal(id) { db.jadwal = db.jadwal.filter(j => j.id !== id); saveDB(); renderJadwal(); }
 
-  // SISWA EMIS 4.0
   function loadSampleEMIS() {
     db.siswa = [
       { id: 's1', nisn: '0145678901', nik: '6301011203140001', nama: 'Ahmad Fauzi', lp: 'L', ttl: 'Tanah Laut, 12-03-2014', kelas: '5A', wali: 'H. Abdullah' },
@@ -738,7 +742,7 @@ html_code = r'''<!DOCTYPE html>
         <td class="p-2">${i+1}</td><td class="p-2">${s.nisn}</td><td class="p-2">${s.nik}</td>
         <td class="p-2 font-semibold">${s.nama}</td><td class="p-2">${s.lp}</td>
         <td class="p-2">${s.kelas}</td><td class="p-2">${s.wali || '-'}</td>
-        <td class="p-2 no-print"><button onclick="delSiswa('${s.id}')" class="text-rose-600 font-semibold">Hapus</button></td>
+        <td class="p-2 no-print"><button type="button" onclick="delSiswa('${s.id}')" class="text-rose-600 font-semibold">Hapus</button></td>
       </tr>
     `).join('') : '<tr><td colspan="8" class="p-4 text-center text-slate-400">Belum ada data murid. Impor CSV EMIS 4.0 atau muat data contoh.</td></tr>';
   }
@@ -749,7 +753,6 @@ html_code = r'''<!DOCTYPE html>
     downloadBlob(csv, 'Data_Murid_EMIS40.csv', 'text/csv');
   }
 
-  // ABSENSI 1 KETUK
   function renderAbsensi() {
     const tgl = document.getElementById('abs-tanggal').value || todayStr();
     const rom = document.getElementById('abs-rombel').value;
@@ -764,7 +767,7 @@ html_code = r'''<!DOCTYPE html>
         <div class="min-w-0"><p class="text-xs font-bold truncate">${s.nama}</p><p class="text-[10px] text-slate-500">${s.kelas} • ${s.nisn}</p></div>
         <div class="flex gap-1 no-print">
           ${['H','I','S','A'].map(k => `
-            <button onclick="setAbs('${tgl}','${s.id}','${k}')" class="w-8 h-8 rounded-lg text-xs font-bold ${st===k ? (k==='H'?'bg-emerald-600 text-white':k==='I'?'bg-amber-500 text-white':k==='S'?'bg-sky-500 text-white':'bg-rose-600 text-white') : 'bg-white border border-slate-300 text-slate-600'}">${k}</button>
+            <button type="button" onclick="setAbs('${tgl}','${s.id}','${k}')" class="w-8 h-8 rounded-lg text-xs font-bold ${st===k ? (k==='H'?'bg-emerald-600 text-white':k==='I'?'bg-amber-500 text-white':k==='S'?'bg-sky-500 text-white':'bg-rose-600 text-white') : 'bg-white border border-slate-300 text-slate-600'}">${k}</button>
           `).join('')}
         </div>
         <span class="print-only text-xs font-bold">${st}</span>
@@ -785,7 +788,6 @@ html_code = r'''<!DOCTYPE html>
     saveDB(); renderAbsensi(); toast('Semua murid ditandai Hadir.');
   }
 
-  // TP / LM & NILAI RDM KURIKULUM MERDEKA
   document.getElementById('form-tp').addEventListener('submit', e => {
     e.preventDefault();
     db.tpList.push({
@@ -800,7 +802,7 @@ html_code = r'''<!DOCTYPE html>
     document.getElementById('list-tp').innerHTML = db.tpList.map(t => `
       <div class="bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-1.5 text-[11px] flex items-center gap-2">
         <span><strong>${t.kode}</strong>: ${t.deskripsi} <span class="text-emerald-700 font-semibold">(KKTP: ${t.kktp})</span></span>
-        <button onclick="delTP('${t.id}')" class="text-rose-600 font-bold">✕</button>
+        <button type="button" onclick="delTP('${t.id}')" class="text-rose-600 font-bold">✕</button>
       </div>
     `).join('');
     document.getElementById('j-tp').innerHTML = `<option value="">Pilih TP / LM terkait...</option>` +
@@ -874,7 +876,6 @@ html_code = r'''<!DOCTYPE html>
     downloadBlob(csv, 'Nilai_RDM_Kurikulum_Merdeka.csv', 'text/csv');
   }
 
-  // JURNAL
   document.getElementById('form-jurnal').addEventListener('submit', e => {
     e.preventDefault();
     const tgl = document.getElementById('j-tgl').value;
@@ -896,7 +897,7 @@ html_code = r'''<!DOCTYPE html>
       <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
         <div class="flex justify-between gap-2 font-bold text-emerald-900">
           <span>Pertemuan ${j.pertemuan} • ${j.hari}, ${j.tgl} (${j.rombel} - ${j.mapel})</span>
-          <button onclick="delJurnal(${j.id})" class="text-rose-500 no-print">Hapus</button>
+          <button type="button" onclick="delJurnal(${j.id})" class="text-rose-500 no-print">Hapus</button>
         </div>
         <p class="text-[11px] text-teal-700 font-semibold">TP/LM: ${j.tp}</p>
         <p class="text-slate-700">${j.materi}</p>
@@ -906,7 +907,6 @@ html_code = r'''<!DOCTYPE html>
   }
   function delJurnal(id) { db.jurnal = db.jurnal.filter(j => j.id !== id); saveDB(); renderJurnal(); renderStats(); }
 
-  // PROFIL & BACKUP
   document.getElementById('form-profil').addEventListener('submit', e => {
     e.preventDefault();
     db.profil.nama = document.getElementById('p-nama').value.trim();
@@ -942,7 +942,6 @@ html_code = r'''<!DOCTYPE html>
     a.download = filename; a.click();
   }
 
-  // Register Service Worker untuk PWA
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
@@ -950,8 +949,4 @@ html_code = r'''<!DOCTYPE html>
   renderLoginList();
 </script>
 </body>
-</html>'''
-
-with open('index.html', 'w', encoding='utf-8') as f:
-    f.write(html_code)
-print("index.html berhasil dibuat:", len(html_code), "bytes")
+</html>
