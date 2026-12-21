@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1e293b" />
+  <meta name="theme-color" content="#047857" />
   <title>Asisten Guru Multi-Madrasah</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,18 +11,61 @@
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <style>
     :root {
-      --bg: #eef2f6;
+      --bg: #f6f4ee;
       --surface: #ffffff;
-      --surface-subtle: #f8fafc;
+      --surface-subtle: #faf9f5;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
-      --brand: #1e293b;       /* Slate gelap elegan */
-      --accent: #4f46e5;      /* Indigo utama */
-      --accent-soft: #eef2ff;
-      --gold: #b45309;        /* Aksen emas hangat */
+      --sidebar-bg: #064e3b;
+      --sidebar-text: #ecfdf5;
+      --sidebar-muted: #a7f3d0;
+      --accent: #047857;
+      --accent-2: #059669;
+      --accent-soft: #ecfdf5;
+      --accent-ring: rgba(4, 120, 87, 0.14);
+      --gold: #b45309;
       --gold-soft: #fef3c7;
-      --shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.12);
+      --shadow: 0 10px 28px -14px rgba(15, 23, 42, 0.16);
+    }
+
+    body[data-theme="slate-indigo"] {
+      --bg: #eef2f6;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --sidebar-bg: #1e293b;
+      --sidebar-text: #f8fafc;
+      --sidebar-muted: #94a3b8;
+      --accent: #4f46e5;
+      --accent-2: #4338ca;
+      --accent-soft: #eef2ff;
+      --accent-ring: rgba(79, 70, 229, 0.14);
+    }
+
+    body[data-theme="marun-emas"] {
+      --bg: #fbf6f2;
+      --surface: #ffffff;
+      --surface-subtle: #fdf8f4;
+      --sidebar-bg: #4c0519;
+      --sidebar-text: #fff1f2;
+      --sidebar-muted: #fecdd3;
+      --accent: #9f1239;
+      --accent-2: #b45309;
+      --accent-soft: #fff1f2;
+      --accent-ring: rgba(159, 18, 57, 0.14);
+    }
+
+    body[data-theme="safir-perak"] {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --sidebar-bg: #0f172a;
+      --sidebar-text: #e2e8f0;
+      --sidebar-muted: #93c5fd;
+      --accent: #0369a1;
+      --accent-2: #0284c7;
+      --accent-soft: #f0f9ff;
+      --accent-ring: rgba(3, 105, 161, 0.14);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -30,293 +73,106 @@
       margin: 0;
       padding: 0;
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      background:
-        radial-gradient(circle at 0% 0%, rgba(79, 70, 229, 0.08), transparent 40%),
-        radial-gradient(circle at 100% 10%, rgba(180, 83, 9, 0.08), transparent 35%),
-        var(--bg);
+      background: var(--bg);
       color: var(--text);
       overflow-x: hidden;
     }
-
     .hidden { display: none !important; }
 
     /* LOGIN */
-    .login-wrap {
-      min-height: 100dvh;
-      display: grid;
-      place-items: center;
-      padding: 18px;
-    }
+    .login-wrap { min-height: 100dvh; display: grid; place-items: center; padding: 18px; }
     .login-card {
-      width: 100%;
-      max-width: 560px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 24px;
-      box-shadow: var(--shadow);
+      width: 100%; max-width: 560px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 22px; padding: 24px; box-shadow: var(--shadow);
     }
-    .brand-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--brand);
-      color: #f8fafc;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-    .madrasah-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 10px;
-      margin: 14px 0 16px;
-    }
+    .madrasah-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 14px 0 16px; }
     .madrasah-item {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      background: var(--surface-subtle);
-      text-align: left;
-      cursor: pointer;
-      transition: all 0.16s ease;
+      border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px;
+      background: var(--surface-subtle); text-align: left; cursor: pointer;
     }
-    .madrasah-item:hover { border-color: #94a3b8; transform: translateY(-1px); }
-    .madrasah-item.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
-    }
+    .madrasah-item.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 3px var(--accent-ring); }
 
     /* SHELL: HP = Bottom Nav | Laptop >= 1024px = Sidebar */
-    .app-shell {
-      display: flex;
-      min-height: 100dvh;
-      width: 100%;
-    }
+    .app-shell { display: flex; min-height: 100dvh; width: 100%; }
     .sidebar, .desktop-only { display: none; }
-    .main-wrap {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      padding-bottom: 84px;
-    }
+    .main-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; padding-bottom: 84px; }
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border); padding: 12px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
     .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .content {
-      padding: 18px;
-      max-width: 1180px;
-      width: 100%;
-      margin: 0 auto;
-    }
+    .content { padding: 18px; max-width: 1220px; width: 100%; margin: 0 auto; }
 
     .bottom-nav {
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      z-index: 30;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      background: var(--surface); border-top: 1px solid var(--border);
       padding-bottom: env(safe-area-inset-bottom);
     }
-    .bnav-btn {
-      border: 0;
-      background: transparent;
-      padding: 10px 4px;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-    }
-    .bnav-btn.active {
-      color: var(--accent);
-      background: var(--accent-soft);
-      font-weight: 700;
-    }
+    .bnav-btn { border: 0; background: transparent; padding: 10px 4px; font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer; }
+    .bnav-btn.active { color: var(--accent); background: var(--accent-soft); font-weight: 700; }
 
     @media (min-width: 1024px) {
       .bottom-nav, .mobile-only { display: none !important; }
       .desktop-only { display: inline-flex; }
       .main-wrap { padding-bottom: 28px; }
       .sidebar {
-        display: flex;
-        flex-direction: column;
-        width: 268px;
-        flex-shrink: 0;
-        background: var(--brand);
-        color: #f8fafc;
-        position: sticky;
-        top: 0;
-        height: 100dvh;
-        transition: width 0.2s ease;
-        z-index: 25;
-        box-shadow: 4px 0 24px rgba(15, 23, 42, 0.08);
+        display: flex; flex-direction: column; width: 268px; flex-shrink: 0;
+        background: var(--sidebar-bg); color: var(--sidebar-text);
+        position: sticky; top: 0; height: 100dvh; transition: width 0.2s ease; z-index: 25;
       }
       .app-shell.sidebar-collapsed .sidebar { width: 76px; }
       .app-shell.sidebar-collapsed .nav-label,
       .app-shell.sidebar-collapsed .sidebar-brand-text { display: none; }
     }
 
-    .sidebar-head {
-      padding: 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .sidebar-nav {
-      padding: 12px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      flex: 1;
-      overflow-y: auto;
-    }
+    .sidebar-head { padding: 16px; border-bottom: 1px solid rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .sidebar-nav { padding: 12px 10px; display: flex; flex-direction: column; gap: 4px; flex: 1; overflow-y: auto; }
     .nav-btn {
-      width: 100%;
-      border: 0;
-      background: transparent;
-      color: #cbd5e1;
-      padding: 11px 12px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13.5px;
-      font-weight: 500;
-      text-align: left;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      width: 100%; border: 0; background: transparent; color: var(--sidebar-muted);
+      padding: 11px 12px; border-radius: 12px; display: flex; align-items: center; gap: 10px;
+      font-size: 13.5px; font-weight: 500; text-align: left; cursor: pointer;
     }
-    .nav-btn:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
-    .nav-btn.active {
-      background: linear-gradient(135deg, #4f46e5, #6366f1);
-      color: #fff;
-      font-weight: 700;
-      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
-    }
-    .sidebar-foot {
-      padding: 12px 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .nav-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
+    .nav-btn.active { background: var(--accent-2); color: #fff; font-weight: 700; }
+    .sidebar-foot { padding: 12px 10px; border-top: 1px solid rgba(255,255,255,0.12); display: flex; flex-direction: column; gap: 6px; }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
-    }
-    .hero-banner {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #312e81 100%);
-      color: #fff;
-      border-radius: 20px;
-      padding: 20px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
-    }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow); }
+    .hero-banner { background: linear-gradient(135deg, var(--sidebar-bg), var(--accent)); color: #fff; border-radius: 20px; padding: 20px; margin-bottom: 14px; box-shadow: var(--shadow); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 14px; }
-    .stat-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 16px;
-      box-shadow: var(--shadow);
-    }
+    .stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow); }
 
     label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
     input, select, textarea {
-      width: 100%;
-      padding: 9.5px 12px;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      font-size: 13.5px;
-      background: var(--surface-subtle);
-      color: var(--text);
-      font-family: inherit;
+      width: 100%; padding: 9.5px 12px; border: 1px solid var(--border); border-radius: 11px;
+      font-size: 13.5px; background: var(--surface-subtle); color: var(--text); font-family: inherit;
     }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-      background: #fff;
-      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
-    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); background: #fff; box-shadow: 0 0 0 3px var(--accent-ring); }
 
     .btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 8.5px 13px;
-      border-radius: 11px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 8.5px 13px; border-radius: 11px; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
     }
-    .sidebar .btn { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.14); color: #f8fafc; }
-    .btn-primary {
-      background: linear-gradient(135deg, #4f46e5, #4338ca);
-      border-color: #4338ca;
-      color: #fff;
-    }
-    .btn-gold {
-      background: var(--gold-soft);
-      border-color: #fcd34d;
-      color: var(--gold);
-    }
+    .sidebar .btn { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.16); color: #fff; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-color: var(--accent); color: #fff; }
+    .btn-gold { background: var(--gold-soft); border-color: #fcd34d; color: var(--gold); }
     .btn-sm { padding: 6px 10px; font-size: 12px; }
 
-    .notice {
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 12.5px;
-      background: var(--accent-soft);
-      color: #3730a3;
-      border: 1px solid #c7d2fe;
-      margin-bottom: 12px;
-    }
+    .notice { padding: 10px 12px; border-radius: 12px; font-size: 12.5px; background: var(--accent-soft); color: var(--text); border: 1px solid var(--border); margin-bottom: 12px; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .chip { padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border); }
 
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     th, td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; white-space: nowrap; }
-    th { background: var(--surface-subtle); font-weight: 700; color: #334155; }
+    th { background: var(--surface-subtle); font-weight: 700; }
 
     .status-group { display: inline-flex; gap: 4px; }
-    .pill {
-      border: 1px solid var(--border);
-      background: #fff;
-      padding: 4px 8px;
-      border-radius: 8px;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .pill { border: 1px solid var(--border); background: #fff; padding: 4px 8px; border-radius: 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
     .pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
     @media print {
@@ -326,14 +182,22 @@
     }
   </style>
 </head>
-<body>
+<body data-theme="emerald-ivory">
 
   <!-- LOGIN MULTI-MADRASAH -->
   <section id="login-screen" class="login-wrap">
     <div class="login-card">
-      <span class="brand-badge">✦ Offline-First PWA</span>
-      <h1 style="margin:10px 0 4px;font-size:22px;font-weight:800;">Asisten Guru Multi-Madrasah</h1>
-      <p style="margin:0;color:var(--muted);font-size:13px;">Data terpisah per tempat mengajar • Dukungan impor EMIS 4.0 (.xlsx & .csv)</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="chip">✦ Offline-First PWA</span>
+        <select id="login-theme" style="width:auto;padding:6px 10px;font-size:12px;">
+          <option value="emerald-ivory">1. Hijau Zamrud & Putih Gading</option>
+          <option value="slate-indigo">2. Slate Elegan & Indigo</option>
+          <option value="marun-emas">3. Marun Hangat & Emas</option>
+          <option value="safir-perak">4. Biru Safir & Perak</option>
+        </select>
+      </div>
+      <h1 style="margin:12px 0 4px;font-size:22px;font-weight:800;">Asisten Guru Multi-Madrasah</h1>
+      <p style="margin:0;color:var(--muted);font-size:13px;">Data terpisah per madrasah • Impor EMIS 4.0 & Template RDM (.xlsx/.csv)</p>
 
       <div id="madrasah-list" class="madrasah-grid"></div>
 
@@ -348,7 +212,7 @@
       <details>
         <summary class="btn btn-sm btn-gold" style="cursor:pointer;">+ Tambah Tempat Mengajar</summary>
         <form id="add-madrasah-form" style="margin-top:10px;display:flex;flex-direction:column;gap:8px;">
-          <input id="new-madrasah-name" type="text" required placeholder="Contoh: MIS Darussalam / MTs Al-Hikmah" />
+          <input id="new-madrasah-name" type="text" required placeholder="Contoh: MIS Darussalam / MA Negeri" />
           <input id="new-madrasah-pin" type="password" inputmode="numeric" placeholder="PIN opsional" />
           <button type="submit" class="btn btn-sm btn-primary">Simpan Madrasah</button>
         </form>
@@ -362,7 +226,7 @@
       <div class="sidebar-head">
         <div class="sidebar-brand-text" style="min-width:0;">
           <div id="sb-madrasah-name" style="font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Madrasah</div>
-          <div id="sb-guru-name" style="font-size:11px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Guru</div>
+          <div id="sb-guru-name" style="font-size:11px;color:var(--sidebar-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Guru</div>
         </div>
         <button type="button" id="btn-toggle-sidebar" class="btn btn-sm" title="Buka/Tutup Sidebar">☰</button>
       </div>
@@ -372,7 +236,7 @@
         <button type="button" class="nav-btn" data-tab="absensi"><span>✅</span><span class="nav-label">Absensi 1 Ketuk</span></button>
         <button type="button" class="nav-btn" data-tab="rdm"><span>📊</span><span class="nav-label">Nilai RDM Merdeka</span></button>
         <button type="button" class="nav-btn" data-tab="jurnal"><span>📓</span><span class="nav-label">Jurnal Mengajar</span></button>
-        <button type="button" class="nav-btn" data-tab="profil"><span>⚙️</span><span class="nav-label">Profil & Backup</span></button>
+        <button type="button" class="nav-btn" data-tab="profil"><span>⚙️</span><span class="nav-label">Profil, Tema & Backup</span></button>
       </nav>
       <div class="sidebar-foot">
         <button type="button" id="btn-switch-madrasah" class="btn btn-sm"><span>⇄</span><span class="nav-label">Ganti Madrasah</span></button>
@@ -399,18 +263,16 @@
         <!-- BERANDA -->
         <section id="tab-dashboard" class="tab-panel">
           <div class="hero-banner">
-            <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:#a5b4fc;font-weight:700;">Workspace Guru</div>
+            <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.06em;opacity:0.85;font-weight:700;">Workspace Guru</div>
             <h2 id="hero-greeting" style="margin:6px 0 4px;font-size:21px;font-weight:800;">Assalamu'alaikum</h2>
-            <p id="hero-meta" style="margin:0;font-size:13px;color:#cbd5e1;">Siap mengelola administrasi mengajar hari ini.</p>
+            <p id="hero-meta" style="margin:0;font-size:13px;opacity:0.9;">Siap mengelola administrasi mengajar hari ini.</p>
           </div>
-
           <div class="stats">
             <div class="stat-box"><div style="font-size:11px;color:var(--muted);">Total Murid</div><div id="stat-murid" style="font-size:24px;font-weight:800;">0</div></div>
-            <div class="stat-box"><div style="font-size:11px;color:var(--muted);">Jumlah Rombel</div><div id="stat-rombel" style="font-size:24px;font-weight:800;">0</div></div>
+            <div class="stat-box"><div style="font-size:11px;color:var(--muted);">Rombel Terbentuk</div><div id="stat-rombel" style="font-size:24px;font-weight:800;">0</div></div>
+            <div class="stat-box"><div style="font-size:11px;color:var(--muted);">Kolom Sumatif</div><div id="stat-sumatif" style="font-size:24px;font-weight:800;">0</div></div>
             <div class="stat-box"><div style="font-size:11px;color:var(--muted);">Jurnal Tercatat</div><div id="stat-jurnal" style="font-size:24px;font-weight:800;">0</div></div>
-            <div class="stat-box"><div style="font-size:11px;color:var(--muted);">TP / LM Aktif</div><div id="stat-tp" style="font-size:24px;font-weight:800;">0</div></div>
           </div>
-
           <div class="card">
             <h3 style="margin:0 0 6px;font-size:15px;">Alarm Suara (TTS) & Pengingat</h3>
             <p style="margin:0 0 12px;font-size:13px;color:var(--muted);">Uji pelafalan pengingat mengajar. Untuk notifikasi saat layar terkunci, tetap gunakan alarm bawaan HP.</p>
@@ -424,7 +286,7 @@
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
               <div>
                 <h2 style="margin:0;font-size:17px;">Rombel & Impor EMIS 4.0</h2>
-                <p style="margin:2px 0 0;font-size:12.5px;color:var(--muted);">Mendukung file Excel ekspor EMIS 4.0 (<code>.xlsx</code> / <code>.xls</code> multi-sheet) maupun <code>.csv</code>.</p>
+                <p style="margin:2px 0 0;font-size:12.5px;color:var(--muted);">1 rombel di file → 1 rombel terbentuk; 2 rombel di file → 2 rombel terbentuk otomatis.</p>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button type="button" id="btn-sample-murid" class="btn btn-sm">Muat Contoh</button>
@@ -433,6 +295,7 @@
             </div>
 
             <div id="emis-status" class="notice hidden"></div>
+            <div id="rombel-chips" class="chips"></div>
 
             <div class="grid-2" style="margin-bottom:14px;">
               <div>
@@ -449,8 +312,12 @@
               <input id="m-nisn" placeholder="NISN" required />
               <input id="m-nama" placeholder="Nama Lengkap" required />
               <select id="m-lp"><option value="L">L</option><option value="P">P</option></select>
-              <input id="m-rombel" placeholder="Kelas / Rombel (mis. Kelas 4 - Kelas 4)" required />
-              <button type="submit" class="btn btn-primary btn-sm">+ Tambah / Perbarui Murid</button>
+              <input id="m-rombel" placeholder="Kelas / Rombel (mis. XI.11)" required />
+              <input id="m-wali" placeholder="Nama Wali (opsional)" />
+              <div style="display:flex;gap:6px;">
+                <button type="submit" id="btn-save-murid" class="btn btn-primary btn-sm">+ Tambah Murid</button>
+                <button type="button" id="btn-cancel-edit-murid" class="btn btn-sm hidden">Batal Edit</button>
+              </div>
             </form>
 
             <div class="table-wrap">
@@ -488,20 +355,50 @@
         <!-- NILAI RDM MERDEKA -->
         <section id="tab-rdm" class="tab-panel hidden">
           <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+              <div>
+                <h2 style="margin:0;font-size:17px;">Impor Template Nilai RDM (.xlsx)</h2>
+                <p style="margin:2px 0 0;font-size:12.5px;color:var(--muted);">Mendukung <strong>Template Nilai Sumatif</strong> (SUM 1–15 + Materi + KKTP) dan <strong>Template SAS</strong> (SAS 1).</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" id="btn-dl-tpl-sumatif" class="btn btn-sm btn-gold">Unduh Tpl Sumatif</button>
+                <button type="button" id="btn-dl-tpl-sas" class="btn btn-sm">Unduh Tpl SAS</button>
+              </div>
+            </div>
+
+            <div id="rdm-status" class="notice hidden"></div>
+
+            <div class="grid-2">
+              <div>
+                <label for="rdm-sumatif-file">Unggah Template Nilai Sumatif (.xlsx)</label>
+                <input id="rdm-sumatif-file" type="file" accept=".xlsx,.xls" />
+              </div>
+              <div>
+                <label for="rdm-sas-file">Unggah Template SAS (.xlsx)</label>
+                <input id="rdm-sas-file" type="file" accept=".xlsx,.xls" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
             <h2 style="margin:0 0 10px;font-size:16px;">Master TP / LM & KKTP</h2>
             <form id="tp-form" class="grid-2" style="margin-bottom:10px;">
-              <input id="tp-kode" placeholder="Kode TP (mis. TP-1)" required />
-              <input id="tp-desc" placeholder="Deskripsi TP / LM" required />
-              <input id="tp-kktp" type="number" min="0" max="100" value="75" placeholder="KKTP" required />
+              <input id="tp-kode" placeholder="Kode (mis. SUM 1)" required />
+              <input id="tp-desc" placeholder="Materi / TP / LM" required />
+              <input id="tp-kktp" type="number" min="0" max="100" value="70" placeholder="KKTP" required />
               <button type="submit" class="btn btn-primary btn-sm">+ Simpan TP/LM</button>
             </form>
-            <div id="tp-list" style="font-size:13px;color:var(--muted);"></div>
+            <div id="tp-list" style="font-size:12.5px;color:var(--muted);"></div>
           </div>
 
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-              <h2 style="margin:0;font-size:16px;">Buku Nilai RDM Kurikulum Merdeka</h2>
-              <div style="display:flex;gap:8px;">
+              <div>
+                <h2 style="margin:0;font-size:16px;">Buku Nilai RDM Kurikulum Merdeka</h2>
+                <div id="rdm-meta" style="font-size:12px;color:var(--muted);">Mapel: -</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <select id="rdm-rombel" style="width:auto;padding:6px 10px;font-size:12px;"></select>
                 <button type="button" id="btn-add-sumatif" class="btn btn-sm">+ Sumatif</button>
                 <button type="button" id="btn-export-rdm" class="btn btn-sm btn-primary">CSV RDM</button>
               </div>
@@ -522,8 +419,8 @@
             <form id="jurnal-form" class="grid-2" style="margin-bottom:14px;">
               <div><label for="j-tgl">Tanggal</label><input id="j-tgl" type="date" required /></div>
               <div><label for="j-hari">Hari (Otomatis)</label><input id="j-hari" readonly /></div>
-              <div><label for="j-rombel">Rombel</label><input id="j-rombel" placeholder="Kelas 4 - Kelas 4" required /></div>
-              <div><label for="j-mapel">Mapel</label><input id="j-mapel" placeholder="Fiqih / Qur'an Hadits" required /></div>
+              <div><label for="j-rombel">Rombel</label><input id="j-rombel" placeholder="XI.11" required /></div>
+              <div><label for="j-mapel">Mapel</label><input id="j-mapel" placeholder="Ilmu Hadis" required /></div>
               <div style="grid-column:1/-1;"><label for="j-materi">Materi & Refleksi</label><textarea id="j-materi" rows="2" required></textarea></div>
               <button type="submit" class="btn btn-primary btn-sm">Simpan Jurnal</button>
             </form>
@@ -531,12 +428,21 @@
           </div>
         </section>
 
-        <!-- PROFIL & BACKUP -->
+        <!-- PROFIL, TEMA & BACKUP -->
         <section id="tab-profil" class="tab-panel hidden">
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
-              <h2 style="margin:0;font-size:17px;">Profil Guru & Backup JSON</h2>
+              <h2 style="margin:0;font-size:17px;">Profil Guru, Tema & Backup JSON</h2>
               <button type="button" class="btn btn-sm" data-tab="dashboard">← Kembali ke Dashboard</button>
+            </div>
+            <div style="margin-bottom:14px;">
+              <label for="profil-theme">Tema Tampilan Aplikasi</label>
+              <select id="profil-theme">
+                <option value="emerald-ivory">1. Hijau Zamrud & Putih Gading</option>
+                <option value="slate-indigo">2. Slate Elegan & Indigo</option>
+                <option value="marun-emas">3. Marun Hangat & Emas</option>
+                <option value="safir-perak">4. Biru Safir & Perak</option>
+              </select>
             </div>
             <form id="profil-form" class="grid-2" style="margin-bottom:14px;">
               <div><label for="p-nama">Nama & Gelar</label><input id="p-nama" /></div>
@@ -567,7 +473,8 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'agmm_v2_state';
+    const STORAGE_KEY = 'agmm_v3_state';
+    const THEME_KEY = 'agmm_v3_theme';
     const HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
 
     const defaultState = () => ({
@@ -576,18 +483,29 @@
         id: 'm-1',
         nama: 'MIS Darussalam',
         pin: '',
-        profil: { nama: 'Ustadz/Ustadzah', mapel: 'Guru Kelas', tapel: '2026/2027', kamad: 'Kepala Madrasah' },
+        profil: { nama: 'Ustadz/Ustadzah', mapel: 'Ilmu Hadis', tapel: '2026/2027', kamad: 'Kepala Madrasah' },
         murid: [],
         absensi: {},
         tp: [],
         sumatifCount: 2,
-        nilai: {},
+        nilai: {}, // { [nisn]: { idSiswa, nis, f, sumatif: {}, sas } }
         jurnal: []
       }]
     });
 
     let state = loadState();
     let selectedLoginId = state.madrasah[0]?.id || null;
+    let editingMuridIdx = null;
+
+    function applyTheme(theme) {
+      const t = theme || 'emerald-ivory';
+      document.body.setAttribute('data-theme', t);
+      localStorage.setItem(THEME_KEY, t);
+      const lt = document.getElementById('login-theme');
+      const pt = document.getElementById('profil-theme');
+      if (lt) lt.value = t;
+      if (pt) pt.value = t;
+    }
 
     function loadState() {
       try {
@@ -600,18 +518,15 @@
     function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
     function getCurrentMadrasah() { return state.madrasah.find(m => m.id === state.activeMadrasahId) || null; }
 
-    function cleanCell(val) {
-      return String(val ?? '').replace(/^'+/, '').trim();
-    }
-
+    function cleanCell(val) { return String(val ?? '').replace(/^'+/, '').trim(); }
     function normalizeGender(val) {
       const s = cleanCell(val).toLowerCase();
-      if (s.startsWith('p') || s.includes('perempuan') || s.includes('wanita')) return 'P';
-      return 'L';
+      return (s.startsWith('p') || s.includes('perempuan') || s.includes('wanita')) ? 'P' : 'L';
     }
+    function normalizeRombelKey(r) { return cleanCell(r).replace(/\s+/g, ' ').toLowerCase(); }
 
-    function setEmisNotice(msg) {
-      const el = document.getElementById('emis-status');
+    function setNotice(id, msg) {
+      const el = document.getElementById(id);
       el.textContent = msg;
       el.classList.remove('hidden');
     }
@@ -623,7 +538,6 @@
         const idx = headers.findIndex(h => candidates.some(c => h.includes(c)));
         return idx >= 0 ? idx : fallbackIdx;
       };
-
       const colNama = findCol(['nama lengkap', 'nama siswa', 'nama'], 1);
       const colNisn = findCol(['nisn'], 2);
       const colNik = findCol(['nik'], 3);
@@ -631,13 +545,13 @@
       const colJk = findCol(['jenis kelamin', 'l/p', 'jk'], 9);
       const colWali = findCol(['nama wali', 'wali'], 17);
 
-      const parsed = [];
+      const out = [];
       for (let i = 1; i < rows.length; i++) {
         const r = rows[i] || [];
         const nama = cleanCell(r[colNama]);
         const nisn = cleanCell(r[colNisn]);
         if (!nama && !nisn) continue;
-        parsed.push({
+        out.push({
           nisn: nisn || `TMP-${i}`,
           nik: cleanCell(r[colNik]),
           nama: nama || 'Tanpa Nama',
@@ -646,24 +560,79 @@
           wali: cleanCell(r[colWali])
         });
       }
-      return parsed;
+      return out;
     }
 
-    function upsertMuridList(m, incoming) {
-      const byKey = new Map(m.murid.map(s => [`${s.nisn}__${s.rombel}`, s]));
+    function upsertMuridByRombel(m, incoming, replaceSameRombels = false) {
+      const incomingRombelKeys = new Set(incoming.map(s => normalizeRombelKey(s.rombel)));
+      let base = m.murid;
+      if (replaceSameRombels && incomingRombelKeys.size > 0) {
+        base = base.filter(s => !incomingRombelKeys.has(normalizeRombelKey(s.rombel)));
+      }
+      const map = new Map(base.map(s => [`${normalizeRombelKey(s.rombel)}__${s.nisn}`, s]));
       let added = 0, updated = 0;
       incoming.forEach(item => {
-        const key = `${item.nisn}__${item.rombel}`;
-        if (byKey.has(key)) {
-          byKey.set(key, { ...byKey.get(key), ...item });
-          updated++;
-        } else {
-          byKey.set(key, item);
-          added++;
-        }
+        const key = `${normalizeRombelKey(item.rombel)}__${item.nisn}`;
+        if (map.has(key)) { map.set(key, { ...map.get(key), ...item }); updated++; }
+        else { map.set(key, item); added++; }
       });
-      m.murid = Array.from(byKey.values());
-      return { added, updated };
+      m.murid = Array.from(map.values());
+      return { added, updated, rombelCount: incomingRombelKeys.size };
+    }
+
+    function parseTemplateRows(rows, sheetName) {
+      let namaKegiatan = sheetName;
+      let materi = '';
+      let kktp = 70;
+      let kelasMapel = '';
+      let headerIdx = -1;
+
+      for (let i = 0; i < Math.min(rows.length, 15); i++) {
+        const row = rows[i] || [];
+        const label = cleanCell(row[0]).toLowerCase();
+        if (label === 'nama' && cleanCell(row[1])) namaKegiatan = cleanCell(row[1]);
+        if (label === 'materi' && cleanCell(row[1])) materi = cleanCell(row[1]);
+        if (label === 'kktp') {
+          const val = Number(cleanCell(row[1]) || cleanCell(row[2]) || 70);
+          if (!Number.isNaN(val) && val > 0) kktp = val;
+        }
+        for (let c = 0; c < row.length; c++) {
+          if (cleanCell(row[c]).toLowerCase().includes('kelas/mapel') && cleanCell(row[c + 1])) {
+            kelasMapel = cleanCell(row[c + 1]);
+          }
+        }
+        const joined = row.map(x => cleanCell(x).toLowerCase()).join('|');
+        if (joined.includes('nisn') && joined.includes('nama') && joined.includes('nilai')) {
+          headerIdx = i;
+          break;
+        }
+      }
+      if (headerIdx < 0) return { namaKegiatan, materi, kktp, kelasMapel, items: [] };
+
+      const headers = rows[headerIdx].map(x => cleanCell(x).toLowerCase());
+      const cId = headers.findIndex(h => h.includes('id siswa'));
+      const cNis = headers.findIndex(h => h === 'nis');
+      const cNisn = headers.findIndex(h => h === 'nisn');
+      const cNama = headers.findIndex(h => h === 'nama' || h.includes('nama'));
+      const cNilai = headers.findIndex(h => h === 'nilai');
+
+      const items = [];
+      for (let i = headerIdx + 1; i < rows.length; i++) {
+        const r = rows[i] || [];
+        const nama = cleanCell(r[cNama >= 0 ? cNama : 4]);
+        const nisn = cleanCell(r[cNisn >= 0 ? cNisn : 3]);
+        if (!nama && !nisn) continue;
+        const rawNilai = cleanCell(r[cNilai >= 0 ? cNilai : 5]);
+        const nilai = rawNilai === '' ? null : Number(rawNilai);
+        items.push({
+          idSiswa: cleanCell(r[cId >= 0 ? cId : 1]),
+          nis: cleanCell(r[cNis >= 0 ? cNis : 2]),
+          nisn,
+          nama,
+          nilai: Number.isNaN(nilai) ? null : nilai
+        });
+      }
+      return { namaKegiatan, materi, kktp, kelasMapel, items };
     }
 
     function setActiveTab(tab) {
@@ -672,12 +641,8 @@
         if (el.dataset.tab) el.classList.toggle('active', el.dataset.tab === tab);
       });
       const titles = {
-        dashboard: 'Beranda',
-        rombel: 'Rombel & EMIS 4.0',
-        absensi: 'Absensi 1 Ketuk',
-        rdm: 'Nilai RDM Merdeka',
-        jurnal: 'Jurnal Mengajar',
-        profil: 'Profil & Backup'
+        dashboard: 'Beranda', rombel: 'Rombel & EMIS 4.0', absensi: 'Absensi 1 Ketuk',
+        rdm: 'Nilai RDM Merdeka', jurnal: 'Jurnal Mengajar', profil: 'Profil, Tema & Backup'
       };
       document.getElementById('hdr-title').textContent = titles[tab] || 'Beranda';
       renderAll();
@@ -693,24 +658,23 @@
           <div style="font-size:11px;color:var(--muted);">${m.pin ? 'Terlindung PIN' : 'Tanpa PIN'}</div>
         </button>
       `).join('');
-      wrap.querySelectorAll('[data-select-m]').forEach(btn => {
-        btn.addEventListener('click', () => { selectedLoginId = btn.dataset.selectM; renderLogin(); });
-      });
+      wrap.querySelectorAll('[data-select-m]').forEach(btn => btn.addEventListener('click', () => { selectedLoginId = btn.dataset.selectM; renderLogin(); }));
     }
 
     function syncAuthView() {
       const m = getCurrentMadrasah();
       document.getElementById('login-screen').classList.toggle('hidden', Boolean(m));
       document.getElementById('app-shell').classList.toggle('hidden', !m);
-      if (!m) renderLogin();
-      else setActiveTab('dashboard');
+      if (!m) renderLogin(); else setActiveTab('dashboard');
     }
 
     function renderAll() {
       const m = getCurrentMadrasah();
       if (!m) return;
-
+      m.nilai = m.nilai || {};
       const rombels = [...new Set(m.murid.map(s => s.rombel).filter(Boolean))];
+      const sCount = m.sumatifCount || 2;
+
       document.getElementById('sb-madrasah-name').textContent = m.nama;
       document.getElementById('sb-guru-name').textContent = m.profil.nama || 'Guru';
       document.getElementById('hdr-subtitle').textContent = `${m.nama} • ${m.profil.tapel || ''}`;
@@ -719,8 +683,13 @@
 
       document.getElementById('stat-murid').textContent = m.murid.length;
       document.getElementById('stat-rombel').textContent = rombels.length;
+      document.getElementById('stat-sumatif').textContent = sCount;
       document.getElementById('stat-jurnal').textContent = m.jurnal.length;
-      document.getElementById('stat-tp').textContent = m.tp.length;
+
+      // Chips rombel
+      document.getElementById('rombel-chips').innerHTML = rombels.length
+        ? rombels.map(r => `<span class="chip">${r} (${m.murid.filter(s => s.rombel === r).length})</span>`).join('')
+        : '';
 
       // Filter rombel EMIS
       const filterRombelSel = document.getElementById('filter-rombel');
@@ -729,7 +698,7 @@
       if (rombels.includes(prevFilter)) filterRombelSel.value = prevFilter;
 
       const shownMurid = filterRombelSel.value ? m.murid.filter(s => s.rombel === filterRombelSel.value) : m.murid;
-      document.getElementById('murid-tbody').innerHTML = shownMurid.map((s) => {
+      document.getElementById('murid-tbody').innerHTML = shownMurid.map(s => {
         const realIdx = m.murid.indexOf(s);
         return `
           <tr>
@@ -738,14 +707,36 @@
             <td>${s.lp}</td>
             <td>${s.rombel}</td>
             <td>${s.wali || '-'}</td>
-            <td><button type="button" class="btn btn-sm" data-del-m="${realIdx}">Hapus</button></td>
+            <td>
+              <div style="display:flex;gap:4px;">
+                <button type="button" class="btn btn-sm btn-gold" data-edit-m="${realIdx}">Edit</button>
+                <button type="button" class="btn btn-sm" data-del-m="${realIdx}">Hapus</button>
+              </div>
+            </td>
           </tr>
         `;
       }).join('') || '<tr><td colspan="6">Belum ada data murid. Unggah file EMIS 4.0 (.xlsx / .csv) di atas.</td></tr>';
 
+      document.querySelectorAll('[data-edit-m]').forEach(b => {
+        b.addEventListener('click', () => {
+          const idx = Number(b.dataset.editM);
+          const s = m.murid[idx];
+          if (!s) return;
+          editingMuridIdx = idx;
+          document.getElementById('m-nisn').value = s.nisn;
+          document.getElementById('m-nama').value = s.nama;
+          document.getElementById('m-lp').value = s.lp || 'L';
+          document.getElementById('m-rombel').value = s.rombel;
+          document.getElementById('m-wali').value = s.wali || '';
+          document.getElementById('btn-save-murid').textContent = 'Simpan Perubahan';
+          document.getElementById('btn-cancel-edit-murid').classList.remove('hidden');
+        });
+      });
+
       document.querySelectorAll('[data-del-m]').forEach(b => {
         b.addEventListener('click', () => {
           m.murid.splice(Number(b.dataset.delM), 1);
+          if (editingMuridIdx === Number(b.dataset.delM)) resetMuridForm();
           saveState();
           renderAll();
         });
@@ -753,81 +744,80 @@
 
       // Absensi
       const absRombelSel = document.getElementById('abs-rombel');
-      const prevAbsRombel = absRombelSel.value;
+      const prevAbs = absRombelSel.value;
       absRombelSel.innerHTML = '<option value="">Semua Rombel</option>' + rombels.map(r => `<option value="${r}">${r}</option>`).join('');
-      if (rombels.includes(prevAbsRombel)) absRombelSel.value = prevAbsRombel;
+      if (rombels.includes(prevAbs)) absRombelSel.value = prevAbs;
 
       const tgl = document.getElementById('abs-tanggal').value || new Date().toISOString().slice(0, 10);
       document.getElementById('abs-tanggal').value = tgl;
       const dayMap = m.absensi[tgl] || {};
       const filteredMurid = absRombelSel.value ? m.murid.filter(s => s.rombel === absRombelSel.value) : m.murid;
-
-      let counts = { H: 0, I: 0, S: 0, A: 0 };
+      const counts = { H: 0, I: 0, S: 0, A: 0 };
       document.getElementById('abs-tbody').innerHTML = filteredMurid.map(s => {
         const st = dayMap[s.nisn] || 'H';
         counts[st] = (counts[st] || 0) + 1;
         return `
           <tr>
             <td>${s.nama} <span style="color:var(--muted);">(${s.rombel})</span></td>
-            <td>
-              <div class="status-group">
-                ${['H', 'I', 'S', 'A'].map(code => `
-                  <button type="button" class="pill ${st === code ? 'active' : ''}" data-abs="${s.nisn}|${code}">${code}</button>
-                `).join('')}
-              </div>
-            </td>
+            <td><div class="status-group">${['H','I','S','A'].map(code => `<button type="button" class="pill ${st===code?'active':''}" data-abs="${s.nisn}|${code}">${code}</button>`).join('')}</div></td>
           </tr>
         `;
       }).join('') || '<tr><td colspan="2">Belum ada murid.</td></tr>';
       document.getElementById('abs-summary').textContent = `H: ${counts.H} | I: ${counts.I} | S: ${counts.S} | A: ${counts.A}`;
+      document.querySelectorAll('[data-abs]').forEach(btn => btn.addEventListener('click', () => {
+        const [nisn, code] = btn.dataset.abs.split('|');
+        m.absensi[tgl] = m.absensi[tgl] || {};
+        m.absensi[tgl][nisn] = code;
+        saveState();
+        renderAll();
+      }));
 
-      document.querySelectorAll('[data-abs]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const [nisn, code] = btn.dataset.abs.split('|');
-          m.absensi[tgl] = m.absensi[tgl] || {};
-          m.absensi[tgl][nisn] = code;
-          saveState();
-          renderAll();
-        });
-      });
-
-      // TP & RDM
+      // TP/LM
       document.getElementById('tp-list').innerHTML = m.tp.length
-        ? m.tp.map(t => `<div>• <strong>${t.kode}</strong>: ${t.desc} (KKTP: ${t.kktp})</div>`).join('')
-        : 'Belum ada TP/LM.';
+        ? m.tp.map(t => `<div style="margin-bottom:4px;">• <strong>${t.kode}</strong> (KKTP ${t.kktp}): ${t.desc}</div>`).join('')
+        : 'Belum ada TP/LM. Akan terisi otomatis saat mengunggah Template Nilai Sumatif.';
 
-      const sCount = m.sumatifCount || 2;
+      // RDM Rombel Filter
+      const rdmRombelSel = document.getElementById('rdm-rombel');
+      const prevRdmR = rdmRombelSel.value;
+      rdmRombelSel.innerHTML = '<option value="">Semua Rombel</option>' + rombels.map(r => `<option value="${r}">${r}</option>`).join('');
+      if (rombels.includes(prevRdmR)) rdmRombelSel.value = prevRdmR;
+
+      const rdmMurid = rdmRombelSel.value ? m.murid.filter(s => s.rombel === rdmRombelSel.value) : m.murid;
       let headHtml = '<tr><th>NISN</th><th>Nama (Terkunci)</th><th>Formatif</th>';
-      for (let i = 1; i <= sCount; i++) headHtml += `<th>Sumatif ${i}</th>`;
-      headHtml += '<th>ASAS</th><th>Nilai Akhir</th></tr>';
+      for (let i = 1; i <= sCount; i++) headHtml += `<th>SUM ${i}</th>`;
+      headHtml += '<th>SAS</th><th>Nilai Akhir</th></tr>';
       document.getElementById('rdm-thead').innerHTML = headHtml;
 
-      document.getElementById('rdm-tbody').innerHTML = m.murid.map(s => {
-        const rec = m.nilai[s.nisn] || { f: 80, sumatif: [], asas: 80 };
-        const f = Number(rec.f ?? 80);
-        const asas = Number(rec.asas ?? 80);
-        const sums = Array.from({ length: sCount }, (_, i) => Number(rec.sumatif?.[i] ?? 80));
-        const akhir = Math.round((f + sums.reduce((a, b) => a + b, 0) / sCount + asas) / 3);
-        let cells = `<td>${s.nisn}</td><td>${s.nama}</td>`;
-        cells += `<td><input type="number" min="0" max="100" value="${f}" data-rdm="${s.nisn}|f" style="width:72px;" /></td>`;
-        sums.forEach((val, i) => { cells += `<td><input type="number" min="0" max="100" value="${val}" data-rdm="${s.nisn}|s|${i}" style="width:72px;" /></td>`; });
-        cells += `<td><input type="number" min="0" max="100" value="${asas}" data-rdm="${s.nisn}|asas" style="width:72px;" /></td>`;
-        cells += `<td><strong>${akhir}</strong></td>`;
-        return `<tr>${cells}</tr>`;
-      }).join('') || '<tr><td colspan="6">Impor murid terlebih dahulu di tab Rombel & EMIS 4.0.</td></tr>';
+      document.getElementById('rdm-tbody').innerHTML = rdmMurid.map(s => {
+        const rec = m.nilai[s.nisn] || { f: 0, sumatif: {}, sas: 0 };
+        const f = Number(rec.f ?? 0);
+        const sas = Number(rec.sas ?? 0);
+        const sumVals = [];
+        for (let i = 1; i <= sCount; i++) sumVals.push(Number(rec.sumatif?.[`SUM ${i}`] ?? rec.sumatif?.[i - 1] ?? 0));
+        const avgSum = sumVals.reduce((a, b) => a + b, 0) / sCount;
+        const akhir = Math.round((f + avgSum + sas) / 3);
 
-      document.querySelectorAll('[data-rdm]').forEach(inp => {
-        inp.addEventListener('change', () => {
-          const [nisn, kind, idx] = inp.dataset.rdm.split('|');
-          m.nilai[nisn] = m.nilai[nisn] || { f: 80, sumatif: [], asas: 80 };
-          const v = Number(inp.value || 0);
-          if (kind === 'f') m.nilai[nisn].f = v;
-          else if (kind === 'asas') m.nilai[nisn].asas = v;
-          else m.nilai[nisn].sumatif[Number(idx)] = v;
-          saveState();
-          renderAll();
+        let row = `<td>${s.nisn}</td><td>${s.nama}</td>`;
+        row += `<td><input type="number" min="0" max="100" value="${f}" data-rdm="${s.nisn}|f" style="width:68px;" /></td>`;
+        sumVals.forEach((val, idx) => {
+          row += `<td><input type="number" min="0" max="100" value="${val}" data-rdm="${s.nisn}|s|SUM ${idx + 1}" style="width:68px;" /></td>`;
         });
-      });
+        row += `<td><input type="number" min="0" max="100" value="${sas}" data-rdm="${s.nisn}|sas" style="width:68px;" /></td>`;
+        row += `<td><strong>${akhir}</strong></td>`;
+        return `<tr>${row}</tr>`;
+      }).join('') || '<tr><td colspan="6">Impor murid atau Template Nilai RDM terlebih dahulu.</td></tr>';
+
+      document.querySelectorAll('[data-rdm]').forEach(inp => inp.addEventListener('change', () => {
+        const [nisn, kind, key] = inp.dataset.rdm.split('|');
+        m.nilai[nisn] = m.nilai[nisn] || { f: 0, sumatif: {}, sas: 0 };
+        const v = Number(inp.value || 0);
+        if (kind === 'f') m.nilai[nisn].f = v;
+        else if (kind === 'sas') m.nilai[nisn].sas = v;
+        else { m.nilai[nisn].sumatif = m.nilai[nisn].sumatif || {}; m.nilai[nisn].sumatif[key] = v; }
+        saveState();
+        renderAll();
+      }));
 
       // Jurnal
       document.getElementById('jurnal-list').innerHTML = m.jurnal.map(j => `
@@ -844,17 +834,25 @@
       document.getElementById('p-kamad').value = m.profil.kamad || '';
     }
 
+    function resetMuridForm() {
+      editingMuridIdx = null;
+      document.getElementById('murid-form').reset();
+      document.getElementById('btn-save-murid').textContent = '+ Tambah Murid';
+      document.getElementById('btn-cancel-edit-murid').classList.add('hidden');
+    }
+
     // Events
     document.querySelectorAll('[data-tab]').forEach(btn => btn.addEventListener('click', () => setActiveTab(btn.dataset.tab)));
     document.getElementById('btn-toggle-sidebar').addEventListener('click', toggleSidebar);
     document.getElementById('btn-topbar-toggle').addEventListener('click', toggleSidebar);
+    document.getElementById('login-theme').addEventListener('change', e => applyTheme(e.target.value));
+    document.getElementById('profil-theme').addEventListener('change', e => applyTheme(e.target.value));
 
     document.getElementById('login-form').addEventListener('submit', e => {
       e.preventDefault();
       const m = state.madrasah.find(x => x.id === selectedLoginId);
       if (!m) return;
-      const pin = document.getElementById('login-pin').value;
-      if (m.pin && m.pin !== pin) return alert('PIN madrasah salah.');
+      if (m.pin && m.pin !== document.getElementById('login-pin').value) return alert('PIN madrasah salah.');
       state.activeMadrasahId = m.id;
       saveState();
       syncAuthView();
@@ -876,72 +874,65 @@
     document.getElementById('btn-logout').addEventListener('click', () => { state.activeMadrasahId = null; saveState(); syncAuthView(); });
     document.getElementById('btn-switch-madrasah').addEventListener('click', () => { state.activeMadrasahId = null; saveState(); syncAuthView(); });
 
+    // Impor EMIS 4.0 (.xlsx/.csv) -> 1 rombel = 1 rombel, 2 rombel = 2 rombel
     document.getElementById('emis-file').addEventListener('change', e => {
       const file = e.target.files?.[0];
       if (!file) return;
       const m = getCurrentMadrasah();
       const ext = file.name.split('.').pop()?.toLowerCase();
-
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          let allParsed = [];
-          let sheetCount = 0;
-
-          if (ext === 'csv') {
-            const wb = XLSX.read(String(reader.result), { type: 'string' });
-            wb.SheetNames.forEach(name => {
-              sheetCount++;
-              const rows = XLSX.utils.sheet_to_json(wb.Sheets[name], { header: 1, defval: '' });
-              allParsed.push(...mapEmisRows(rows, name));
-            });
-          } else {
-            const wb = XLSX.read(new Uint8Array(reader.result), { type: 'array' });
-            wb.SheetNames.forEach(name => {
-              sheetCount++;
-              const rows = XLSX.utils.sheet_to_json(wb.Sheets[name], { header: 1, defval: '' });
-              allParsed.push(...mapEmisRows(rows, name));
-            });
-          }
-
-          const { added, updated } = upsertMuridList(m, allParsed);
+          const wb = ext === 'csv'
+            ? XLSX.read(String(reader.result), { type: 'string' })
+            : XLSX.read(new Uint8Array(reader.result), { type: 'array' });
+          let parsed = [];
+          wb.SheetNames.forEach(name => {
+            const rows = XLSX.utils.sheet_to_json(wb.Sheets[name], { header: 1, defval: '' });
+            parsed.push(...mapEmisRows(rows, name));
+          });
+          const res = upsertMuridByRombel(m, parsed, true);
           saveState();
           renderAll();
-          setEmisNotice(`Berhasil memproses ${sheetCount} sheet (${allParsed.length} baris murid): +${added} baru, ${updated} diperbarui.`);
+          setNotice('emis-status', `Impor selesai: ${res.rombelCount} rombel terdeteksi (${parsed.length} murid, +${res.added} baru, ${res.updated} diperbarui).`);
         } catch (err) {
-          setEmisNotice('Gagal membaca file EMIS 4.0: ' + (err?.message || 'format tidak dikenali.'));
+          setNotice('emis-status', 'Gagal mengimpor EMIS: ' + (err?.message || 'format tidak sesuai.'));
         }
       };
-
-      if (ext === 'csv') reader.readAsText(file);
-      else reader.readAsArrayBuffer(file);
+      if (ext === 'csv') reader.readAsText(file); else reader.readAsArrayBuffer(file);
       e.target.value = '';
     });
 
     document.getElementById('filter-rombel').addEventListener('change', renderAll);
+    document.getElementById('btn-cancel-edit-murid').addEventListener('click', resetMuridForm);
 
     document.getElementById('murid-form').addEventListener('submit', e => {
       e.preventDefault();
       const m = getCurrentMadrasah();
-      upsertMuridList(m, [{
+      const item = {
         nisn: cleanCell(document.getElementById('m-nisn').value),
         nama: cleanCell(document.getElementById('m-nama').value),
         lp: document.getElementById('m-lp').value,
         rombel: cleanCell(document.getElementById('m-rombel').value),
-        nik: '',
-        wali: ''
-      }]);
+        wali: cleanCell(document.getElementById('m-wali').value),
+        nik: ''
+      };
+      if (editingMuridIdx !== null && m.murid[editingMuridIdx]) {
+        m.murid[editingMuridIdx] = { ...m.murid[editingMuridIdx], ...item };
+      } else {
+        upsertMuridByRombel(m, [item], false);
+      }
+      resetMuridForm();
       saveState();
-      e.target.reset();
       renderAll();
     });
 
     document.getElementById('btn-sample-murid').addEventListener('click', () => {
       const m = getCurrentMadrasah();
-      upsertMuridList(m, [
-        { nisn: '3163463686', nama: 'MUHAMMAD SIDDIQ AL FATHONI', lp: 'L', rombel: 'Kelas 4 - kelas 4', nik: '', wali: 'HASANUDDIN' },
-        { nisn: '3167530408', nama: 'NUR AZKIYA', lp: 'P', rombel: 'Kelas 4 - Kelas 4', nik: '', wali: 'SUPIAN' }
-      ]);
+      upsertMuridByRombel(m, [
+        { nisn: '3098718639', nama: 'AHMAD FEBRIANNOR', lp: 'L', rombel: 'XI.11', wali: '', nik: '' },
+        { nisn: '3108011930', nama: "AHMAD NU`MAN", lp: 'L', rombel: 'XI.11', wali: '', nik: '' }
+      ], false);
       saveState();
       renderAll();
     });
@@ -949,12 +940,137 @@
     document.getElementById('btn-export-emis').addEventListener('click', () => {
       const m = getCurrentMadrasah();
       const rows = ['NISN,NIK,Nama Lengkap,L/P,Kelas/Rombel,Nama Wali'];
-      m.murid.forEach(s => rows.push(`"${s.nisn}","${s.nik || ''}","${s.nama}","${s.lp}","${s.rombel}","${s.wali || ''}"`));
-      downloadFile(rows.join('\n'), 'emis_4_0_terimport.csv', 'text/csv;charset=utf-8;');
+      m.murid.forEach(s => rows.push(`"${s.nisn}","${s.nik||''}","${s.nama}","${s.lp}","${s.rombel}","${s.wali||''}"`));
+      downloadFile(rows.join('\n'), 'emis_4_0.csv', 'text/csv;charset=utf-8;');
     });
+
+    // Impor Template Nilai Sumatif RDM (.xlsx)
+    document.getElementById('rdm-sumatif-file').addEventListener('change', e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const m = getCurrentMadrasah();
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const wb = XLSX.read(new Uint8Array(reader.result), { type: 'array' });
+          let maxSum = m.sumatifCount || 2;
+          let mapelInfo = '';
+          let totalNilai = 0;
+          const rombelFromFile = file.name.match(/-(XI\.[^-.]+|X\.[^-.]+|XII\.[^-.]+)-/i)?.[1] || 'XI.11';
+
+          wb.SheetNames.forEach((sheetName, idx) => {
+            const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, defval: '' });
+            const parsed = parseTemplateRows(rows, sheetName);
+            if (parsed.kelasMapel) mapelInfo = parsed.kelasMapel;
+            const sumMatch = parsed.namaKegiatan.match(/(\d+)/);
+            const sumIdx = sumMatch ? Number(sumMatch[1]) : (idx + 1);
+            if (parsed.items.length > 0) {
+              maxSum = Math.max(maxSum, sumIdx);
+              if (parsed.materi) {
+                const exists = m.tp.some(t => t.kode === parsed.namaKegiatan);
+                if (!exists) m.tp.push({ kode: parsed.namaKegiatan, desc: parsed.materi, kktp: parsed.kktp });
+              }
+              upsertMuridByRombel(m, parsed.items.map(it => ({
+                nisn: it.nisn || `TMP-${it.nis}`,
+                nama: it.nama,
+                lp: 'L',
+                rombel: parsed.kelasMapel ? parsed.kelasMapel.split('/')[0] : rombelFromFile,
+                wali: '',
+                nik: it.nis
+              })), false);
+
+              parsed.items.forEach(it => {
+                if (!it.nisn || it.nilai === null) return;
+                m.nilai[it.nisn] = m.nilai[it.nisn] || { f: 0, sumatif: {}, sas: 0 };
+                m.nilai[it.nisn].idSiswa = it.idSiswa;
+                m.nilai[it.nisn].nis = it.nis;
+                m.nilai[it.nisn].sumatif = m.nilai[it.nisn].sumatif || {};
+                m.nilai[it.nisn].sumatif[`SUM ${sumIdx}`] = it.nilai;
+                totalNilai++;
+              });
+            }
+          });
+          m.sumatifCount = maxSum;
+          if (mapelInfo) document.getElementById('rdm-meta').textContent = `Kelas/Mapel: ${mapelInfo}`;
+          saveState();
+          renderAll();
+          setNotice('rdm-status', `Template Sumatif terimpor: ${wb.SheetNames.length} sheet diperiksa, ${totalNilai} nilai tersimpan (SUM 1–${maxSum}).`);
+        } catch (err) {
+          setNotice('rdm-status', 'Gagal membaca Template Sumatif: ' + (err?.message || 'error'));
+        }
+      };
+      reader.readAsArrayBuffer(file);
+      e.target.value = '';
+    });
+
+    // Impor Template SAS RDM (.xlsx)
+    document.getElementById('rdm-sas-file').addEventListener('change', e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const m = getCurrentMadrasah();
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const wb = XLSX.read(new Uint8Array(reader.result), { type: 'array' });
+          let count = 0;
+          let mapelInfo = '';
+          wb.SheetNames.forEach(sheetName => {
+            const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, defval: '' });
+            const parsed = parseTemplateRows(rows, sheetName);
+            if (parsed.kelasMapel) mapelInfo = parsed.kelasMapel;
+            parsed.items.forEach(it => {
+              if (!it.nisn || it.nilai === null) return;
+              m.nilai[it.nisn] = m.nilai[it.nisn] || { f: 0, sumatif: {}, sas: 0 };
+              m.nilai[it.nisn].idSiswa = it.idSiswa;
+              m.nilai[it.nisn].nis = it.nis;
+              m.nilai[it.nisn].sas = it.nilai;
+              count++;
+            });
+          });
+          if (mapelInfo) document.getElementById('rdm-meta').textContent = `Kelas/Mapel: ${mapelInfo}`;
+          saveState();
+          renderAll();
+          setNotice('rdm-status', `Template SAS terimpor: ${count} nilai SAS tersimpan.`);
+        } catch (err) {
+          setNotice('rdm-status', 'Gagal membaca Template SAS: ' + (err?.message || 'error'));
+        }
+      };
+      reader.readAsArrayBuffer(file);
+      e.target.value = '';
+    });
+
+    // Unduh Template RDM kompatibel
+    function downloadRdmTemplate(type) {
+      const m = getCurrentMadrasah();
+      const wb = XLSX.utils.book_new();
+      const sheetNames = type === 'sas' ? ['SAS 1'] : ['SUM 1', 'SUM 2'];
+      sheetNames.forEach((name, idx) => {
+        const aoa = [
+          [type === 'sas' ? 'Template SAS' : 'Template Nilai Sumatif', '', '', '', '', ''],
+          ['Nama', name, '', 'Kelas/Mapel:', m.profil.mapel ? `XI.11/${m.profil.mapel}` : 'XI.11/Ilmu Hadis', ''],
+          ['Materi', m.tp[idx]?.desc || '', '', '', '', ''],
+          ['', '', '', '', '', ''],
+          ['KKTP', '', m.tp[idx]?.kktp || 70, '', '', ''],
+          ['No', 'ID Siswa', 'NIS', 'Nisn', 'Nama', 'Nilai']
+        ];
+        m.murid.forEach((s, i) => {
+          const rec = m.nilai[s.nisn] || {};
+          const val = type === 'sas' ? (rec.sas ?? '') : (rec.sumatif?.[name] ?? '');
+          aoa.push([i + 1, rec.idSiswa || '', rec.nis || '', s.nisn, s.nama, val]);
+        });
+        const ws = XLSX.utils.aoa_to_sheet(aoa);
+        XLSX.utils.book_append_sheet(wb, ws, name);
+      });
+      XLSX.writeFile(wb, type === 'sas' ? 'Template_SAS_RDM.xlsx' : 'Template_Nilai_Sumatif_RDM.xlsx');
+    }
+
+    document.getElementById('btn-dl-tpl-sumatif').addEventListener('click', () => downloadRdmTemplate('sumatif'));
+    document.getElementById('btn-dl-tpl-sas').addEventListener('click', () => downloadRdmTemplate('sas'));
 
     document.getElementById('abs-rombel').addEventListener('change', renderAll);
     document.getElementById('abs-tanggal').addEventListener('change', renderAll);
+    document.getElementById('rdm-rombel').addEventListener('change', renderAll);
+
     document.getElementById('btn-semua-hadir').addEventListener('click', () => {
       const m = getCurrentMadrasah();
       const tgl = document.getElementById('abs-tanggal').value;
@@ -967,7 +1083,7 @@
     document.getElementById('tp-form').addEventListener('submit', e => {
       e.preventDefault();
       const m = getCurrentMadrasah();
-      m.tp.push({ kode: document.getElementById('tp-kode').value.trim(), desc: document.getElementById('tp-desc').value.trim(), kktp: Number(document.getElementById('tp-kktp').value || 75) });
+      m.tp.push({ kode: document.getElementById('tp-kode').value.trim(), desc: document.getElementById('tp-desc').value.trim(), kktp: Number(document.getElementById('tp-kktp').value || 70) });
       saveState();
       e.target.reset();
       renderAll();
@@ -982,10 +1098,13 @@
 
     document.getElementById('btn-export-rdm').addEventListener('click', () => {
       const m = getCurrentMadrasah();
-      const rows = ['NISN,Nama,Formatif,ASAS'];
+      const sCount = m.sumatifCount || 2;
+      const head = ['NISN', 'Nama', 'Formatif', ...Array.from({ length: sCount }, (_, i) => `SUM ${i + 1}`), 'SAS'];
+      const rows = [head.join(',')];
       m.murid.forEach(s => {
-        const rec = m.nilai[s.nisn] || { f: 80, asas: 80 };
-        rows.push(`"${s.nisn}","${s.nama}",${rec.f ?? 80},${rec.asas ?? 80}`);
+        const rec = m.nilai[s.nisn] || { f: 0, sumatif: {}, sas: 0 };
+        const sums = Array.from({ length: sCount }, (_, i) => Number(rec.sumatif?.[`SUM ${i + 1}`] ?? 0));
+        rows.push(`"${s.nisn}","${s.nama}",${Number(rec.f ?? 0)},${sums.join(',')},${Number(rec.sas ?? 0)}`);
       });
       downloadFile(rows.join('\n'), 'nilai_rdm.csv', 'text/csv;charset=utf-8;');
     });
@@ -1043,6 +1162,7 @@
       URL.revokeObjectURL(url);
     }
 
+    applyTheme(localStorage.getItem(THEME_KEY) || 'emerald-ivory');
     syncAuthView();
   </script>
 </body>
