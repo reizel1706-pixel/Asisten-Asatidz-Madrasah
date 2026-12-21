@@ -1,0 +1,957 @@
+html_code = r'''<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Asisten Guru Multi-Madrasah</title>
+  <meta name="theme-color" content="#047857">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./logo.png" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; max-width: 100vw;
+      overflow-x: hidden; font-family: 'Inter', sans-serif;
+      background-color: #f0fdf4; color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+    input, select, textarea, button { max-width: 100%; min-width: 0; }
+    input, select, textarea { font-size: 16px !important; }
+    @media (min-width: 768px) {
+      input, select, textarea { font-size: 13px !important; }
+    }
+    .hidden { display: none !important; }
+    /* Sidebar collapse */
+    #desktop-sidebar { transition: width 0.22s ease; }
+    #desktop-sidebar.collapsed { width: 72px; }
+    #desktop-sidebar.collapsed .sb-text { display: none !important; }
+    #desktop-sidebar.collapsed .sb-center { justify-content: center; padding-left: 0; padding-right: 0; }
+    @media print {
+      .no-print { display: none !important; }
+      body, html { background: #fff !important; }
+      #main-content { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
+      .print-only { display: block !important; }
+      .card-box { border: none !important; box-shadow: none !important; padding: 0 !important; }
+    }
+    .print-only { display: none; }
+    @page { size: A4; margin: 12mm; }
+  </style>
+</head>
+<body>
+
+<!-- ==================== TOAST ==================== -->
+<div id="toast" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[100] w-[92%] max-w-md no-print">
+  <div id="toast-box" class="rounded-2xl px-4 py-3 text-xs font-semibold shadow-xl flex items-center gap-2.5 bg-emerald-800 text-white border border-emerald-600">
+    <span id="toast-icon">✅</span>
+    <span id="toast-msg" class="flex-1"></span>
+  </div>
+</div>
+
+<!-- ==================== HALAMAN LOGIN MULTI-MADRASAH ==================== -->
+<div id="view-login" class="min-h-[100dvh] flex flex-col items-center justify-center p-4 bg-gradient-to-br from-emerald-50 via-white to-teal-50">
+  <div class="w-full max-w-lg space-y-5">
+    <div class="text-center space-y-2">
+      <img src="./logo.png" onerror="this.style.display='none'; document.getElementById('login-logo-fallback').classList.remove('hidden');"
+           alt="Logo Madrasah" class="w-20 h-20 mx-auto object-contain rounded-2xl bg-white p-1.5 shadow border border-emerald-100">
+      <div id="login-logo-fallback" class="hidden w-20 h-20 mx-auto rounded-2xl bg-emerald-700 text-white flex items-center justify-center text-3xl shadow">🏫</div>
+      <h1 class="text-2xl font-extrabold text-emerald-900 tracking-tight">Asisten Guru</h1>
+      <p class="text-xs text-slate-500">Pilih tempat mengajar Anda • Offline-First • RDM Kurikulum Merdeka</p>
+    </div>
+
+    <!-- Daftar Madrasah -->
+    <div id="madrasah-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+    <!-- Form Tambah Madrasah Baru -->
+    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xs font-bold text-emerald-800 uppercase tracking-wide">+ Tambah Tempat Mengajar</h2>
+      </div>
+      <form id="form-add-madrasah" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <input id="new-madrasah-nama" type="text" required placeholder="Nama Madrasah" class="sm:col-span-2 border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+        <input id="new-madrasah-pin" type="password" inputmode="numeric" placeholder="PIN (opsional)" class="border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+        <button type="submit" class="sm:col-span-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl text-xs shadow">
+          Simpan Madrasah Baru
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PIN LOGIN -->
+<div id="modal-pin" class="hidden fixed inset-0 bg-slate-950/50 backdrop-blur-[1px] z-50 flex items-center justify-center p-4">
+  <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl space-y-4">
+    <div class="text-center">
+      <h3 id="pin-madrasah-title" class="font-bold text-base text-slate-900">Masuk</h3>
+      <p class="text-xs text-slate-500">Masukkan PIN untuk membuka ruang kerja guru</p>
+    </div>
+    <form id="form-pin-login" class="space-y-3">
+      <input type="password" id="pin-input" inputmode="numeric" placeholder="PIN (default: 1234)" class="w-full text-center tracking-widest border border-slate-300 rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="closePinModal()" class="py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-600">Batal</button>
+        <button type="submit" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Masuk</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== APLIKASI UTAMA ==================== -->
+<div id="view-app" class="hidden min-h-[100dvh] flex bg-slate-50">
+
+  <!-- SIDEBAR DESKTOP / TABLET (Buka-Tutup) -->
+  <aside id="desktop-sidebar" class="hidden md:flex flex-col w-64 shrink-0 bg-emerald-800 text-white sticky top-0 h-screen z-30 shadow-lg no-print">
+    <div class="p-3.5 border-b border-emerald-700 flex items-center justify-between gap-2 sb-center">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img id="sb-logo" src="./logo.png" onerror="this.style.display='none'" class="w-9 h-9 rounded-xl bg-white p-0.5 object-contain shrink-0">
+        <div class="sb-text min-w-0">
+          <p id="sb-madrasah" class="text-xs font-bold truncate leading-tight">Madrasah</p>
+          <p class="text-[10px] text-emerald-200 truncate">Asisten Guru • RDM</p>
+        </div>
+      </div>
+      <button type="button" onclick="toggleSidebar()" title="Buka/Tutup Sidebar" class="p-1.5 rounded-lg hover:bg-emerald-700 text-emerald-100 shrink-0">
+        <span id="sb-toggle-icon">◀</span>
+      </button>
+    </div>
+
+    <nav class="flex-1 p-2.5 space-y-1 overflow-y-auto" id="sidebar-nav">
+      <button onclick="switchTab('beranda')" data-tab="beranda" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold bg-emerald-700 text-white sb-center">
+        <span>🏠</span><span class="sb-text">Beranda & Alarm</span>
+      </button>
+      <button onclick="switchTab('siswa')" data-tab="siswa" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-emerald-100 hover:bg-emerald-700/70 sb-center">
+        <span>👨‍🎓</span><span class="sb-text">Rombel & EMIS 4.0</span>
+      </button>
+      <button onclick="switchTab('absensi')" data-tab="absensi" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-emerald-100 hover:bg-emerald-700/70 sb-center">
+        <span>✅</span><span class="sb-text">Absensi 1 Ketuk</span>
+      </button>
+      <button onclick="switchTab('nilai')" data-tab="nilai" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-emerald-100 hover:bg-emerald-700/70 sb-center">
+        <span>📊</span><span class="sb-text">Nilai RDM Merdeka</span>
+      </button>
+      <button onclick="switchTab('jurnal')" data-tab="jurnal" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-emerald-100 hover:bg-emerald-700/70 sb-center">
+        <span>📘</span><span class="sb-text">Jurnal Mengajar</span>
+      </button>
+      <button onclick="switchTab('profil')" data-tab="profil" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-emerald-100 hover:bg-emerald-700/70 sb-center">
+        <span>⚙️</span><span class="sb-text">Profil & Backup</span>
+      </button>
+    </nav>
+
+    <div class="p-2.5 border-t border-emerald-700">
+      <button onclick="logoutMadrasah()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold bg-emerald-900 hover:bg-emerald-950 text-emerald-100 sb-center">
+        <span>🚪</span><span class="sb-text">Ganti Madrasah</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- KONTEN UTAMA -->
+  <div id="main-content" class="flex-1 min-w-0 flex flex-col pb-20 md:pb-6">
+
+    <!-- HEADER MOBILE & DESKTOP -->
+    <header class="bg-emerald-700 md:bg-white md:border-b md:border-slate-200 text-white md:text-slate-800 px-4 py-3 sticky top-0 z-20 flex items-center justify-between gap-2 no-print shadow-sm md:shadow-none">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img id="hdr-logo" src="./logo.png" onerror="this.style.display='none'" class="w-8 h-8 md:hidden rounded-lg bg-white p-0.5 object-contain shrink-0">
+        <div class="min-w-0">
+          <h1 id="hdr-title" class="text-sm md:text-base font-bold truncate">Beranda</h1>
+          <p id="hdr-subtitle" class="text-[11px] text-emerald-100 md:text-slate-500 truncate">Asisten Guru</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="switchTab('profil')" class="text-xs px-2.5 py-1.5 rounded-lg bg-emerald-800 md:bg-emerald-50 md:text-emerald-800 font-semibold">
+          👤 <span class="hidden sm:inline" id="hdr-guru-short">Profil</span>
+        </button>
+        <button onclick="logoutMadrasah()" class="md:hidden text-xs px-2.5 py-1.5 rounded-lg bg-emerald-900 font-semibold">Keluar</button>
+      </div>
+    </header>
+
+    <!-- KOP CETAK RESMI (Hanya tampil saat Print A4/F4) -->
+    <div id="print-header" class="print-only mb-4 pb-3 border-b-2 border-slate-800">
+      <div class="flex items-center gap-4">
+        <img id="print-logo" src="./logo.png" onerror="this.style.display='none'" class="w-16 h-16 object-contain">
+        <div class="flex-1 text-center">
+          <h2 id="print-madrasah" class="text-lg font-bold uppercase tracking-wide">NAMA MADRASAH</h2>
+          <p id="print-alamat" class="text-xs text-slate-600">Laporan Administrasi Guru • Kurikulum Merdeka</p>
+          <p id="print-ta" class="text-xs font-semibold mt-0.5">Tahun Pelajaran -</p>
+        </div>
+      </div>
+    </div>
+
+    <main class="p-4 md:p-6 max-w-6xl w-full mx-auto space-y-5">
+
+      <!-- ===== TAB: BERANDA & ALARM ===== -->
+      <section id="tab-beranda" class="space-y-4">
+        <div class="bg-gradient-to-br from-emerald-700 to-teal-700 text-white rounded-3xl p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <p class="text-xs text-emerald-100" id="dash-tanggal">Hari ini</p>
+            <h2 class="text-xl font-extrabold" id="dash-sapaan">Assalamu'alaikum, Bapak/Ibu Guru</h2>
+            <p class="text-xs text-emerald-100" id="dash-info-guru">NIP/NPK: - • Mapel: -</p>
+          </div>
+          <button onclick="testAlarmTTS()" class="shrink-0 bg-white text-emerald-800 hover:bg-emerald-50 font-bold text-xs px-4 py-2.5 rounded-2xl shadow">
+            🔔 Tes Alarm Suara (TTS)
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <p class="text-[11px] text-slate-500">Total Murid</p>
+            <p id="stat-murid" class="text-2xl font-extrabold text-emerald-700">0</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <p class="text-[11px] text-slate-500">Jumlah Rombel</p>
+            <p id="stat-rombel" class="text-2xl font-extrabold text-slate-800">0</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <p class="text-[11px] text-slate-500">TP / LM Aktif</p>
+            <p id="stat-tp" class="text-2xl font-extrabold text-teal-700">0</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <p class="text-[11px] text-slate-500">Jurnal Tersimpan</p>
+            <p id="stat-jurnal" class="text-2xl font-extrabold text-amber-600">0</p>
+          </div>
+        </div>
+
+        <!-- Pengingat Jadwal Sederhana -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-bold text-sm text-emerald-900">Jadwal & Pengingat Mengajar</h3>
+            <span class="text-[11px] text-slate-400">Tersimpan lokal</span>
+          </div>
+          <form id="form-jadwal" class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+            <select id="jdw-hari" class="border border-slate-300 rounded-xl px-3 py-2">
+              <option>Senin</option><option>Selasa</option><option>Rabu</option><option>Kamis</option><option>Jumat</option><option>Sabtu</option>
+            </select>
+            <input id="jdw-jam" type="time" required class="border border-slate-300 rounded-xl px-3 py-2">
+            <input id="jdw-mapel" type="text" required placeholder="Kelas & Mapel (mis: 5A Fiqih)" class="border border-slate-300 rounded-xl px-3 py-2">
+            <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl py-2 text-xs">+ Tambah</button>
+          </form>
+          <div id="list-jadwal" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- ===== TAB: ROMBEL & EMIS 4.0 ===== -->
+      <section id="tab-siswa" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3 no-print">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-bold text-sm text-emerald-900">Data Murid (Format EMIS 4.0)</h2>
+              <p class="text-[11px] text-slate-500">Kolom CSV: <code>NISN,NIK,Nama Lengkap,L/P,Tempat/Tgl Lahir,Kelas/Rombel,Nama Wali</code></p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <label class="cursor-pointer bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-2 rounded-xl">
+                📥 Impor CSV EMIS
+                <input type="file" id="import-emis-csv" accept=".csv" class="hidden" onchange="handleImportEMIS(event)">
+              </label>
+              <button onclick="loadSampleEMIS()" class="bg-teal-50 border border-teal-200 text-teal-800 text-xs font-semibold px-3 py-2 rounded-xl">
+                Muat Data Contoh
+              </button>
+              <button onclick="exportSiswaCSV()" class="bg-slate-800 text-white text-xs font-semibold px-3 py-2 rounded-xl">
+                Ekspor CSV
+              </button>
+            </div>
+          </div>
+
+          <form id="form-add-siswa" class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-6 gap-2 pt-2 border-t border-slate-100">
+            <input id="s-nisn" type="text" required placeholder="NISN" class="border border-slate-300 rounded-xl px-2.5 py-2">
+            <input id="s-nik" type="text" placeholder="NIK" class="border border-slate-300 rounded-xl px-2.5 py-2">
+            <input id="s-nama" type="text" required placeholder="Nama Lengkap" class="border border-slate-300 rounded-xl px-2.5 py-2">
+            <select id="s-lp" class="border border-slate-300 rounded-xl px-2.5 py-2"><option value="L">L</option><option value="P">P</option></select>
+            <input id="s-kelas" type="text" required placeholder="Rombel (mis: 5A)" class="border border-slate-300 rounded-xl px-2.5 py-2">
+            <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl py-2">+ Tambah Murid</button>
+          </form>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm overflow-x-auto card-box">
+          <div class="flex items-center justify-between gap-2 mb-3 no-print">
+            <select id="filter-rombel-siswa" onchange="renderSiswa()" class="border border-slate-300 rounded-xl px-3 py-1.5 text-xs"></select>
+            <button onclick="window.print()" class="bg-slate-700 text-white text-xs font-semibold px-3 py-1.5 rounded-xl">🖨️ Cetak A4</button>
+          </div>
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="bg-emerald-50 text-emerald-900 border-b border-emerald-200">
+                <th class="p-2">No</th><th class="p-2">NISN</th><th class="p-2">NIK</th><th class="p-2">Nama Lengkap</th><th class="p-2">L/P</th><th class="p-2">Rombel</th><th class="p-2">Wali</th><th class="p-2 no-print">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-siswa"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== TAB: ABSENSI 1 KETUK ===== -->
+      <section id="tab-absensi" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3 no-print">
+          <div class="flex flex-wrap items-center gap-2">
+            <input type="date" id="abs-tanggal" onchange="renderAbsensi()" class="border border-slate-300 rounded-xl px-3 py-2 text-xs">
+            <select id="abs-rombel" onchange="renderAbsensi()" class="border border-slate-300 rounded-xl px-3 py-2 text-xs"></select>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="markAllHadir()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-2 rounded-xl">✅ Semua Hadir</button>
+            <button onclick="window.print()" class="bg-slate-700 text-white text-xs font-semibold px-3 py-2 rounded-xl">🖨️ Cetak</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2 text-center">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5"><p class="text-[10px] text-emerald-700">Hadir</p><p id="abs-h" class="text-lg font-bold text-emerald-800">0</p></div>
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5"><p class="text-[10px] text-amber-700">Izin</p><p id="abs-i" class="text-lg font-bold text-amber-800">0</p></div>
+          <div class="bg-sky-50 border border-sky-200 rounded-xl p-2.5"><p class="text-[10px] text-sky-700">Sakit</p><p id="abs-s" class="text-lg font-bold text-sky-800">0</p></div>
+          <div class="bg-rose-50 border border-rose-200 rounded-xl p-2.5"><p class="text-[10px] text-rose-700">Alpha</p><p id="abs-a" class="text-lg font-bold text-rose-800">0</p></div>
+        </div>
+
+        <div id="list-absensi" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2 card-box"></div>
+      </section>
+
+      <!-- ===== TAB: NILAI RDM KURIKULUM MERDEKA ===== -->
+      <section id="tab-nilai" class="hidden space-y-4">
+        <!-- Master TP/LM & KKTP -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3 no-print">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-bold text-sm text-emerald-900">1. Master TP / LM & KKTP (Kurikulum Merdeka)</h2>
+          </div>
+          <form id="form-tp" class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+            <input id="tp-kode" type="text" required placeholder="Kode (mis: TP 1 / LM 1)" class="border border-slate-300 rounded-xl px-2.5 py-2">
+            <input id="tp-deskripsi" type="text" required placeholder="Tujuan Pembelajaran / Lingkup Materi" class="sm:col-span-2 border border-slate-300 rounded-xl px-2.5 py-2">
+            <div class="flex gap-2">
+              <input id="tp-kktp" type="number" min="0" max="100" value="75" required placeholder="KKTP" class="w-20 border border-slate-300 rounded-xl px-2 py-2">
+              <button type="submit" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl">+ TP</button>
+            </div>
+          </form>
+          <div id="list-tp" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Tabel Input Nilai RDM (Identitas Terkunci) -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3 card-box overflow-x-auto">
+          <div class="flex flex-wrap items-center justify-between gap-2 no-print">
+            <div>
+              <h2 class="font-bold text-sm text-emerald-900">2. Buku Nilai RDM (Identitas Murid Terkunci)</h2>
+              <p class="text-[11px] text-slate-500">Isi Formatif, Sumatif 1, 2, 3..., dan ASAS. Nilai Akhir & KKTP dihitung otomatis.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <select id="nilai-rombel" onchange="renderNilai()" class="border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs"></select>
+              <button onclick="addSumatifCol()" class="bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold px-3 py-1.5 rounded-xl">+ Sumatif</button>
+              <button onclick="exportNilaiCSV()" class="bg-emerald-700 text-white text-xs font-semibold px-3 py-1.5 rounded-xl">CSV RDM</button>
+              <button onclick="window.print()" class="bg-slate-700 text-white text-xs font-semibold px-3 py-1.5 rounded-xl">🖨️ Cetak A4</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse" id="table-nilai">
+              <thead id="thead-nilai"></thead>
+              <tbody id="tbody-nilai"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TAB: JURNAL MENGAJAR (RDM) ===== -->
+      <section id="tab-jurnal" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3 no-print">
+          <h2 class="font-bold text-sm text-emerald-900">Catat Jurnal Mengajar (Terhubung TP/LM)</h2>
+          <form id="form-jurnal" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input id="j-tgl" type="date" required class="border border-slate-300 rounded-xl px-3 py-2">
+            <input id="j-pertemuan" type="number" min="1" required placeholder="Pertemuan ke-" class="border border-slate-300 rounded-xl px-3 py-2">
+            <select id="j-rombel" class="border border-slate-300 rounded-xl px-3 py-2"></select>
+            <input id="j-mapel" type="text" required placeholder="Mata Pelajaran" class="border border-slate-300 rounded-xl px-3 py-2">
+            <select id="j-tp" class="sm:col-span-2 border border-slate-300 rounded-xl px-3 py-2"></select>
+            <textarea id="j-materi" rows="2" required placeholder="Materi / Kegiatan Pembelajaran" class="sm:col-span-3 border border-slate-300 rounded-xl px-3 py-2"></textarea>
+            <textarea id="j-refleksi" rows="2" placeholder="Catatan Refleksi / Hambatan / Tindak Lanjut" class="sm:col-span-3 border border-slate-300 rounded-xl px-3 py-2"></textarea>
+            <button type="submit" class="sm:col-span-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl text-xs shadow">Simpan Jurnal</button>
+          </form>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm card-box space-y-3">
+          <div class="flex items-center justify-between no-print">
+            <h3 class="font-bold text-sm text-slate-800">Riwayat Jurnal Mengajar</h3>
+            <button onclick="window.print()" class="bg-slate-700 text-white text-xs font-semibold px-3 py-1.5 rounded-xl">🖨️ Cetak A4</button>
+          </div>
+          <div id="list-jurnal" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ===== TAB: PROFIL GURU & BACKUP ===== -->
+      <section id="tab-profil" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+          <h2 class="font-bold text-sm text-emerald-900">Profil Guru & Identitas Madrasah</h2>
+          <form id="form-profil" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="text-[11px] font-semibold text-slate-500">Nama Lengkap & Gelar</label><input id="p-nama" type="text" required class="w-full border border-slate-300 rounded-xl px-3 py-2 mt-1"></div>
+            <div><label class="text-[11px] font-semibold text-slate-500">NIP / NPK</label><input id="p-nip" type="text" class="w-full border border-slate-300 rounded-xl px-3 py-2 mt-1"></div>
+            <div><label class="text-[11px] font-semibold text-slate-500">NUPTK / PegID</label><input id="p-nuptk" type="text" class="w-full border border-slate-300 rounded-xl px-3 py-2 mt-1"></div>
+            <div><label class="text-[11px] font-semibold text-slate-500">Jabatan / Guru Mapel</label><input id="p-mapel" type="text" class="w-full border border-slate-300 rounded-xl px-3 py-2 mt-1"></div>
+            <div><label class="text-[11px] font-semibold text-slate-500">Tahun Pelajaran & Semester</label><input id="p-ta" type="text" placeholder="2026/2027 - Ganjil" class="w-full border border-slate-300 rounded-xl px-3 py-2 mt-1"></div>
+            <div><label class="text-[11px] font-semibold text-slate-500">Nama Kepala Madrasah</label><input id="p-kamad" type="text" class="w-full border border-slate-300 rounded-xl px-3 py-2 mt-1"></div>
+            <div><label class="text-[11px] font-semibold text-slate-500">NIP Kepala Madrasah</label><input id="p-kamad-nip" type="text" class="w-full border border-slate-300 rounded-xl px-3 py-2 mt-1"></div>
+            <div><label class="text-[11px] font-semibold text-slate-500">Ganti Logo Madrasah (Opsional)</label><input id="p-logo" type="file" accept="image/*" onchange="handleLogoUpload(event)" class="w-full border border-slate-300 rounded-xl px-3 py-1.5 mt-1 text-xs"></div>
+            <button type="submit" class="sm:col-span-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl text-xs shadow">Simpan Profil</button>
+          </form>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+          <h2 class="font-bold text-sm text-emerald-900">Backup & Restore Data Madrasah Ini (JSON)</h2>
+          <p class="text-xs text-slate-500">Simpan cadangan berkala ke HP/Google Drive agar aman jika ganti perangkat atau hapus cache browser.</p>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="backupJSON()" class="bg-emerald-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl">💾 Unduh Backup JSON</button>
+            <label class="cursor-pointer bg-slate-800 text-white text-xs font-semibold px-4 py-2.5 rounded-xl">
+              📤 Pulihkan Backup JSON
+              <input type="file" accept=".json" class="hidden" onchange="restoreJSON(event)">
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- TANDA TANGAN CETAK (Hanya tampil saat Print) -->
+      <div class="print-only mt-8 pt-4 grid grid-cols-2 gap-8 text-xs text-center">
+        <div>
+          <p>Mengetahui,<br>Kepala Madrasah</p>
+          <div class="h-16"></div>
+          <p class="font-bold underline" id="ttd-kamad">_________________</p>
+          <p id="ttd-kamad-nip">NIP. -</p>
+        </div>
+        <div>
+          <p id="ttd-tgl">Bati-Bati, -<br>Guru Mata Pelajaran</p>
+          <div class="h-16"></div>
+          <p class="font-bold underline" id="ttd-guru">_________________</p>
+          <p id="ttd-guru-nip">NIP/NPK. -</p>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- BOTTOM NAV MOBILE -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 flex justify-around py-2 z-30 no-print">
+    <button onclick="switchTab('beranda')" data-mtab="beranda" class="mnav-btn flex flex-col items-center text-[10px] font-semibold text-emerald-700"><span class="text-lg">🏠</span>Beranda</button>
+    <button onclick="switchTab('siswa')" data-mtab="siswa" class="mnav-btn flex flex-col items-center text-[10px] text-slate-500"><span class="text-lg">👨‍🎓</span>EMIS</button>
+    <button onclick="switchTab('absensi')" data-mtab="absensi" class="mnav-btn flex flex-col items-center text-[10px] text-slate-500"><span class="text-lg">✅</span>Absen</button>
+    <button onclick="switchTab('nilai')" data-mtab="nilai" class="mnav-btn flex flex-col items-center text-[10px] text-slate-500"><span class="text-lg">📊</span>Nilai</button>
+    <button onclick="switchTab('jurnal')" data-mtab="jurnal" class="mnav-btn flex flex-col items-center text-[10px] text-slate-500"><span class="text-lg">📘</span>Jurnal</button>
+  </nav>
+</div>
+
+<script>
+  const HARI_ID = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  const KEY_MADRASAH = 'ag_madrasah_list_v1';
+  let activeMadrasah = null;
+  let pendingMadrasah = null;
+  let db = null;
+
+  function toast(msg, isErr = false) {
+    const t = document.getElementById('toast');
+    document.getElementById('toast-box').className = `rounded-2xl px-4 py-3 text-xs font-semibold shadow-xl flex items-center gap-2.5 border ${isErr ? 'bg-rose-700 border-rose-500' : 'bg-emerald-800 border-emerald-600'} text-white`;
+    document.getElementById('toast-icon').textContent = isErr ? '⚠️' : '✅';
+    document.getElementById('toast-msg').textContent = msg;
+    t.classList.remove('hidden');
+    clearTimeout(window._tt);
+    window._tt = setTimeout(() => t.classList.add('hidden'), 3000);
+  }
+
+  function getMadrasahList() {
+    let list = JSON.parse(localStorage.getItem(KEY_MADRASAH) || 'null');
+    if (!list || !list.length) {
+      list = [
+        { id: 'm1', nama: 'MIS Darussalam Bati-Bati', pin: '1234' },
+        { id: 'm2', nama: 'MTsN 1 Tanah Laut', pin: '1234' }
+      ];
+      localStorage.setItem(KEY_MADRASAH, JSON.stringify(list));
+    }
+    return list;
+  }
+
+  function renderLoginList() {
+    const list = getMadrasahList();
+    document.getElementById('madrasah-list').innerHTML = list.map(m => `
+      <div class="bg-white border border-slate-200 hover:border-emerald-500 rounded-2xl p-4 shadow-sm flex items-center justify-between gap-2 transition cursor-pointer" onclick="promptLogin('${m.id}')">
+        <div class="min-w-0">
+          <p class="font-bold text-sm text-emerald-900 truncate">${m.nama}</p>
+          <p class="text-[11px] text-slate-400">${m.pin ? '🔒 Dilindungi PIN' : 'Tanpa PIN'}</p>
+        </div>
+        <button type="button" onclick="event.stopPropagation(); deleteMadrasah('${m.id}')" class="text-xs text-rose-500 hover:bg-rose-50 px-2 py-1 rounded-lg">✕</button>
+      </div>
+    `).join('');
+  }
+
+  document.getElementById('form-add-madrasah').addEventListener('submit', e => {
+    e.preventDefault();
+    const list = getMadrasahList();
+    const nama = document.getElementById('new-madrasah-nama').value.trim();
+    const pin = document.getElementById('new-madrasah-pin').value.trim();
+    if (!nama) return;
+    list.push({ id: 'm_' + Date.now(), nama, pin });
+    localStorage.setItem(KEY_MADRASAH, JSON.stringify(list));
+    e.target.reset();
+    renderLoginList();
+    toast('Madrasah baru ditambahkan.');
+  });
+
+  function deleteMadrasah(id) {
+    if (!confirm('Hapus madrasah ini dari daftar login?')) return;
+    const list = getMadrasahList().filter(m => m.id !== id);
+    localStorage.setItem(KEY_MADRASAH, JSON.stringify(list));
+    renderLoginList();
+  }
+
+  function promptLogin(id) {
+    const m = getMadrasahList().find(x => x.id === id);
+    if (!m) return;
+    if (!m.pin) return enterMadrasah(m);
+    pendingMadrasah = m;
+    document.getElementById('pin-madrasah-title').textContent = m.nama;
+    document.getElementById('pin-input').value = '';
+    document.getElementById('modal-pin').classList.remove('hidden');
+  }
+
+  function closePinModal() {
+    document.getElementById('modal-pin').classList.add('hidden');
+    pendingMadrasah = null;
+  }
+
+  document.getElementById('form-pin-login').addEventListener('submit', e => {
+    e.preventDefault();
+    if (!pendingMadrasah) return;
+    if (document.getElementById('pin-input').value !== pendingMadrasah.pin) {
+      return toast('PIN salah! (Default: 1234)', true);
+    }
+    const target = pendingMadrasah;
+    closePinModal();
+    enterMadrasah(target);
+  });
+
+  function defaultDB(namaMadrasah) {
+    return {
+      profil: {
+        nama: 'Bapak/Ibu Guru', nip: '-', nuptk: '-', mapel: 'Guru Kelas / Mapel',
+        madrasah: namaMadrasah, ta: '2026/2027 - Ganjil', kamad: '-', kamadNip: '-', logo: ''
+      },
+      jadwal: [],
+      siswa: [],
+      absensi: {},
+      tpList: [
+        { id: 'tp1', kode: 'TP 1', deskripsi: 'Memahami konsep dasar materi semester ini', kktp: 75 }
+      ],
+      sumatifCount: 3,
+      nilai: {},
+      jurnal: []
+    };
+  }
+
+  function dbKey() { return 'ag_data_' + activeMadrasah.id; }
+  function saveDB() { localStorage.setItem(dbKey(), JSON.stringify(db)); }
+
+  function enterMadrasah(m) {
+    activeMadrasah = m;
+    const raw = localStorage.getItem(dbKey());
+    db = raw ? JSON.parse(raw) : defaultDB(m.nama);
+    if (!db.sumatifCount) db.sumatifCount = 3;
+    if (!db.tpList) db.tpList = [];
+    document.getElementById('view-login').classList.add('hidden');
+    document.getElementById('view-app').classList.remove('hidden');
+    document.getElementById('abs-tanggal').value = todayStr();
+    document.getElementById('j-tgl').value = todayStr();
+    syncAllUI();
+    switchTab('beranda');
+  }
+
+  function logoutMadrasah() {
+    activeMadrasah = null;
+    document.getElementById('view-app').classList.add('hidden');
+    document.getElementById('view-login').classList.remove('hidden');
+    renderLoginList();
+  }
+
+  function toggleSidebar() {
+    const sb = document.getElementById('desktop-sidebar');
+    sb.classList.toggle('collapsed');
+    document.getElementById('sb-toggle-icon').textContent = sb.classList.contains('collapsed') ? '▶' : '◀';
+  }
+
+  function switchTab(tab) {
+    const titles = {
+      beranda: 'Beranda & Alarm', siswa: 'Rombel & EMIS 4.0',
+      absensi: 'Absensi 1 Ketuk', nilai: 'Nilai RDM Merdeka',
+      jurnal: 'Jurnal Mengajar', profil: 'Profil & Backup'
+    };
+    ['beranda','siswa','absensi','nilai','jurnal','profil'].forEach(t => {
+      document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+    });
+    document.getElementById('hdr-title').textContent = titles[tab] || tab;
+    document.querySelectorAll('.nav-btn').forEach(b => {
+      const act = b.dataset.tab === tab;
+      b.className = `nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sb-center ${act ? 'font-semibold bg-emerald-700 text-white' : 'font-medium text-emerald-100 hover:bg-emerald-700/70'}`;
+    });
+    document.querySelectorAll('.mnav-btn').forEach(b => {
+      const act = b.dataset.mtab === tab;
+      b.className = `mnav-btn flex flex-col items-center text-[10px] ${act ? 'font-semibold text-emerald-700' : 'text-slate-500'}`;
+    });
+    if (tab === 'absensi') renderAbsensi();
+    if (tab === 'nilai') renderNilai();
+    if (tab === 'jurnal') renderJurnal();
+  }
+
+  function todayStr() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  }
+
+  function getRombels() {
+    return [...new Set(db.siswa.map(s => s.kelas).filter(Boolean))].sort();
+  }
+
+  function syncRombelSelects() {
+    const r = getRombels();
+    const optAll = `<option value="">Semua Rombel</option>` + r.map(x => `<option value="${x}">${x}</option>`).join('');
+    ['filter-rombel-siswa','abs-rombel','nilai-rombel','j-rombel'].forEach(id => {
+      const el = document.getElementById(id);
+      const prev = el.value;
+      el.innerHTML = optAll;
+      if (r.includes(prev)) el.value = prev;
+    });
+  }
+
+  function syncAllUI() {
+    const p = db.profil;
+    const logoSrc = p.logo || './logo.png';
+    ['sb-logo','hdr-logo','print-logo'].forEach(id => {
+      const img = document.getElementById(id);
+      if (img) { img.src = logoSrc; img.style.display = 'block'; }
+    });
+    document.getElementById('sb-madrasah').textContent = p.madrasah || activeMadrasah.nama;
+    document.getElementById('hdr-subtitle').textContent = p.madrasah || activeMadrasah.nama;
+    document.getElementById('hdr-guru-short').textContent = (p.nama || 'Profil').split(' ')[0];
+    document.getElementById('dash-sapaan').textContent = `Assalamu'alaikum, ${p.nama}`;
+    document.getElementById('dash-info-guru').textContent = `NIP/NPK: ${p.nip || '-'} • ${p.mapel || '-'}`;
+    const now = new Date();
+    document.getElementById('dash-tanggal').textContent = `${HARI_ID[now.getDay()]}, ${now.toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' })}`;
+    document.getElementById('print-madrasah').textContent = p.madrasah || activeMadrasah.nama;
+    document.getElementById('print-ta').textContent = `Tahun Pelajaran ${p.ta || '-'}`;
+    document.getElementById('ttd-kamad').textContent = p.kamad || '_________________';
+    document.getElementById('ttd-kamad-nip').textContent = `NIP. ${p.kamadNip || '-'}`;
+    document.getElementById('ttd-guru').textContent = p.nama || '_________________';
+    document.getElementById('ttd-guru-nip').textContent = `NIP/NPK. ${p.nip || '-'}`;
+    document.getElementById('ttd-tgl').innerHTML = `Bati-Bati, ${now.toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' })}<br>Guru Mata Pelajaran`;
+
+    // Fill profil form
+    document.getElementById('p-nama').value = p.nama || '';
+    document.getElementById('p-nip').value = p.nip || '';
+    document.getElementById('p-nuptk').value = p.nuptk || '';
+    document.getElementById('p-mapel').value = p.mapel || '';
+    document.getElementById('p-ta').value = p.ta || '';
+    document.getElementById('p-kamad').value = p.kamad || '';
+    document.getElementById('p-kamad-nip').value = p.kamadNip || '';
+
+    syncRombelSelects();
+    renderStats();
+    renderJadwal();
+    renderSiswa();
+    renderTPList();
+    renderNilai();
+    renderJurnal();
+  }
+
+  function renderStats() {
+    document.getElementById('stat-murid').textContent = db.siswa.length;
+    document.getElementById('stat-rombel').textContent = getRombels().length;
+    document.getElementById('stat-tp').textContent = db.tpList.length;
+    document.getElementById('stat-jurnal').textContent = db.jurnal.length;
+  }
+
+  function testAlarmTTS() {
+    const text = `Assalamu'alaikum ${db.profil.nama}. Pengingat waktu mengajar di ${db.profil.madrasah}.`;
+    if ('speechSynthesis' in window) {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'id-ID';
+      window.speechSynthesis.speak(u);
+      toast('Memutar alarm suara TTS...');
+    } else {
+      toast('Browser tidak mendukung TTS.', true);
+    }
+  }
+
+  // JADWAL
+  document.getElementById('form-jadwal').addEventListener('submit', e => {
+    e.preventDefault();
+    db.jadwal.push({
+      id: Date.now(),
+      hari: document.getElementById('jdw-hari').value,
+      jam: document.getElementById('jdw-jam').value,
+      mapel: document.getElementById('jdw-mapel').value.trim()
+    });
+    saveDB(); e.target.reset(); renderJadwal();
+  });
+  function renderJadwal() {
+    const el = document.getElementById('list-jadwal');
+    el.innerHTML = db.jadwal.length ? db.jadwal.map(j => `
+      <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+        <div><span class="font-bold text-emerald-700">${j.hari} • ${j.jam}</span> — ${j.mapel}</div>
+        <button onclick="delJadwal(${j.id})" class="text-rose-500 px-2">Hapus</button>
+      </div>
+    `).join('') : '<p class="text-xs text-slate-400">Belum ada jadwal mengajar.</p>';
+  }
+  function delJadwal(id) { db.jadwal = db.jadwal.filter(j => j.id !== id); saveDB(); renderJadwal(); }
+
+  // SISWA EMIS 4.0
+  function loadSampleEMIS() {
+    db.siswa = [
+      { id: 's1', nisn: '0145678901', nik: '6301011203140001', nama: 'Ahmad Fauzi', lp: 'L', ttl: 'Tanah Laut, 12-03-2014', kelas: '5A', wali: 'H. Abdullah' },
+      { id: 's2', nisn: '0145678902', nik: '6301015405140002', nama: 'Siti Aisyah', lp: 'P', ttl: 'Bati-Bati, 14-05-2014', kelas: '5A', wali: 'Rahmat' },
+      { id: 's3', nisn: '0145678903', nik: '6301012208140003', nama: 'Muhammad Rizki', lp: 'L', ttl: 'Pelaihari, 22-08-2014', kelas: '5B', wali: 'Suryadi' }
+    ];
+    saveDB(); syncAllUI(); toast('Data contoh EMIS 4.0 dimuat.');
+  }
+  document.getElementById('form-add-siswa').addEventListener('submit', e => {
+    e.preventDefault();
+    db.siswa.push({
+      id: 's_' + Date.now(),
+      nisn: document.getElementById('s-nisn').value.trim(),
+      nik: document.getElementById('s-nik').value.trim(),
+      nama: document.getElementById('s-nama').value.trim(),
+      lp: document.getElementById('s-lp').value,
+      ttl: '-',
+      kelas: document.getElementById('s-kelas').value.trim(),
+      wali: '-'
+    });
+    saveDB(); e.target.reset(); syncAllUI(); toast('Murid ditambahkan.');
+  });
+  function handleImportEMIS(e) {
+    const file = e.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const lines = ev.target.result.split(/\r?\n/).filter(l => l.trim());
+      if (lines.length < 2) return toast('File CSV kosong.', true);
+      let added = 0;
+      for (let i = 1; i < lines.length; i++) {
+        const cols = lines[i].split(/[,;]/).map(c => c.replace(/^"|"$/g,'').trim());
+        if (!cols[2]) continue;
+        db.siswa.push({
+          id: 's_' + Date.now() + '_' + i,
+          nisn: cols[0] || '', nik: cols[1] || '', nama: cols[2],
+          lp: cols[3] || 'L', ttl: cols[4] || '', kelas: cols[5] || 'Umum', wali: cols[6] || ''
+        });
+        added++;
+      }
+      saveDB(); syncAllUI(); toast(`${added} data murid EMIS 4.0 berhasil diimpor.`);
+    };
+    reader.readAsText(file);
+  }
+  function renderSiswa() {
+    const f = document.getElementById('filter-rombel-siswa').value;
+    const rows = f ? db.siswa.filter(s => s.kelas === f) : db.siswa;
+    document.getElementById('tbody-siswa').innerHTML = rows.length ? rows.map((s, i) => `
+      <tr class="border-b border-slate-100 hover:bg-slate-50">
+        <td class="p-2">${i+1}</td><td class="p-2">${s.nisn}</td><td class="p-2">${s.nik}</td>
+        <td class="p-2 font-semibold">${s.nama}</td><td class="p-2">${s.lp}</td>
+        <td class="p-2">${s.kelas}</td><td class="p-2">${s.wali || '-'}</td>
+        <td class="p-2 no-print"><button onclick="delSiswa('${s.id}')" class="text-rose-600 font-semibold">Hapus</button></td>
+      </tr>
+    `).join('') : '<tr><td colspan="8" class="p-4 text-center text-slate-400">Belum ada data murid. Impor CSV EMIS 4.0 atau muat data contoh.</td></tr>';
+  }
+  function delSiswa(id) { db.siswa = db.siswa.filter(s => s.id !== id); saveDB(); syncAllUI(); }
+  function exportSiswaCSV() {
+    let csv = 'NISN,NIK,Nama Lengkap,L/P,Tempat/Tgl Lahir,Kelas/Rombel,Nama Wali\n';
+    db.siswa.forEach(s => { csv += `"${s.nisn}","${s.nik}","${s.nama}","${s.lp}","${s.ttl}","${s.kelas}","${s.wali}"\n`; });
+    downloadBlob(csv, 'Data_Murid_EMIS40.csv', 'text/csv');
+  }
+
+  // ABSENSI 1 KETUK
+  function renderAbsensi() {
+    const tgl = document.getElementById('abs-tanggal').value || todayStr();
+    const rom = document.getElementById('abs-rombel').value;
+    const list = rom ? db.siswa.filter(s => s.kelas === rom) : db.siswa;
+    if (!db.absensi[tgl]) db.absensi[tgl] = {};
+    const map = db.absensi[tgl];
+    let c = { H:0, I:0, S:0, A:0 };
+    document.getElementById('list-absensi').innerHTML = list.length ? list.map(s => {
+      const st = map[s.id] || 'H'; c[st]++;
+      return `
+      <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+        <div class="min-w-0"><p class="text-xs font-bold truncate">${s.nama}</p><p class="text-[10px] text-slate-500">${s.kelas} • ${s.nisn}</p></div>
+        <div class="flex gap-1 no-print">
+          ${['H','I','S','A'].map(k => `
+            <button onclick="setAbs('${tgl}','${s.id}','${k}')" class="w-8 h-8 rounded-lg text-xs font-bold ${st===k ? (k==='H'?'bg-emerald-600 text-white':k==='I'?'bg-amber-500 text-white':k==='S'?'bg-sky-500 text-white':'bg-rose-600 text-white') : 'bg-white border border-slate-300 text-slate-600'}">${k}</button>
+          `).join('')}
+        </div>
+        <span class="print-only text-xs font-bold">${st}</span>
+      </div>`;
+    }).join('') : '<p class="text-xs text-slate-400 text-center py-4">Belum ada murid.</p>';
+    document.getElementById('abs-h').textContent = c.H;
+    document.getElementById('abs-i').textContent = c.I;
+    document.getElementById('abs-s').textContent = c.S;
+    document.getElementById('abs-a').textContent = c.A;
+  }
+  function setAbs(tgl, id, st) { if (!db.absensi[tgl]) db.absensi[tgl] = {}; db.absensi[tgl][id] = st; saveDB(); renderAbsensi(); }
+  function markAllHadir() {
+    const tgl = document.getElementById('abs-tanggal').value || todayStr();
+    const rom = document.getElementById('abs-rombel').value;
+    const list = rom ? db.siswa.filter(s => s.kelas === rom) : db.siswa;
+    if (!db.absensi[tgl]) db.absensi[tgl] = {};
+    list.forEach(s => db.absensi[tgl][s.id] = 'H');
+    saveDB(); renderAbsensi(); toast('Semua murid ditandai Hadir.');
+  }
+
+  // TP / LM & NILAI RDM KURIKULUM MERDEKA
+  document.getElementById('form-tp').addEventListener('submit', e => {
+    e.preventDefault();
+    db.tpList.push({
+      id: 'tp_' + Date.now(),
+      kode: document.getElementById('tp-kode').value.trim(),
+      deskripsi: document.getElementById('tp-deskripsi').value.trim(),
+      kktp: Number(document.getElementById('tp-kktp').value) || 75
+    });
+    saveDB(); e.target.reset(); document.getElementById('tp-kktp').value = 75; renderTPList(); renderStats(); toast('TP/LM ditambahkan.');
+  });
+  function renderTPList() {
+    document.getElementById('list-tp').innerHTML = db.tpList.map(t => `
+      <div class="bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-1.5 text-[11px] flex items-center gap-2">
+        <span><strong>${t.kode}</strong>: ${t.deskripsi} <span class="text-emerald-700 font-semibold">(KKTP: ${t.kktp})</span></span>
+        <button onclick="delTP('${t.id}')" class="text-rose-600 font-bold">✕</button>
+      </div>
+    `).join('');
+    document.getElementById('j-tp').innerHTML = `<option value="">Pilih TP / LM terkait...</option>` +
+      db.tpList.map(t => `<option value="${t.kode}: ${t.deskripsi} (KKTP ${t.kktp})">${t.kode} - ${t.deskripsi}</option>`).join('');
+  }
+  function delTP(id) { db.tpList = db.tpList.filter(t => t.id !== id); saveDB(); renderTPList(); renderStats(); }
+  function addSumatifCol() { db.sumatifCount = (db.sumatifCount || 3) + 1; saveDB(); renderNilai(); toast('Kolom Sumatif ' + db.sumatifCount + ' ditambahkan.'); }
+
+  function renderNilai() {
+    const rom = document.getElementById('nilai-rombel').value;
+    const list = rom ? db.siswa.filter(s => s.kelas === rom) : db.siswa;
+    const sc = db.sumatifCount || 3;
+    const avgKktp = db.tpList.length ? Math.round(db.tpList.reduce((a,b)=>a+Number(b.kktp||75),0)/db.tpList.length) : 75;
+
+    let th = `<tr class="bg-emerald-50 text-emerald-900 border-b border-emerald-200">
+      <th class="p-2 sticky left-0 bg-emerald-50">Nama Murid (Terkunci)</th>
+      <th class="p-2">Formatif</th>`;
+    for (let i = 1; i <= sc; i++) th += `<th class="p-2">Sumatif ${i}</th>`;
+    th += `<th class="p-2">ASAS</th><th class="p-2">NA</th><th class="p-2">Status KKTP (${avgKktp})</th></tr>`;
+    document.getElementById('thead-nilai').innerHTML = th;
+
+    document.getElementById('tbody-nilai').innerHTML = list.length ? list.map(s => {
+      const rec = db.nilai[s.id] || { formatif: '', sumatif: [], asas: '' };
+      const sumVals = [];
+      let tds = `<td class="p-2 sticky left-0 bg-white border-r border-slate-100">
+        <div class="font-bold text-slate-800">${s.nama}</div>
+        <div class="text-[10px] text-slate-400">🔒 ${s.nisn} • ${s.kelas}</div>
+      </td>
+      <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.formatif ?? ''}" onchange="setNilai('${s.id}','formatif',this.value)" class="w-16 border border-slate-300 rounded-lg px-2 py-1 text-center"></td>`;
+      for (let i = 0; i < sc; i++) {
+        const v = (rec.sumatif && rec.sumatif[i] !== undefined) ? rec.sumatif[i] : '';
+        if (v !== '') sumVals.push(Number(v));
+        tds += `<td class="p-1.5"><input type="number" min="0" max="100" value="${v}" onchange="setNilaiSum('${s.id}',${i},this.value)" class="w-16 border border-slate-300 rounded-lg px-2 py-1 text-center"></td>`;
+      }
+      const avgSum = sumVals.length ? sumVals.reduce((a,b)=>a+b,0)/sumVals.length : null;
+      const asasNum = rec.asas !== '' && rec.asas !== undefined ? Number(rec.asas) : null;
+      const formNum = rec.formatif !== '' && rec.formatif !== undefined ? Number(rec.formatif) : null;
+      const parts = [formNum, avgSum, asasNum].filter(x => x !== null);
+      const na = parts.length ? Math.round(parts.reduce((a,b)=>a+b,0)/parts.length) : '-';
+      const status = na === '-' ? '-' : (na >= avgKktp ? '<span class="text-emerald-700 font-bold">Tercapai</span>' : '<span class="text-rose-600 font-bold">Perlu Bimbingan</span>');
+      tds += `<td class="p-1.5"><input type="number" min="0" max="100" value="${rec.asas ?? ''}" onchange="setNilai('${s.id}','asas',this.value)" class="w-16 border border-slate-300 rounded-lg px-2 py-1 text-center"></td>
+      <td class="p-2 font-extrabold text-center text-emerald-800">${na}</td>
+      <td class="p-2 text-[11px]">${status}</td>`;
+      return `<tr class="border-b border-slate-100">${tds}</tr>`;
+    }).join('') : `<tr><td colspan="${sc+5}" class="p-4 text-center text-slate-400">Belum ada murid. Tambahkan/impor di menu Rombel & EMIS 4.0.</td></tr>`;
+  }
+  function setNilai(id, field, val) {
+    if (!db.nilai[id]) db.nilai[id] = { formatif:'', sumatif:[], asas:'' };
+    db.nilai[id][field] = val === '' ? '' : Number(val);
+    saveDB(); renderNilai();
+  }
+  function setNilaiSum(id, idx, val) {
+    if (!db.nilai[id]) db.nilai[id] = { formatif:'', sumatif:[], asas:'' };
+    if (!db.nilai[id].sumatif) db.nilai[id].sumatif = [];
+    db.nilai[id].sumatif[idx] = val === '' ? '' : Number(val);
+    saveDB(); renderNilai();
+  }
+  function exportNilaiCSV() {
+    const sc = db.sumatifCount || 3;
+    let header = ['NISN','Nama Lengkap','Rombel','Formatif'];
+    for (let i = 1; i <= sc; i++) header.push(`Sumatif ${i}`);
+    header.push('ASAS');
+    let csv = header.join(',') + '\n';
+    db.siswa.forEach(s => {
+      const r = db.nilai[s.id] || { formatif:'', sumatif:[], asas:'' };
+      const row = [`"${s.nisn}"`,`"${s.nama}"`,`"${s.kelas}"`, r.formatif ?? ''];
+      for (let i = 0; i < sc; i++) row.push((r.sumatif && r.sumatif[i] !== undefined) ? r.sumatif[i] : '');
+      row.push(r.asas ?? '');
+      csv += row.join(',') + '\n';
+    });
+    downloadBlob(csv, 'Nilai_RDM_Kurikulum_Merdeka.csv', 'text/csv');
+  }
+
+  // JURNAL
+  document.getElementById('form-jurnal').addEventListener('submit', e => {
+    e.preventDefault();
+    const tgl = document.getElementById('j-tgl').value;
+    const d = new Date(tgl + 'T00:00:00');
+    db.jurnal.unshift({
+      id: Date.now(), tgl, hari: HARI_ID[d.getDay()],
+      pertemuan: document.getElementById('j-pertemuan').value,
+      rombel: document.getElementById('j-rombel').value || 'Umum',
+      mapel: document.getElementById('j-mapel').value.trim(),
+      tp: document.getElementById('j-tp').value || '-',
+      materi: document.getElementById('j-materi').value.trim(),
+      refleksi: document.getElementById('j-refleksi').value.trim() || '-'
+    });
+    saveDB(); e.target.reset(); document.getElementById('j-tgl').value = todayStr(); renderJurnal(); renderStats(); toast('Jurnal mengajar disimpan.');
+  });
+  function renderJurnal() {
+    const el = document.getElementById('list-jurnal');
+    el.innerHTML = db.jurnal.length ? db.jurnal.map(j => `
+      <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
+        <div class="flex justify-between gap-2 font-bold text-emerald-900">
+          <span>Pertemuan ${j.pertemuan} • ${j.hari}, ${j.tgl} (${j.rombel} - ${j.mapel})</span>
+          <button onclick="delJurnal(${j.id})" class="text-rose-500 no-print">Hapus</button>
+        </div>
+        <p class="text-[11px] text-teal-700 font-semibold">TP/LM: ${j.tp}</p>
+        <p class="text-slate-700">${j.materi}</p>
+        <p class="text-slate-400 italic">Refleksi: ${j.refleksi}</p>
+      </div>
+    `).join('') : '<p class="text-xs text-slate-400 text-center py-4">Belum ada jurnal mengajar.</p>';
+  }
+  function delJurnal(id) { db.jurnal = db.jurnal.filter(j => j.id !== id); saveDB(); renderJurnal(); renderStats(); }
+
+  // PROFIL & BACKUP
+  document.getElementById('form-profil').addEventListener('submit', e => {
+    e.preventDefault();
+    db.profil.nama = document.getElementById('p-nama').value.trim();
+    db.profil.nip = document.getElementById('p-nip').value.trim();
+    db.profil.nuptk = document.getElementById('p-nuptk').value.trim();
+    db.profil.mapel = document.getElementById('p-mapel').value.trim();
+    db.profil.ta = document.getElementById('p-ta').value.trim();
+    db.profil.kamad = document.getElementById('p-kamad').value.trim();
+    db.profil.kamadNip = document.getElementById('p-kamad-nip').value.trim();
+    saveDB(); syncAllUI(); toast('Profil guru berhasil diperbarui.');
+  });
+  function handleLogoUpload(e) {
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = ev => { db.profil.logo = ev.target.result; saveDB(); syncAllUI(); toast('Logo madrasah diperbarui.'); };
+    r.readAsDataURL(f);
+  }
+  function backupJSON() {
+    downloadBlob(JSON.stringify(db, null, 2), `Backup_AsistenGuru_${activeMadrasah.nama.replace(/\s+/g,'_')}.json`, 'application/json');
+  }
+  function restoreJSON(e) {
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = ev => {
+      try { db = JSON.parse(ev.target.result); saveDB(); syncAllUI(); toast('Data berhasil dipulihkan dari backup.'); }
+      catch { toast('File backup tidak valid.', true); }
+    };
+    r.readAsText(f);
+  }
+  function downloadBlob(content, filename, type) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([content], { type }));
+    a.download = filename; a.click();
+  }
+
+  // Register Service Worker untuk PWA
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
+  renderLoginList();
+</script>
+</body>
+</html>'''
+
+with open('index.html', 'w', encoding='utf-8') as f:
+    f.write(html_code)
+print("index.html berhasil dibuat:", len(html_code), "bytes")
