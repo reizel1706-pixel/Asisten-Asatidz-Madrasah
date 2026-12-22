@@ -31,7 +31,6 @@
 
     body[data-theme="slate-indigo"] {
       --bg: #eef2f6;
-      --surface: #ffffff;
       --surface-subtle: #f8fafc;
       --sidebar-bg: #1e293b;
       --sidebar-text: #f8fafc;
@@ -44,7 +43,6 @@
 
     body[data-theme="marun-emas"] {
       --bg: #fbf6f2;
-      --surface: #ffffff;
       --surface-subtle: #fdf8f4;
       --sidebar-bg: #4c0519;
       --sidebar-text: #fff1f2;
@@ -57,7 +55,6 @@
 
     body[data-theme="safir-perak"] {
       --bg: #f1f5f9;
-      --surface: #ffffff;
       --surface-subtle: #f8fafc;
       --sidebar-bg: #0f172a;
       --sidebar-text: #e2e8f0;
@@ -70,12 +67,9 @@
 
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
-      margin: 0;
-      padding: 0;
+      margin: 0; padding: 0;
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      overflow-x: hidden;
+      background: var(--bg); color: var(--text); overflow-x: hidden;
     }
     .hidden { display: none !important; }
 
@@ -103,7 +97,14 @@
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
     .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .content { padding: 18px; max-width: 1220px; width: 100%; margin: 0 auto; }
+    .content { padding: 18px; max-width: 1240px; width: 100%; margin: 0 auto; }
+
+    .logo-box {
+      width: 38px; height: 38px; border-radius: 11px; overflow: hidden;
+      background: rgba(255,255,255,0.14); border: 1px solid var(--border);
+      display: grid; place-items: center; flex-shrink: 0; font-weight: 800; font-size: 13px;
+    }
+    .logo-box img { width: 100%; height: 100%; object-fit: cover; }
 
     .bottom-nav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
@@ -119,7 +120,7 @@
       .desktop-only { display: inline-flex; }
       .main-wrap { padding-bottom: 28px; }
       .sidebar {
-        display: flex; flex-direction: column; width: 268px; flex-shrink: 0;
+        display: flex; flex-direction: column; width: 272px; flex-shrink: 0;
         background: var(--sidebar-bg); color: var(--sidebar-text);
         position: sticky; top: 0; height: 100dvh; transition: width 0.2s ease; z-index: 25;
       }
@@ -140,7 +141,11 @@
     .sidebar-foot { padding: 12px 10px; border-top: 1px solid rgba(255,255,255,0.12); display: flex; flex-direction: column; gap: 6px; }
 
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow); }
-    .hero-banner { background: linear-gradient(135deg, var(--sidebar-bg), var(--accent)); color: #fff; border-radius: 20px; padding: 20px; margin-bottom: 14px; box-shadow: var(--shadow); }
+    .hero-banner {
+      background: linear-gradient(135deg, var(--sidebar-bg), var(--accent));
+      color: #fff; border-radius: 20px; padding: 20px; margin-bottom: 14px; box-shadow: var(--shadow);
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 14px; }
     .stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow); }
@@ -164,7 +169,12 @@
 
     .notice { padding: 10px 12px; border-radius: 12px; font-size: 12.5px; background: var(--accent-soft); color: var(--text); border: 1px solid var(--border); margin-bottom: 12px; }
     .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
-    .chip { padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border); }
+    .chip {
+      padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .chip button { border: 0; background: transparent; color: inherit; cursor: pointer; font-weight: 800; padding: 0; }
 
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
@@ -197,7 +207,7 @@
         </select>
       </div>
       <h1 style="margin:12px 0 4px;font-size:22px;font-weight:800;">Asisten Guru Multi-Madrasah</h1>
-      <p style="margin:0;color:var(--muted);font-size:13px;">Data terpisah per madrasah • Impor EMIS 4.0 & Template RDM (.xlsx/.csv)</p>
+      <p style="margin:0;color:var(--muted);font-size:13px;">Data terpisah per madrasah • RDM & Jurnal per rombel • Ekspor .xlsx</p>
 
       <div id="madrasah-list" class="madrasah-grid"></div>
 
@@ -224,9 +234,12 @@
   <div id="app-shell" class="app-shell hidden">
     <aside id="sidebar" class="sidebar" aria-label="Navigasi Sidebar">
       <div class="sidebar-head">
-        <div class="sidebar-brand-text" style="min-width:0;">
-          <div id="sb-madrasah-name" style="font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Madrasah</div>
-          <div id="sb-guru-name" style="font-size:11px;color:var(--sidebar-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Guru</div>
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+          <div class="logo-box" id="sb-logo-box">AG</div>
+          <div class="sidebar-brand-text" style="min-width:0;">
+            <div id="sb-madrasah-name" style="font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Madrasah</div>
+            <div id="sb-guru-name" style="font-size:11px;color:var(--sidebar-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Guru</div>
+          </div>
         </div>
         <button type="button" id="btn-toggle-sidebar" class="btn btn-sm" title="Buka/Tutup Sidebar">☰</button>
       </div>
@@ -248,6 +261,7 @@
       <header class="topbar">
         <div class="topbar-left">
           <button type="button" id="btn-topbar-toggle" class="btn btn-sm desktop-only" title="Toggle Sidebar">☰</button>
+          <div class="logo-box mobile-only" id="hdr-logo-box">AG</div>
           <div style="min-width:0;">
             <div id="hdr-title" style="font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Beranda</div>
             <div id="hdr-subtitle" style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">-</div>
@@ -263,14 +277,17 @@
         <!-- BERANDA -->
         <section id="tab-dashboard" class="tab-panel">
           <div class="hero-banner">
-            <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.06em;opacity:0.85;font-weight:700;">Workspace Guru</div>
-            <h2 id="hero-greeting" style="margin:6px 0 4px;font-size:21px;font-weight:800;">Assalamu'alaikum</h2>
-            <p id="hero-meta" style="margin:0;font-size:13px;opacity:0.9;">Siap mengelola administrasi mengajar hari ini.</p>
+            <div class="logo-box" id="hero-logo-box" style="width:54px;height:54px;border-radius:16px;font-size:18px;">AG</div>
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.06em;opacity:0.85;font-weight:700;">Workspace Guru</div>
+              <h2 id="hero-greeting" style="margin:4px 0 2px;font-size:21px;font-weight:800;">Assalamu'alaikum</h2>
+              <p id="hero-meta" style="margin:0;font-size:13px;opacity:0.9;">Siap mengelola administrasi mengajar hari ini.</p>
+            </div>
           </div>
           <div class="stats">
             <div class="stat-box"><div style="font-size:11px;color:var(--muted);">Total Murid</div><div id="stat-murid" style="font-size:24px;font-weight:800;">0</div></div>
-            <div class="stat-box"><div style="font-size:11px;color:var(--muted);">Rombel Terbentuk</div><div id="stat-rombel" style="font-size:24px;font-weight:800;">0</div></div>
-            <div class="stat-box"><div style="font-size:11px;color:var(--muted);">Kolom Sumatif</div><div id="stat-sumatif" style="font-size:24px;font-weight:800;">0</div></div>
+            <div class="stat-box"><div style="font-size:11px;color:var(--muted);">Jumlah Rombel</div><div id="stat-rombel" style="font-size:24px;font-weight:800;">0</div></div>
+            <div class="stat-box"><div style="font-size:11px;color:var(--muted);">Mapel Terdaftar</div><div id="stat-mapel" style="font-size:24px;font-weight:800;">0</div></div>
             <div class="stat-box"><div style="font-size:11px;color:var(--muted);">Jurnal Tercatat</div><div id="stat-jurnal" style="font-size:24px;font-weight:800;">0</div></div>
           </div>
           <div class="card">
@@ -286,9 +303,10 @@
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
               <div>
                 <h2 style="margin:0;font-size:17px;">Rombel & Impor EMIS 4.0</h2>
-                <p style="margin:2px 0 0;font-size:12.5px;color:var(--muted);">1 rombel di file → 1 rombel terbentuk; 2 rombel di file → 2 rombel terbentuk otomatis.</p>
+                <p style="margin:2px 0 0;font-size:12.5px;color:var(--muted);">1 rombel di file → 1 rombel; 2 rombel → 2 rombel. Nama rombel juga bisa diedit.</p>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" id="btn-rename-rombel" class="btn btn-sm btn-gold">✏️ Edit Nama Rombel</button>
                 <button type="button" id="btn-sample-murid" class="btn btn-sm">Muat Contoh</button>
                 <button type="button" id="btn-export-emis" class="btn btn-sm btn-primary">Ekspor CSV</button>
               </div>
@@ -322,9 +340,7 @@
 
             <div class="table-wrap">
               <table>
-                <thead>
-                  <tr><th>NISN</th><th>Nama Lengkap</th><th>L/P</th><th>Rombel</th><th>Nama Wali</th><th>Aksi</th></tr>
-                </thead>
+                <thead><tr><th>NISN</th><th>Nama Lengkap</th><th>L/P</th><th>Rombel</th><th>Nama Wali</th><th>Aksi</th></tr></thead>
                 <tbody id="murid-tbody"></tbody>
               </table>
             </div>
@@ -352,57 +368,23 @@
           </div>
         </section>
 
-        <!-- NILAI RDM MERDEKA -->
+        <!-- NILAI RDM MERDEKA (PER ROMBEL & MAPEL, HANYA UNDUH .XLSX) -->
         <section id="tab-rdm" class="tab-panel hidden">
           <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
               <div>
-                <h2 style="margin:0;font-size:17px;">Impor Template Nilai RDM (.xlsx)</h2>
-                <p style="margin:2px 0 0;font-size:12.5px;color:var(--muted);">Mendukung <strong>Template Nilai Sumatif</strong> (SUM 1–15 + Materi + KKTP) dan <strong>Template SAS</strong> (SAS 1).</p>
+                <h2 style="margin:0;font-size:17px;">Buku Nilai RDM Per Rombel</h2>
+                <p style="margin:2px 0 0;font-size:12.5px;color:var(--muted);">Tidak ada unggah nilai; kelola langsung per rombel & mapel lalu unduh format <strong>.xlsx</strong>.</p>
               </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="button" id="btn-dl-tpl-sumatif" class="btn btn-sm btn-gold">Unduh Tpl Sumatif</button>
-                <button type="button" id="btn-dl-tpl-sas" class="btn btn-sm">Unduh Tpl SAS</button>
-              </div>
-            </div>
-
-            <div id="rdm-status" class="notice hidden"></div>
-
-            <div class="grid-2">
-              <div>
-                <label for="rdm-sumatif-file">Unggah Template Nilai Sumatif (.xlsx)</label>
-                <input id="rdm-sumatif-file" type="file" accept=".xlsx,.xls" />
-              </div>
-              <div>
-                <label for="rdm-sas-file">Unggah Template SAS (.xlsx)</label>
-                <input id="rdm-sas-file" type="file" accept=".xlsx,.xls" />
-              </div>
-            </div>
-          </div>
-
-          <div class="card">
-            <h2 style="margin:0 0 10px;font-size:16px;">Master TP / LM & KKTP</h2>
-            <form id="tp-form" class="grid-2" style="margin-bottom:10px;">
-              <input id="tp-kode" placeholder="Kode (mis. SUM 1)" required />
-              <input id="tp-desc" placeholder="Materi / TP / LM" required />
-              <input id="tp-kktp" type="number" min="0" max="100" value="70" placeholder="KKTP" required />
-              <button type="submit" class="btn btn-primary btn-sm">+ Simpan TP/LM</button>
-            </form>
-            <div id="tp-list" style="font-size:12.5px;color:var(--muted);"></div>
-          </div>
-
-          <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-              <div>
-                <h2 style="margin:0;font-size:16px;">Buku Nilai RDM Kurikulum Merdeka</h2>
-                <div id="rdm-meta" style="font-size:12px;color:var(--muted);">Mapel: -</div>
-              </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <select id="rdm-rombel" style="width:auto;padding:6px 10px;font-size:12px;"></select>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <select id="rdm-rombel" style="width:auto;padding:7px 10px;font-size:12.5px;"></select>
+                <select id="rdm-mapel" style="width:auto;padding:7px 10px;font-size:12.5px;"></select>
+                <button type="button" id="btn-edit-rdm-rombel" class="btn btn-sm btn-gold">✏️ Edit Rombel</button>
                 <button type="button" id="btn-add-sumatif" class="btn btn-sm">+ Sumatif</button>
-                <button type="button" id="btn-export-rdm" class="btn btn-sm btn-primary">CSV RDM</button>
+                <button type="button" id="btn-export-rdm-xlsx" class="btn btn-sm btn-primary">⬇️ Unduh Nilai (.xlsx)</button>
               </div>
             </div>
+
             <div class="table-wrap">
               <table>
                 <thead id="rdm-thead"></thead>
@@ -412,45 +394,74 @@
           </div>
         </section>
 
-        <!-- JURNAL MENGAJAR -->
+        <!-- JURNAL MENGAJAR (PER ROMBEL & MAPEL) -->
         <section id="tab-jurnal" class="tab-panel hidden">
           <div class="card">
-            <h2 style="margin:0 0 12px;font-size:17px;">Jurnal Mengajar</h2>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+              <h2 style="margin:0;font-size:17px;">Jurnal Mengajar Per Rombel</h2>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <select id="jurnal-filter-rombel" style="width:auto;padding:7px 10px;font-size:12.5px;"></select>
+                <button type="button" id="btn-edit-jurnal-rombel" class="btn btn-sm btn-gold">✏️ Edit Rombel</button>
+              </div>
+            </div>
+
             <form id="jurnal-form" class="grid-2" style="margin-bottom:14px;">
               <div><label for="j-tgl">Tanggal</label><input id="j-tgl" type="date" required /></div>
               <div><label for="j-hari">Hari (Otomatis)</label><input id="j-hari" readonly /></div>
-              <div><label for="j-rombel">Rombel</label><input id="j-rombel" placeholder="XI.11" required /></div>
-              <div><label for="j-mapel">Mapel</label><input id="j-mapel" placeholder="Ilmu Hadis" required /></div>
+              <div><label for="j-rombel">Rombel</label><input id="j-rombel" list="rombel-datalist" placeholder="Pilih/ketik rombel" required /></div>
+              <div><label for="j-mapel">Mapel</label><select id="j-mapel" required></select></div>
               <div style="grid-column:1/-1;"><label for="j-materi">Materi & Refleksi</label><textarea id="j-materi" rows="2" required></textarea></div>
               <button type="submit" class="btn btn-primary btn-sm">Simpan Jurnal</button>
             </form>
+            <datalist id="rombel-datalist"></datalist>
             <div id="jurnal-list" style="display:flex;flex-direction:column;gap:8px;"></div>
           </div>
         </section>
 
-        <!-- PROFIL, TEMA & BACKUP -->
+        <!-- PROFIL, LOGO, MAPEL, TEMA & BACKUP -->
         <section id="tab-profil" class="tab-panel hidden">
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
-              <h2 style="margin:0;font-size:17px;">Profil Guru, Tema & Backup JSON</h2>
+              <h2 style="margin:0;font-size:17px;">Profil Guru, Logo, Mapel & Backup</h2>
               <button type="button" class="btn btn-sm" data-tab="dashboard">← Kembali ke Dashboard</button>
             </div>
-            <div style="margin-bottom:14px;">
-              <label for="profil-theme">Tema Tampilan Aplikasi</label>
-              <select id="profil-theme">
-                <option value="emerald-ivory">1. Hijau Zamrud & Putih Gading</option>
-                <option value="slate-indigo">2. Slate Elegan & Indigo</option>
-                <option value="marun-emas">3. Marun Hangat & Emas</option>
-                <option value="safir-perak">4. Biru Safir & Perak</option>
-              </select>
+
+            <div class="grid-2" style="margin-bottom:14px;">
+              <div>
+                <label for="profil-logo">Unggah Logo Madrasah / Guru</label>
+                <input id="profil-logo" type="file" accept="image/*" />
+                <div style="margin-top:6px;display:flex;gap:8px;align-items:center;">
+                  <div class="logo-box" id="profil-logo-preview" style="width:48px;height:48px;">AG</div>
+                  <button type="button" id="btn-clear-logo" class="btn btn-sm">Hapus Logo</button>
+                </div>
+              </div>
+              <div>
+                <label for="profil-theme">Tema Tampilan Aplikasi</label>
+                <select id="profil-theme">
+                  <option value="emerald-ivory">1. Hijau Zamrud & Putih Gading</option>
+                  <option value="slate-indigo">2. Slate Elegan & Indigo</option>
+                  <option value="marun-emas">3. Marun Hangat & Emas</option>
+                  <option value="safir-perak">4. Biru Safir & Perak</option>
+                </select>
+              </div>
             </div>
-            <form id="profil-form" class="grid-2" style="margin-bottom:14px;">
+
+            <form id="profil-form" class="grid-2" style="margin-bottom:16px;">
               <div><label for="p-nama">Nama & Gelar</label><input id="p-nama" /></div>
-              <div><label for="p-mapel">Jabatan / Mapel</label><input id="p-mapel" /></div>
               <div><label for="p-tapel">Tahun Pelajaran</label><input id="p-tapel" placeholder="2026/2027" /></div>
               <div><label for="p-kamad">Kepala Madrasah</label><input id="p-kamad" /></div>
-              <button type="submit" class="btn btn-primary btn-sm">Simpan Profil</button>
+              <div style="display:flex;align-items:flex-end;"><button type="submit" class="btn btn-primary btn-sm">Simpan Profil</button></div>
             </form>
+
+            <div style="border-top:1px solid var(--border);padding-top:14px;margin-bottom:14px;">
+              <h3 style="margin:0 0 8px;font-size:15px;">Daftar Mapel Guru</h3>
+              <form id="mapel-form" style="display:flex;gap:8px;margin-bottom:10px;">
+                <input id="new-mapel" placeholder="Tambah mapel lain (mis. Fiqih, Akidah Akhlak, SKI)" required />
+                <button type="submit" class="btn btn-primary btn-sm">+ Tambah</button>
+              </form>
+              <div id="mapel-chips" class="chips"></div>
+            </div>
+
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" id="btn-backup" class="btn btn-sm btn-primary">Unduh Backup JSON</button>
               <label class="btn btn-sm" style="cursor:pointer;">
@@ -473,8 +484,8 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'agmm_v3_state';
-    const THEME_KEY = 'agmm_v3_theme';
+    const STORAGE_KEY = 'agmm_v4_state';
+    const THEME_KEY = 'agmm_v4_theme';
     const HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
 
     const defaultState = () => ({
@@ -483,13 +494,14 @@
         id: 'm-1',
         nama: 'MIS Darussalam',
         pin: '',
-        profil: { nama: 'Ustadz/Ustadzah', mapel: 'Ilmu Hadis', tapel: '2026/2027', kamad: 'Kepala Madrasah' },
+        logo: '',
+        profil: { nama: 'Ustadz/Ustadzah', tapel: '2026/2027', kamad: 'Kepala Madrasah' },
+        mapelList: ['Ilmu Hadis', 'Al-Qur\'an Hadis', 'Fiqih'],
         murid: [],
         absensi: {},
-        tp: [],
         sumatifCount: 2,
-        nilai: {}, // { [nisn]: { idSiswa, nis, f, sumatif: {}, sas } }
-        jurnal: []
+        nilaiByRombelMapel: {}, // { [rombel]: { [mapel]: { [nisn]: { f, sumatif: {}, sas } } } }
+        jurnalByRombel: {}      // { [rombel]: [ { tanggal, hari, mapel, materi } ] }
       }]
     });
 
@@ -501,10 +513,10 @@
       const t = theme || 'emerald-ivory';
       document.body.setAttribute('data-theme', t);
       localStorage.setItem(THEME_KEY, t);
-      const lt = document.getElementById('login-theme');
-      const pt = document.getElementById('profil-theme');
-      if (lt) lt.value = t;
-      if (pt) pt.value = t;
+      ['login-theme', 'profil-theme'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = t;
+      });
     }
 
     function loadState() {
@@ -525,10 +537,66 @@
     }
     function normalizeRombelKey(r) { return cleanCell(r).replace(/\s+/g, ' ').toLowerCase(); }
 
-    function setNotice(id, msg) {
-      const el = document.getElementById(id);
-      el.textContent = msg;
-      el.classList.remove('hidden');
+    function renderLogos(m) {
+      const initials = (m.nama || 'AG').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+      const content = m.logo ? `<img src="${m.logo}" alt="Logo" />` : initials;
+      ['sb-logo-box', 'hdr-logo-box', 'hero-logo-box', 'profil-logo-preview'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = content;
+      });
+    }
+
+    function getAllRombels(m) {
+      const set = new Set([
+        ...m.murid.map(s => s.rombel).filter(Boolean),
+        ...Object.keys(m.nilaiByRombelMapel || {}),
+        ...Object.keys(m.jurnalByRombel || {})
+      ]);
+      return [...set];
+    }
+
+    function renameRombel(m, oldName, newName) {
+      const oldClean = cleanCell(oldName);
+      const newClean = cleanCell(newName);
+      if (!oldClean || !newClean || oldClean === newClean) return false;
+
+      m.murid.forEach(s => { if (s.rombel === oldClean) s.rombel = newClean; });
+
+      m.nilaiByRombelMapel = m.nilaiByRombelMapel || {};
+      if (m.nilaiByRombelMapel[oldClean]) {
+        m.nilaiByRombelMapel[newClean] = {
+          ...(m.nilaiByRombelMapel[newClean] || {}),
+          ...m.nilaiByRombelMapel[oldClean]
+        };
+        delete m.nilaiByRombelMapel[oldClean];
+      }
+
+      m.jurnalByRombel = m.jurnalByRombel || {};
+      if (m.jurnalByRombel[oldClean]) {
+        m.jurnalByRombel[newClean] = [
+          ...(m.jurnalByRombel[oldClean] || []),
+          ...(m.jurnalByRombel[newClean] || [])
+        ];
+        delete m.jurnalByRombel[oldClean];
+      }
+
+      saveState();
+      return true;
+    }
+
+    function promptRenameRombel(defaultRombel = '') {
+      const m = getCurrentMadrasah();
+      const rombels = getAllRombels(m);
+      if (!rombels.length) return alert('Belum ada rombel untuk diubah.');
+      const target = defaultRombel || rombels[0];
+      const next = prompt(`Ubah nama rombel "${target}" menjadi:`, target);
+      if (!next) return;
+      if (renameRombel(m, target, next)) {
+        document.getElementById('filter-rombel').value = cleanCell(next);
+        document.getElementById('rdm-rombel').value = cleanCell(next);
+        document.getElementById('jurnal-filter-rombel').value = cleanCell(next);
+        renderAll();
+      }
     }
 
     function mapEmisRows(rows, fallbackSheetName = '') {
@@ -564,10 +632,10 @@
     }
 
     function upsertMuridByRombel(m, incoming, replaceSameRombels = false) {
-      const incomingRombelKeys = new Set(incoming.map(s => normalizeRombelKey(s.rombel)));
+      const incomingKeys = new Set(incoming.map(s => normalizeRombelKey(s.rombel)));
       let base = m.murid;
-      if (replaceSameRombels && incomingRombelKeys.size > 0) {
-        base = base.filter(s => !incomingRombelKeys.has(normalizeRombelKey(s.rombel)));
+      if (replaceSameRombels && incomingKeys.size > 0) {
+        base = base.filter(s => !incomingKeys.has(normalizeRombelKey(s.rombel)));
       }
       const map = new Map(base.map(s => [`${normalizeRombelKey(s.rombel)}__${s.nisn}`, s]));
       let added = 0, updated = 0;
@@ -577,62 +645,7 @@
         else { map.set(key, item); added++; }
       });
       m.murid = Array.from(map.values());
-      return { added, updated, rombelCount: incomingRombelKeys.size };
-    }
-
-    function parseTemplateRows(rows, sheetName) {
-      let namaKegiatan = sheetName;
-      let materi = '';
-      let kktp = 70;
-      let kelasMapel = '';
-      let headerIdx = -1;
-
-      for (let i = 0; i < Math.min(rows.length, 15); i++) {
-        const row = rows[i] || [];
-        const label = cleanCell(row[0]).toLowerCase();
-        if (label === 'nama' && cleanCell(row[1])) namaKegiatan = cleanCell(row[1]);
-        if (label === 'materi' && cleanCell(row[1])) materi = cleanCell(row[1]);
-        if (label === 'kktp') {
-          const val = Number(cleanCell(row[1]) || cleanCell(row[2]) || 70);
-          if (!Number.isNaN(val) && val > 0) kktp = val;
-        }
-        for (let c = 0; c < row.length; c++) {
-          if (cleanCell(row[c]).toLowerCase().includes('kelas/mapel') && cleanCell(row[c + 1])) {
-            kelasMapel = cleanCell(row[c + 1]);
-          }
-        }
-        const joined = row.map(x => cleanCell(x).toLowerCase()).join('|');
-        if (joined.includes('nisn') && joined.includes('nama') && joined.includes('nilai')) {
-          headerIdx = i;
-          break;
-        }
-      }
-      if (headerIdx < 0) return { namaKegiatan, materi, kktp, kelasMapel, items: [] };
-
-      const headers = rows[headerIdx].map(x => cleanCell(x).toLowerCase());
-      const cId = headers.findIndex(h => h.includes('id siswa'));
-      const cNis = headers.findIndex(h => h === 'nis');
-      const cNisn = headers.findIndex(h => h === 'nisn');
-      const cNama = headers.findIndex(h => h === 'nama' || h.includes('nama'));
-      const cNilai = headers.findIndex(h => h === 'nilai');
-
-      const items = [];
-      for (let i = headerIdx + 1; i < rows.length; i++) {
-        const r = rows[i] || [];
-        const nama = cleanCell(r[cNama >= 0 ? cNama : 4]);
-        const nisn = cleanCell(r[cNisn >= 0 ? cNisn : 3]);
-        if (!nama && !nisn) continue;
-        const rawNilai = cleanCell(r[cNilai >= 0 ? cNilai : 5]);
-        const nilai = rawNilai === '' ? null : Number(rawNilai);
-        items.push({
-          idSiswa: cleanCell(r[cId >= 0 ? cId : 1]),
-          nis: cleanCell(r[cNis >= 0 ? cNis : 2]),
-          nisn,
-          nama,
-          nilai: Number.isNaN(nilai) ? null : nilai
-        });
-      }
-      return { namaKegiatan, materi, kktp, kelasMapel, items };
+      return { added, updated, rombelCount: incomingKeys.size };
     }
 
     function setActiveTab(tab) {
@@ -668,30 +681,45 @@
       if (!m) renderLogin(); else setActiveTab('dashboard');
     }
 
+    function fillSelect(selectEl, options, keepValue = true) {
+      const prev = selectEl.value;
+      selectEl.innerHTML = options.map(o => `<option value="${o}">${o}</option>`).join('');
+      if (keepValue && options.includes(prev)) selectEl.value = prev;
+    }
+
     function renderAll() {
       const m = getCurrentMadrasah();
       if (!m) return;
-      m.nilai = m.nilai || {};
-      const rombels = [...new Set(m.murid.map(s => s.rombel).filter(Boolean))];
+      m.mapelList = m.mapelList?.length ? m.mapelList : ['Ilmu Hadis'];
+      m.nilaiByRombelMapel = m.nilaiByRombelMapel || {};
+      m.jurnalByRombel = m.jurnalByRombel || {};
+
+      renderLogos(m);
+      const rombels = getAllRombels(m);
       const sCount = m.sumatifCount || 2;
 
       document.getElementById('sb-madrasah-name').textContent = m.nama;
       document.getElementById('sb-guru-name').textContent = m.profil.nama || 'Guru';
       document.getElementById('hdr-subtitle').textContent = `${m.nama} • ${m.profil.tapel || ''}`;
       document.getElementById('hero-greeting').textContent = `Assalamu'alaikum, ${m.profil.nama || 'Guru'}`;
-      document.getElementById('hero-meta').textContent = `${m.nama} • ${m.profil.mapel || 'Pendidik'} • TP ${m.profil.tapel || '-'}`;
+      document.getElementById('hero-meta').textContent = `${m.nama} • ${m.mapelList.join(', ')} • TP ${m.profil.tapel || '-'}`;
 
       document.getElementById('stat-murid').textContent = m.murid.length;
       document.getElementById('stat-rombel').textContent = rombels.length;
-      document.getElementById('stat-sumatif').textContent = sCount;
-      document.getElementById('stat-jurnal').textContent = m.jurnal.length;
+      document.getElementById('stat-mapel').textContent = m.mapelList.length;
+      const totalJurnal = Object.values(m.jurnalByRombel).reduce((sum, arr) => sum + (arr?.length || 0), 0);
+      document.getElementById('stat-jurnal').textContent = totalJurnal;
 
-      // Chips rombel
-      document.getElementById('rombel-chips').innerHTML = rombels.length
-        ? rombels.map(r => `<span class="chip">${r} (${m.murid.filter(s => s.rombel === r).length})</span>`).join('')
-        : '';
+      // Datalist rombel
+      document.getElementById('rombel-datalist').innerHTML = rombels.map(r => `<option value="${r}"></option>`).join('');
 
-      // Filter rombel EMIS
+      // Rombel chips & filter
+      document.getElementById('rombel-chips').innerHTML = rombels.map(r => {
+        const cnt = m.murid.filter(s => s.rombel === r).length;
+        return `<span class="chip">${r} (${cnt}) <button type="button" title="Edit nama rombel" data-rename-chip="${r}">✎</button></span>`;
+      }).join('');
+      document.querySelectorAll('[data-rename-chip]').forEach(btn => btn.addEventListener('click', () => promptRenameRombel(btn.dataset.renameChip)));
+
       const filterRombelSel = document.getElementById('filter-rombel');
       const prevFilter = filterRombelSel.value;
       filterRombelSel.innerHTML = '<option value="">Semua Rombel</option>' + rombels.map(r => `<option value="${r}">${r}</option>`).join('');
@@ -715,32 +743,28 @@
             </td>
           </tr>
         `;
-      }).join('') || '<tr><td colspan="6">Belum ada data murid. Unggah file EMIS 4.0 (.xlsx / .csv) di atas.</td></tr>';
+      }).join('') || '<tr><td colspan="6">Belum ada data murid.</td></tr>';
 
-      document.querySelectorAll('[data-edit-m]').forEach(b => {
-        b.addEventListener('click', () => {
-          const idx = Number(b.dataset.editM);
-          const s = m.murid[idx];
-          if (!s) return;
-          editingMuridIdx = idx;
-          document.getElementById('m-nisn').value = s.nisn;
-          document.getElementById('m-nama').value = s.nama;
-          document.getElementById('m-lp').value = s.lp || 'L';
-          document.getElementById('m-rombel').value = s.rombel;
-          document.getElementById('m-wali').value = s.wali || '';
-          document.getElementById('btn-save-murid').textContent = 'Simpan Perubahan';
-          document.getElementById('btn-cancel-edit-murid').classList.remove('hidden');
-        });
-      });
+      document.querySelectorAll('[data-edit-m]').forEach(b => b.addEventListener('click', () => {
+        const idx = Number(b.dataset.editM);
+        const s = m.murid[idx];
+        if (!s) return;
+        editingMuridIdx = idx;
+        document.getElementById('m-nisn').value = s.nisn;
+        document.getElementById('m-nama').value = s.nama;
+        document.getElementById('m-lp').value = s.lp || 'L';
+        document.getElementById('m-rombel').value = s.rombel;
+        document.getElementById('m-wali').value = s.wali || '';
+        document.getElementById('btn-save-murid').textContent = 'Simpan Perubahan';
+        document.getElementById('btn-cancel-edit-murid').classList.remove('hidden');
+      }));
 
-      document.querySelectorAll('[data-del-m]').forEach(b => {
-        b.addEventListener('click', () => {
-          m.murid.splice(Number(b.dataset.delM), 1);
-          if (editingMuridIdx === Number(b.dataset.delM)) resetMuridForm();
-          saveState();
-          renderAll();
-        });
-      });
+      document.querySelectorAll('[data-del-m]').forEach(b => b.addEventListener('click', () => {
+        m.murid.splice(Number(b.dataset.delM), 1);
+        if (editingMuridIdx === Number(b.dataset.delM)) resetMuridForm();
+        saveState();
+        renderAll();
+      }));
 
       // Absensi
       const absRombelSel = document.getElementById('abs-rombel');
@@ -772,29 +796,31 @@
         renderAll();
       }));
 
-      // TP/LM
-      document.getElementById('tp-list').innerHTML = m.tp.length
-        ? m.tp.map(t => `<div style="margin-bottom:4px;">• <strong>${t.kode}</strong> (KKTP ${t.kktp}): ${t.desc}</div>`).join('')
-        : 'Belum ada TP/LM. Akan terisi otomatis saat mengunggah Template Nilai Sumatif.';
-
-      // RDM Rombel Filter
+      // RDM per Rombel & Mapel
       const rdmRombelSel = document.getElementById('rdm-rombel');
-      const prevRdmR = rdmRombelSel.value;
-      rdmRombelSel.innerHTML = '<option value="">Semua Rombel</option>' + rombels.map(r => `<option value="${r}">${r}</option>`).join('');
-      if (rombels.includes(prevRdmR)) rdmRombelSel.value = prevRdmR;
+      fillSelect(rdmRombelSel, rombels.length ? rombels : ['Umum']);
+      const activeRdmRombel = rdmRombelSel.value || rombels[0] || 'Umum';
 
-      const rdmMurid = rdmRombelSel.value ? m.murid.filter(s => s.rombel === rdmRombelSel.value) : m.murid;
+      const rdmMapelSel = document.getElementById('rdm-mapel');
+      fillSelect(rdmMapelSel, m.mapelList);
+      const activeRdmMapel = rdmMapelSel.value || m.mapelList[0];
+
+      m.nilaiByRombelMapel[activeRdmRombel] = m.nilaiByRombelMapel[activeRdmRombel] || {};
+      m.nilaiByRombelMapel[activeRdmRombel][activeRdmMapel] = m.nilaiByRombelMapel[activeRdmRombel][activeRdmMapel] || {};
+      const nilaiMap = m.nilaiByRombelMapel[activeRdmRombel][activeRdmMapel];
+
+      const rdmMurid = m.murid.filter(s => s.rombel === activeRdmRombel);
       let headHtml = '<tr><th>NISN</th><th>Nama (Terkunci)</th><th>Formatif</th>';
       for (let i = 1; i <= sCount; i++) headHtml += `<th>SUM ${i}</th>`;
       headHtml += '<th>SAS</th><th>Nilai Akhir</th></tr>';
       document.getElementById('rdm-thead').innerHTML = headHtml;
 
       document.getElementById('rdm-tbody').innerHTML = rdmMurid.map(s => {
-        const rec = m.nilai[s.nisn] || { f: 0, sumatif: {}, sas: 0 };
+        const rec = nilaiMap[s.nisn] || { f: 0, sumatif: {}, sas: 0 };
         const f = Number(rec.f ?? 0);
         const sas = Number(rec.sas ?? 0);
         const sumVals = [];
-        for (let i = 1; i <= sCount; i++) sumVals.push(Number(rec.sumatif?.[`SUM ${i}`] ?? rec.sumatif?.[i - 1] ?? 0));
+        for (let i = 1; i <= sCount; i++) sumVals.push(Number(rec.sumatif?.[`SUM ${i}`] ?? 0));
         const avgSum = sumVals.reduce((a, b) => a + b, 0) / sCount;
         const akhir = Math.round((f + avgSum + sas) / 3);
 
@@ -806,32 +832,46 @@
         row += `<td><input type="number" min="0" max="100" value="${sas}" data-rdm="${s.nisn}|sas" style="width:68px;" /></td>`;
         row += `<td><strong>${akhir}</strong></td>`;
         return `<tr>${row}</tr>`;
-      }).join('') || '<tr><td colspan="6">Impor murid atau Template Nilai RDM terlebih dahulu.</td></tr>';
+      }).join('') || `<tr><td colspan="6">Belum ada murid pada rombel ${activeRdmRombel}.</td></tr>`;
 
       document.querySelectorAll('[data-rdm]').forEach(inp => inp.addEventListener('change', () => {
         const [nisn, kind, key] = inp.dataset.rdm.split('|');
-        m.nilai[nisn] = m.nilai[nisn] || { f: 0, sumatif: {}, sas: 0 };
+        nilaiMap[nisn] = nilaiMap[nisn] || { f: 0, sumatif: {}, sas: 0 };
         const v = Number(inp.value || 0);
-        if (kind === 'f') m.nilai[nisn].f = v;
-        else if (kind === 'sas') m.nilai[nisn].sas = v;
-        else { m.nilai[nisn].sumatif = m.nilai[nisn].sumatif || {}; m.nilai[nisn].sumatif[key] = v; }
+        if (kind === 'f') nilaiMap[nisn].f = v;
+        else if (kind === 'sas') nilaiMap[nisn].sas = v;
+        else { nilaiMap[nisn].sumatif = nilaiMap[nisn].sumatif || {}; nilaiMap[nisn].sumatif[key] = v; }
         saveState();
         renderAll();
       }));
 
-      // Jurnal
-      document.getElementById('jurnal-list').innerHTML = m.jurnal.map(j => `
+      // Jurnal per Rombel & Mapel
+      const jFilterSel = document.getElementById('jurnal-filter-rombel');
+      fillSelect(jFilterSel, rombels.length ? rombels : ['Umum']);
+      const activeJurnalRombel = jFilterSel.value || rombels[0] || 'Umum';
+      document.getElementById('j-rombel').value = document.getElementById('j-rombel').value || activeJurnalRombel;
+      fillSelect(document.getElementById('j-mapel'), m.mapelList);
+
+      const jRows = m.jurnalByRombel[activeJurnalRombel] || [];
+      document.getElementById('jurnal-list').innerHTML = jRows.map(j => `
         <div style="border:1px solid var(--border);border-radius:12px;padding:12px;font-size:13px;">
-          <strong>${j.hari}, ${j.tanggal}</strong> • ${j.rombel} • ${j.mapel}
+          <strong>${j.hari}, ${j.tanggal}</strong> • <span class="chip" style="margin:0;">${activeJurnalRombel}</span> • <strong>${j.mapel}</strong>
           <div style="color:var(--muted);margin-top:4px;">${j.materi}</div>
         </div>
-      `).join('') || '<div style="font-size:13px;color:var(--muted);">Belum ada jurnal.</div>';
+      `).join('') || `<div style="font-size:13px;color:var(--muted);">Belum ada jurnal untuk rombel ${activeJurnalRombel}.</div>`;
 
-      // Profil
+      // Profil & Mapel chips
       document.getElementById('p-nama').value = m.profil.nama || '';
-      document.getElementById('p-mapel').value = m.profil.mapel || '';
       document.getElementById('p-tapel').value = m.profil.tapel || '';
       document.getElementById('p-kamad').value = m.profil.kamad || '';
+      document.getElementById('mapel-chips').innerHTML = m.mapelList.map((mp, idx) => `
+        <span class="chip">${mp} ${m.mapelList.length > 1 ? `<button type="button" data-del-mp="${idx}">×</button>` : ''}</span>
+      `).join('');
+      document.querySelectorAll('[data-del-mp]').forEach(b => b.addEventListener('click', () => {
+        m.mapelList.splice(Number(b.dataset.delMp), 1);
+        saveState();
+        renderAll();
+      }));
     }
 
     function resetMuridForm() {
@@ -864,7 +904,12 @@
       const pin = document.getElementById('new-madrasah-pin').value.trim();
       if (!nama) return;
       const id = 'm-' + Date.now();
-      state.madrasah.push({ id, nama, pin, profil: { nama: 'Guru', mapel: '', tapel: '2026/2027', kamad: '' }, murid: [], absensi: {}, tp: [], sumatifCount: 2, nilai: {}, jurnal: [] });
+      state.madrasah.push({
+        id, nama, pin, logo: '',
+        profil: { nama: 'Guru', tapel: '2026/2027', kamad: '' },
+        mapelList: ['Ilmu Hadis', 'Fiqih'],
+        murid: [], absensi: {}, sumatifCount: 2, nilaiByRombelMapel: {}, jurnalByRombel: {}
+      });
       selectedLoginId = id;
       saveState();
       e.target.reset();
@@ -874,7 +919,12 @@
     document.getElementById('btn-logout').addEventListener('click', () => { state.activeMadrasahId = null; saveState(); syncAuthView(); });
     document.getElementById('btn-switch-madrasah').addEventListener('click', () => { state.activeMadrasahId = null; saveState(); syncAuthView(); });
 
-    // Impor EMIS 4.0 (.xlsx/.csv) -> 1 rombel = 1 rombel, 2 rombel = 2 rombel
+    // Edit nama rombel
+    document.getElementById('btn-rename-rombel').addEventListener('click', () => promptRenameRombel(document.getElementById('filter-rombel').value));
+    document.getElementById('btn-edit-rdm-rombel').addEventListener('click', () => promptRenameRombel(document.getElementById('rdm-rombel').value));
+    document.getElementById('btn-edit-jurnal-rombel').addEventListener('click', () => promptRenameRombel(document.getElementById('jurnal-filter-rombel').value));
+
+    // Impor EMIS 4.0 murid
     document.getElementById('emis-file').addEventListener('change', e => {
       const file = e.target.files?.[0];
       if (!file) return;
@@ -894,9 +944,11 @@
           const res = upsertMuridByRombel(m, parsed, true);
           saveState();
           renderAll();
-          setNotice('emis-status', `Impor selesai: ${res.rombelCount} rombel terdeteksi (${parsed.length} murid, +${res.added} baru, ${res.updated} diperbarui).`);
+          const el = document.getElementById('emis-status');
+          el.textContent = `Impor selesai: ${res.rombelCount} rombel (${parsed.length} murid, +${res.added} baru, ${res.updated} diperbarui).`;
+          el.classList.remove('hidden');
         } catch (err) {
-          setNotice('emis-status', 'Gagal mengimpor EMIS: ' + (err?.message || 'format tidak sesuai.'));
+          alert('Gagal mengimpor EMIS: ' + (err?.message || 'error'));
         }
       };
       if (ext === 'csv') reader.readAsText(file); else reader.readAsArrayBuffer(file);
@@ -917,11 +969,8 @@
         wali: cleanCell(document.getElementById('m-wali').value),
         nik: ''
       };
-      if (editingMuridIdx !== null && m.murid[editingMuridIdx]) {
-        m.murid[editingMuridIdx] = { ...m.murid[editingMuridIdx], ...item };
-      } else {
-        upsertMuridByRombel(m, [item], false);
-      }
+      if (editingMuridIdx !== null && m.murid[editingMuridIdx]) m.murid[editingMuridIdx] = { ...m.murid[editingMuridIdx], ...item };
+      else upsertMuridByRombel(m, [item], false);
       resetMuridForm();
       saveState();
       renderAll();
@@ -944,133 +993,9 @@
       downloadFile(rows.join('\n'), 'emis_4_0.csv', 'text/csv;charset=utf-8;');
     });
 
-    // Impor Template Nilai Sumatif RDM (.xlsx)
-    document.getElementById('rdm-sumatif-file').addEventListener('change', e => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const m = getCurrentMadrasah();
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const wb = XLSX.read(new Uint8Array(reader.result), { type: 'array' });
-          let maxSum = m.sumatifCount || 2;
-          let mapelInfo = '';
-          let totalNilai = 0;
-          const rombelFromFile = file.name.match(/-(XI\.[^-.]+|X\.[^-.]+|XII\.[^-.]+)-/i)?.[1] || 'XI.11';
-
-          wb.SheetNames.forEach((sheetName, idx) => {
-            const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, defval: '' });
-            const parsed = parseTemplateRows(rows, sheetName);
-            if (parsed.kelasMapel) mapelInfo = parsed.kelasMapel;
-            const sumMatch = parsed.namaKegiatan.match(/(\d+)/);
-            const sumIdx = sumMatch ? Number(sumMatch[1]) : (idx + 1);
-            if (parsed.items.length > 0) {
-              maxSum = Math.max(maxSum, sumIdx);
-              if (parsed.materi) {
-                const exists = m.tp.some(t => t.kode === parsed.namaKegiatan);
-                if (!exists) m.tp.push({ kode: parsed.namaKegiatan, desc: parsed.materi, kktp: parsed.kktp });
-              }
-              upsertMuridByRombel(m, parsed.items.map(it => ({
-                nisn: it.nisn || `TMP-${it.nis}`,
-                nama: it.nama,
-                lp: 'L',
-                rombel: parsed.kelasMapel ? parsed.kelasMapel.split('/')[0] : rombelFromFile,
-                wali: '',
-                nik: it.nis
-              })), false);
-
-              parsed.items.forEach(it => {
-                if (!it.nisn || it.nilai === null) return;
-                m.nilai[it.nisn] = m.nilai[it.nisn] || { f: 0, sumatif: {}, sas: 0 };
-                m.nilai[it.nisn].idSiswa = it.idSiswa;
-                m.nilai[it.nisn].nis = it.nis;
-                m.nilai[it.nisn].sumatif = m.nilai[it.nisn].sumatif || {};
-                m.nilai[it.nisn].sumatif[`SUM ${sumIdx}`] = it.nilai;
-                totalNilai++;
-              });
-            }
-          });
-          m.sumatifCount = maxSum;
-          if (mapelInfo) document.getElementById('rdm-meta').textContent = `Kelas/Mapel: ${mapelInfo}`;
-          saveState();
-          renderAll();
-          setNotice('rdm-status', `Template Sumatif terimpor: ${wb.SheetNames.length} sheet diperiksa, ${totalNilai} nilai tersimpan (SUM 1–${maxSum}).`);
-        } catch (err) {
-          setNotice('rdm-status', 'Gagal membaca Template Sumatif: ' + (err?.message || 'error'));
-        }
-      };
-      reader.readAsArrayBuffer(file);
-      e.target.value = '';
-    });
-
-    // Impor Template SAS RDM (.xlsx)
-    document.getElementById('rdm-sas-file').addEventListener('change', e => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const m = getCurrentMadrasah();
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const wb = XLSX.read(new Uint8Array(reader.result), { type: 'array' });
-          let count = 0;
-          let mapelInfo = '';
-          wb.SheetNames.forEach(sheetName => {
-            const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, defval: '' });
-            const parsed = parseTemplateRows(rows, sheetName);
-            if (parsed.kelasMapel) mapelInfo = parsed.kelasMapel;
-            parsed.items.forEach(it => {
-              if (!it.nisn || it.nilai === null) return;
-              m.nilai[it.nisn] = m.nilai[it.nisn] || { f: 0, sumatif: {}, sas: 0 };
-              m.nilai[it.nisn].idSiswa = it.idSiswa;
-              m.nilai[it.nisn].nis = it.nis;
-              m.nilai[it.nisn].sas = it.nilai;
-              count++;
-            });
-          });
-          if (mapelInfo) document.getElementById('rdm-meta').textContent = `Kelas/Mapel: ${mapelInfo}`;
-          saveState();
-          renderAll();
-          setNotice('rdm-status', `Template SAS terimpor: ${count} nilai SAS tersimpan.`);
-        } catch (err) {
-          setNotice('rdm-status', 'Gagal membaca Template SAS: ' + (err?.message || 'error'));
-        }
-      };
-      reader.readAsArrayBuffer(file);
-      e.target.value = '';
-    });
-
-    // Unduh Template RDM kompatibel
-    function downloadRdmTemplate(type) {
-      const m = getCurrentMadrasah();
-      const wb = XLSX.utils.book_new();
-      const sheetNames = type === 'sas' ? ['SAS 1'] : ['SUM 1', 'SUM 2'];
-      sheetNames.forEach((name, idx) => {
-        const aoa = [
-          [type === 'sas' ? 'Template SAS' : 'Template Nilai Sumatif', '', '', '', '', ''],
-          ['Nama', name, '', 'Kelas/Mapel:', m.profil.mapel ? `XI.11/${m.profil.mapel}` : 'XI.11/Ilmu Hadis', ''],
-          ['Materi', m.tp[idx]?.desc || '', '', '', '', ''],
-          ['', '', '', '', '', ''],
-          ['KKTP', '', m.tp[idx]?.kktp || 70, '', '', ''],
-          ['No', 'ID Siswa', 'NIS', 'Nisn', 'Nama', 'Nilai']
-        ];
-        m.murid.forEach((s, i) => {
-          const rec = m.nilai[s.nisn] || {};
-          const val = type === 'sas' ? (rec.sas ?? '') : (rec.sumatif?.[name] ?? '');
-          aoa.push([i + 1, rec.idSiswa || '', rec.nis || '', s.nisn, s.nama, val]);
-        });
-        const ws = XLSX.utils.aoa_to_sheet(aoa);
-        XLSX.utils.book_append_sheet(wb, ws, name);
-      });
-      XLSX.writeFile(wb, type === 'sas' ? 'Template_SAS_RDM.xlsx' : 'Template_Nilai_Sumatif_RDM.xlsx');
-    }
-
-    document.getElementById('btn-dl-tpl-sumatif').addEventListener('click', () => downloadRdmTemplate('sumatif'));
-    document.getElementById('btn-dl-tpl-sas').addEventListener('click', () => downloadRdmTemplate('sas'));
-
+    // Absensi
     document.getElementById('abs-rombel').addEventListener('change', renderAll);
     document.getElementById('abs-tanggal').addEventListener('change', renderAll);
-    document.getElementById('rdm-rombel').addEventListener('change', renderAll);
-
     document.getElementById('btn-semua-hadir').addEventListener('click', () => {
       const m = getCurrentMadrasah();
       const tgl = document.getElementById('abs-tanggal').value;
@@ -1080,15 +1005,9 @@
       renderAll();
     });
 
-    document.getElementById('tp-form').addEventListener('submit', e => {
-      e.preventDefault();
-      const m = getCurrentMadrasah();
-      m.tp.push({ kode: document.getElementById('tp-kode').value.trim(), desc: document.getElementById('tp-desc').value.trim(), kktp: Number(document.getElementById('tp-kktp').value || 70) });
-      saveState();
-      e.target.reset();
-      renderAll();
-    });
-
+    // RDM events & Unduh .xlsx saja
+    document.getElementById('rdm-rombel').addEventListener('change', renderAll);
+    document.getElementById('rdm-mapel').addEventListener('change', renderAll);
     document.getElementById('btn-add-sumatif').addEventListener('click', () => {
       const m = getCurrentMadrasah();
       m.sumatifCount = (m.sumatifCount || 2) + 1;
@@ -1096,42 +1015,126 @@
       renderAll();
     });
 
-    document.getElementById('btn-export-rdm').addEventListener('click', () => {
+    document.getElementById('btn-export-rdm-xlsx').addEventListener('click', () => {
       const m = getCurrentMadrasah();
+      const rombel = document.getElementById('rdm-rombel').value || 'Umum';
+      const mapel = document.getElementById('rdm-mapel').value || m.mapelList[0] || 'Mapel';
       const sCount = m.sumatifCount || 2;
-      const head = ['NISN', 'Nama', 'Formatif', ...Array.from({ length: sCount }, (_, i) => `SUM ${i + 1}`), 'SAS'];
-      const rows = [head.join(',')];
-      m.murid.forEach(s => {
-        const rec = m.nilai[s.nisn] || { f: 0, sumatif: {}, sas: 0 };
-        const sums = Array.from({ length: sCount }, (_, i) => Number(rec.sumatif?.[`SUM ${i + 1}`] ?? 0));
-        rows.push(`"${s.nisn}","${s.nama}",${Number(rec.f ?? 0)},${sums.join(',')},${Number(rec.sas ?? 0)}`);
+      const nilaiMap = m.nilaiByRombelMapel?.[rombel]?.[mapel] || {};
+      const muridRombel = m.murid.filter(s => s.rombel === rombel);
+
+      const wb = XLSX.utils.book_new();
+      const rekapRows = [['No', 'NISN', 'Nama Murid', 'Formatif', ...Array.from({ length: sCount }, (_, i) => `SUM ${i + 1}`), 'SAS', 'Nilai Akhir']];
+      muridRombel.forEach((s, i) => {
+        const rec = nilaiMap[s.nisn] || { f: 0, sumatif: {}, sas: 0 };
+        const f = Number(rec.f ?? 0);
+        const sas = Number(rec.sas ?? 0);
+        const sums = Array.from({ length: sCount }, (_, k) => Number(rec.sumatif?.[`SUM ${k + 1}`] ?? 0));
+        const akhir = Math.round((f + sums.reduce((a, b) => a + b, 0) / sCount + sas) / 3);
+        rekapRows.push([i + 1, s.nisn, s.nama, f, ...sums, sas, akhir]);
       });
-      downloadFile(rows.join('\n'), 'nilai_rdm.csv', 'text/csv;charset=utf-8;');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rekapRows), 'Rekap Nilai');
+
+      for (let k = 1; k <= sCount; k++) {
+        const sumSheet = [
+          ['Template Nilai Sumatif', '', '', '', '', ''],
+          ['Nama', `SUM ${k}`, '', 'Kelas/Mapel:', `${rombel}/${mapel}`, ''],
+          ['No', 'NISN', 'Nama Murid', 'Nilai', '', '']
+        ];
+        muridRombel.forEach((s, i) => {
+          const val = Number(nilaiMap[s.nisn]?.sumatif?.[`SUM ${k}`] ?? 0);
+          sumSheet.push([i + 1, s.nisn, s.nama, val, '', '']);
+        });
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(sumSheet), `SUM ${k}`);
+      }
+
+      const sasSheet = [
+        ['Template SAS', '', '', '', '', ''],
+        ['Nama', 'SAS 1', '', 'Kelas/Mapel:', `${rombel}/${mapel}`, ''],
+        ['No', 'NISN', 'Nama Murid', 'Nilai', '', '']
+      ];
+      muridRombel.forEach((s, i) => {
+        const val = Number(nilaiMap[s.nisn]?.sas ?? 0);
+        sasSheet.push([i + 1, s.nisn, s.nama, val, '', '']);
+      });
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(sasSheet), 'SAS 1');
+
+      const safeName = `${rombel}_${mapel}`.replace(/[^a-zA-Z0-9_-]+/g, '_');
+      XLSX.writeFile(wb, `Nilai_RDM_${safeName}.xlsx`);
     });
 
+    // Jurnal per rombel
+    document.getElementById('jurnal-filter-rombel').addEventListener('change', e => {
+      document.getElementById('j-rombel').value = e.target.value;
+      renderAll();
+    });
     document.getElementById('j-tgl').addEventListener('change', e => {
       const d = new Date(e.target.value + 'T00:00:00');
       document.getElementById('j-hari').value = Number.isNaN(d.getTime()) ? '' : HARI[d.getDay()];
     });
-
     document.getElementById('jurnal-form').addEventListener('submit', e => {
       e.preventDefault();
       const m = getCurrentMadrasah();
+      const rombel = cleanCell(document.getElementById('j-rombel').value) || 'Umum';
       const tanggal = document.getElementById('j-tgl').value;
       const d = new Date(tanggal + 'T00:00:00');
-      m.jurnal.unshift({ tanggal, hari: Number.isNaN(d.getTime()) ? '' : HARI[d.getDay()], rombel: document.getElementById('j-rombel').value.trim(), mapel: document.getElementById('j-mapel').value.trim(), materi: document.getElementById('j-materi').value.trim() });
+      m.jurnalByRombel[rombel] = m.jurnalByRombel[rombel] || [];
+      m.jurnalByRombel[rombel].unshift({
+        tanggal,
+        hari: Number.isNaN(d.getTime()) ? '' : HARI[d.getDay()],
+        mapel: document.getElementById('j-mapel').value,
+        materi: document.getElementById('j-materi').value.trim()
+      });
+      document.getElementById('jurnal-filter-rombel').value = rombel;
       saveState();
       e.target.reset();
+      renderAll();
+    });
+
+    // Logo upload & profil
+    document.getElementById('profil-logo').addEventListener('change', e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const m = getCurrentMadrasah();
+      const reader = new FileReader();
+      reader.onload = () => {
+        m.logo = String(reader.result || '');
+        saveState();
+        renderAll();
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('btn-clear-logo').addEventListener('click', () => {
+      const m = getCurrentMadrasah();
+      m.logo = '';
+      saveState();
       renderAll();
     });
 
     document.getElementById('profil-form').addEventListener('submit', e => {
       e.preventDefault();
       const m = getCurrentMadrasah();
-      m.profil = { nama: document.getElementById('p-nama').value.trim(), mapel: document.getElementById('p-mapel').value.trim(), tapel: document.getElementById('p-tapel').value.trim(), kamad: document.getElementById('p-kamad').value.trim() };
+      m.profil = {
+        nama: document.getElementById('p-nama').value.trim(),
+        tapel: document.getElementById('p-tapel').value.trim(),
+        kamad: document.getElementById('p-kamad').value.trim()
+      };
       saveState();
       renderAll();
       alert('Profil tersimpan.');
+    });
+
+    document.getElementById('mapel-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const m = getCurrentMadrasah();
+      const val = cleanCell(document.getElementById('new-mapel').value);
+      if (!val) return;
+      if (!m.mapelList.includes(val)) m.mapelList.push(val);
+      saveState();
+      e.target.reset();
+      renderAll();
     });
 
     document.getElementById('btn-backup').addEventListener('click', () => downloadFile(JSON.stringify(state, null, 2), 'backup_asisten_guru.json', 'application/json'));
