@@ -112,7 +112,11 @@
       background: var(--surface); border-top: 1px solid var(--border);
       padding-bottom: env(safe-area-inset-bottom);
     }
-    .bnav-btn { border: 0; background: transparent; padding: 10px 4px; font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer; }
+    .bnav-btn {
+      border: 0; background: transparent; padding: 8px 4px; font-size: 10.5px; font-weight: 600;
+      color: var(--muted); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .bnav-btn span.ico { font-size: 15px; line-height: 1; }
     .bnav-btn.active { color: var(--accent); background: var(--accent-soft); font-weight: 700; }
 
     @media (min-width: 1024px) {
@@ -146,7 +150,8 @@
       color: #fff; border-radius: 20px; padding: 20px; margin-bottom: 14px; box-shadow: var(--shadow);
       display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
     }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 14px; }
     .stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow); }
 
@@ -178,8 +183,12 @@
 
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    th, td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; white-space: nowrap; }
+    th, td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; white-space: nowrap; vertical-align: middle; }
     th { background: var(--surface-subtle); font-weight: 700; }
+
+    .inline-edit-wrap { display: inline-flex; align-items: center; gap: 6px; }
+    .inline-edit-input { width: 120px; padding: 5px 8px; font-size: 12px; border-radius: 8px; }
+    .lock-badge { font-size: 10.5px; color: var(--muted); }
 
     .status-group { display: inline-flex; gap: 4px; }
     .pill { border: 1px solid var(--border); background: #fff; padding: 4px 8px; border-radius: 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
@@ -200,31 +209,31 @@
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <span class="chip">✦ Offline-First PWA</span>
         <select id="login-theme" style="width:auto;padding:6px 10px;font-size:12px;">
-          <option value="emerald-ivory">1. Hijau Zamrud & Putih Gading</option>
-          <option value="slate-indigo">2. Slate Elegan & Indigo</option>
-          <option value="marun-emas">3. Marun Hangat & Emas</option>
-          <option value="safir-perak">4. Biru Safir & Perak</option>
+          <option value="emerald-ivory">🎨 1. Hijau Zamrud & Putih Gading</option>
+          <option value="slate-indigo">🎨 2. Slate Elegan & Indigo</option>
+          <option value="marun-emas">🎨 3. Marun Hangat & Emas</option>
+          <option value="safir-perak">🎨 4. Biru Safir & Perak</option>
         </select>
       </div>
-      <h1 style="margin:12px 0 4px;font-size:22px;font-weight:800;">Asisten Guru Multi-Madrasah</h1>
+      <h1 style="margin:12px 0 4px;font-size:22px;font-weight:800;">🏫 Asisten Guru Multi-Madrasah</h1>
       <p style="margin:0;color:var(--muted);font-size:13px;">Data terpisah per madrasah • RDM & Jurnal per rombel • Ekspor .xlsx</p>
 
       <div id="madrasah-list" class="madrasah-grid"></div>
 
       <form id="login-form" style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">
         <div>
-          <label for="login-pin">PIN Madrasah (opsional jika kosong)</label>
+          <label for="login-pin">🔑 PIN Madrasah (opsional jika kosong)</label>
           <input id="login-pin" type="password" inputmode="numeric" placeholder="Masukkan PIN jika diatur" />
         </div>
-        <button type="submit" class="btn btn-primary" style="justify-content:center;padding:11px;">Masuk ke Madrasah</button>
+        <button type="submit" class="btn btn-primary" style="justify-content:center;padding:11px;">🚀 Masuk ke Madrasah</button>
       </form>
 
       <details>
-        <summary class="btn btn-sm btn-gold" style="cursor:pointer;">+ Tambah Tempat Mengajar</summary>
+        <summary class="btn btn-sm btn-gold" style="cursor:pointer;">➕ Tambah Tempat Mengajar</summary>
         <form id="add-madrasah-form" style="margin-top:10px;display:flex;flex-direction:column;gap:8px;">
           <input id="new-madrasah-name" type="text" required placeholder="Contoh: MIS Darussalam / MA Negeri" />
           <input id="new-madrasah-pin" type="password" inputmode="numeric" placeholder="PIN opsional" />
-          <button type="submit" class="btn btn-sm btn-primary">Simpan Madrasah</button>
+          <button type="submit" class="btn btn-sm btn-primary">💾 Simpan Madrasah</button>
         </form>
       </details>
     </div>
@@ -263,13 +272,13 @@
           <button type="button" id="btn-topbar-toggle" class="btn btn-sm desktop-only" title="Toggle Sidebar">☰</button>
           <div class="logo-box mobile-only" id="hdr-logo-box">AG</div>
           <div style="min-width:0;">
-            <div id="hdr-title" style="font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Beranda</div>
+            <div id="hdr-title" style="font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">🏠 Beranda</div>
             <div id="hdr-subtitle" style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">-</div>
           </div>
         </div>
         <div class="no-print" style="display:flex;gap:6px;">
-          <button type="button" class="btn btn-sm mobile-only" data-tab="profil">Profil</button>
-          <button type="button" id="btn-logout" class="btn btn-sm">Keluar</button>
+          <button type="button" class="btn btn-sm mobile-only" data-tab="profil">⚙️ Profil</button>
+          <button type="button" id="btn-logout" class="btn btn-sm">🚪 Keluar</button>
         </div>
       </header>
 
@@ -279,19 +288,19 @@
           <div class="hero-banner">
             <div class="logo-box" id="hero-logo-box" style="width:54px;height:54px;border-radius:16px;font-size:18px;">AG</div>
             <div style="min-width:0;flex:1;">
-              <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.06em;opacity:0.85;font-weight:700;">Workspace Guru</div>
+              <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.06em;opacity:0.85;font-weight:700;">✨ Workspace Guru</div>
               <h2 id="hero-greeting" style="margin:4px 0 2px;font-size:21px;font-weight:800;">Assalamu'alaikum</h2>
               <p id="hero-meta" style="margin:0;font-size:13px;opacity:0.9;">Siap mengelola administrasi mengajar hari ini.</p>
             </div>
           </div>
           <div class="stats">
-            <div class="stat-box"><div style="font-size:11px;color:var(--muted);">Total Murid</div><div id="stat-murid" style="font-size:24px;font-weight:800;">0</div></div>
-            <div class="stat-box"><div style="font-size:11px;color:var(--muted);">Jumlah Rombel</div><div id="stat-rombel" style="font-size:24px;font-weight:800;">0</div></div>
-            <div class="stat-box"><div style="font-size:11px;color:var(--muted);">Mapel Terdaftar</div><div id="stat-mapel" style="font-size:24px;font-weight:800;">0</div></div>
-            <div class="stat-box"><div style="font-size:11px;color:var(--muted);">Jurnal Tercatat</div><div id="stat-jurnal" style="font-size:24px;font-weight:800;">0</div></div>
+            <div class="stat-box"><div style="font-size:11px;color:var(--muted);">🎓 Total Murid</div><div id="stat-murid" style="font-size:24px;font-weight:800;">0</div></div>
+            <div class="stat-box"><div style="font-size:11px;color:var(--muted);">🏫 Jumlah Rombel</div><div id="stat-rombel" style="font-size:24px;font-weight:800;">0</div></div>
+            <div class="stat-box"><div style="font-size:11px;color:var(--muted);">📚 Mapel Terdaftar</div><div id="stat-mapel" style="font-size:24px;font-weight:800;">0</div></div>
+            <div class="stat-box"><div style="font-size:11px;color:var(--muted);">📓 Jurnal Tercatat</div><div id="stat-jurnal" style="font-size:24px;font-weight:800;">0</div></div>
           </div>
           <div class="card">
-            <h3 style="margin:0 0 6px;font-size:15px;">Alarm Suara (TTS) & Pengingat</h3>
+            <h3 style="margin:0 0 6px;font-size:15px;">🔔 Alarm Suara (TTS) & Pengingat</h3>
             <p style="margin:0 0 12px;font-size:13px;color:var(--muted);">Uji pelafalan pengingat mengajar. Untuk notifikasi saat layar terkunci, tetap gunakan alarm bawaan HP.</p>
             <button type="button" id="btn-tts" class="btn btn-primary btn-sm">🔊 Tes Alarm Suara (TTS)</button>
           </div>
@@ -302,67 +311,104 @@
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
               <div>
-                <h2 style="margin:0;font-size:17px;">Rombel & Impor EMIS 4.0</h2>
-                <p style="margin:2px 0 0;font-size:12.5px;color:var(--muted);">1 rombel di file → 1 rombel; 2 rombel → 2 rombel. Nama rombel juga bisa diedit.</p>
+                <h2 style="margin:0;font-size:17px;">👥 Rombel & Impor EMIS 4.0</h2>
+                <p style="margin:2px 0 0;font-size:12.5px;color:var(--muted);">1 rombel di file → 1 rombel; 2 rombel → 2 rombel. Edit murid cukup di samping L/P (hanya rombel yang diubah).</p>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button type="button" id="btn-rename-rombel" class="btn btn-sm btn-gold">✏️ Edit Nama Rombel</button>
-                <button type="button" id="btn-sample-murid" class="btn btn-sm">Muat Contoh</button>
-                <button type="button" id="btn-export-emis" class="btn btn-sm btn-primary">Ekspor CSV</button>
+                <button type="button" id="btn-sample-murid" class="btn btn-sm">📋 Muat Contoh</button>
+                <button type="button" id="btn-export-emis" class="btn btn-sm btn-primary">📤 Ekspor CSV</button>
               </div>
             </div>
 
             <div id="emis-status" class="notice hidden"></div>
             <div id="rombel-chips" class="chips"></div>
 
-            <div class="grid-2" style="margin-bottom:14px;">
+            <div class="grid-3" style="margin-bottom:14px;">
               <div>
-                <label for="emis-file">Unggah File EMIS 4.0 (.xlsx / .xls / .csv)</label>
+                <label for="emis-file">📥 Unggah EMIS 4.0 (.xlsx / .xls / .csv)</label>
                 <input id="emis-file" type="file" accept=".xlsx,.xls,.csv,text/csv" />
               </div>
               <div>
-                <label for="filter-rombel">Filter Rombel</label>
+                <label for="filter-rombel">🔎 Filter Rombel</label>
                 <select id="filter-rombel"></select>
+              </div>
+              <div>
+                <label for="sort-nama">🔤 Urutkan Nama</label>
+                <select id="sort-nama">
+                  <option value="default">Urutan Asli</option>
+                  <option value="az">Nama A → Z</option>
+                  <option value="za">Nama Z → A</option>
+                </select>
               </div>
             </div>
 
             <form id="murid-form" class="grid-2" style="margin-bottom:14px;">
-              <input id="m-nisn" placeholder="NISN" required />
-              <input id="m-nama" placeholder="Nama Lengkap" required />
-              <select id="m-lp"><option value="L">L</option><option value="P">P</option></select>
-              <input id="m-rombel" placeholder="Kelas / Rombel (mis. XI.11)" required />
-              <input id="m-wali" placeholder="Nama Wali (opsional)" />
+              <input id="m-nisn" placeholder="🪪 NISN" required />
+              <input id="m-nama" placeholder="👤 Nama Lengkap" required />
+              <select id="m-lp"><option value="L">♂️ L</option><option value="P">♀️ P</option></select>
+              <input id="m-rombel" list="rombel-datalist" placeholder="🏫 Kelas / Rombel (mis. XI.11)" required />
+              <input id="m-wali" placeholder="👨‍👩‍👧 Nama Wali (opsional)" />
               <div style="display:flex;gap:6px;">
-                <button type="submit" id="btn-save-murid" class="btn btn-primary btn-sm">+ Tambah Murid</button>
-                <button type="button" id="btn-cancel-edit-murid" class="btn btn-sm hidden">Batal Edit</button>
+                <button type="submit" id="btn-save-murid" class="btn btn-primary btn-sm">➕ Tambah Murid</button>
               </div>
             </form>
 
             <div class="table-wrap">
               <table>
-                <thead><tr><th>NISN</th><th>Nama Lengkap</th><th>L/P</th><th>Rombel</th><th>Nama Wali</th><th>Aksi</th></tr></thead>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>🔒 NISN</th>
+                    <th>🔒 Nama Lengkap</th>
+                    <th>L/P</th>
+                    <th>🏫 Rombel & Edit</th>
+                    <th>👨‍👩‍👧 Nama Wali</th>
+                    <th>🗑️ Aksi</th>
+                  </tr>
+                </thead>
                 <tbody id="murid-tbody"></tbody>
               </table>
             </div>
           </div>
         </section>
 
-        <!-- ABSENSI 1 KETUK -->
+        <!-- ABSENSI 1 KETUK (PERBULAN + EXPORT .XLSX) -->
         <section id="tab-absensi" class="tab-panel hidden">
           <div class="card">
-            <h2 style="margin:0 0 12px;font-size:17px;">Absensi 1 Ketuk</h2>
-            <div class="grid-2" style="margin-bottom:12px;">
-              <div><label for="abs-tanggal">Tanggal</label><input id="abs-tanggal" type="date" /></div>
-              <div><label for="abs-rombel">Rombel</label><select id="abs-rombel"></select></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+              <h2 style="margin:0;font-size:17px;">✅ Absensi 1 Ketuk & Rekap Bulanan</h2>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" id="btn-semua-hadir" class="btn btn-sm btn-primary">⚡ Semua Hadir</button>
+                <button type="button" id="btn-export-abs-xlsx" class="btn btn-sm btn-gold">📊 Ekspor Bulanan (.xlsx)</button>
+              </div>
             </div>
+
+            <div class="grid-3" style="margin-bottom:12px;">
+              <div><label for="abs-tanggal">📅 Tanggal Aktif</label><input id="abs-tanggal" type="date" /></div>
+              <div><label for="abs-bulan">🗓️ Bulan Rekap</label><input id="abs-bulan" type="month" /></div>
+              <div><label for="abs-rombel">🏫 Rombel</label><select id="abs-rombel"></select></div>
+            </div>
+
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
               <div id="abs-summary" style="font-size:13px;font-weight:700;">H: 0 | I: 0 | S: 0 | A: 0</div>
-              <button type="button" id="btn-semua-hadir" class="btn btn-sm btn-primary">Semua Hadir</button>
+              <div id="abs-month-info" style="font-size:12px;color:var(--muted);">Rekap perbulan otomatis terhitung</div>
             </div>
+
+            <div class="table-wrap" style="margin-bottom:16px;">
+              <table>
+                <thead><tr><th>#</th><th>👤 Nama Murid</th><th>⚡ Status Hari Ini (H/I/S/A)</th></tr></thead>
+                <tbody id="abs-tbody"></tbody>
+              </table>
+            </div>
+
+            <h3 style="margin:0 0 8px;font-size:15px;">📆 Rekap Absensi Bulanan Per Murid</h3>
             <div class="table-wrap">
               <table>
-                <thead><tr><th>Nama Murid</th><th>Status (H/I/S/A)</th></tr></thead>
-                <tbody id="abs-tbody"></tbody>
+                <thead>
+                  <tr><th>#</th><th>NISN</th><th>Nama Murid</th><th>Rombel</th><th>H</th><th>I</th><th>S</th><th>A</th><th>% Hadir</th></tr>
+                </thead>
+                <tbody id="abs-month-tbody"></tbody>
               </table>
             </div>
           </div>
@@ -373,14 +419,14 @@
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
               <div>
-                <h2 style="margin:0;font-size:17px;">Buku Nilai RDM Per Rombel</h2>
+                <h2 style="margin:0;font-size:17px;">📊 Buku Nilai RDM Per Rombel</h2>
                 <p style="margin:2px 0 0;font-size:12.5px;color:var(--muted);">Tidak ada unggah nilai; kelola langsung per rombel & mapel lalu unduh format <strong>.xlsx</strong>.</p>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                 <select id="rdm-rombel" style="width:auto;padding:7px 10px;font-size:12.5px;"></select>
                 <select id="rdm-mapel" style="width:auto;padding:7px 10px;font-size:12.5px;"></select>
                 <button type="button" id="btn-edit-rdm-rombel" class="btn btn-sm btn-gold">✏️ Edit Rombel</button>
-                <button type="button" id="btn-add-sumatif" class="btn btn-sm">+ Sumatif</button>
+                <button type="button" id="btn-add-sumatif" class="btn btn-sm">➕ Sumatif</button>
                 <button type="button" id="btn-export-rdm-xlsx" class="btn btn-sm btn-primary">⬇️ Unduh Nilai (.xlsx)</button>
               </div>
             </div>
@@ -398,7 +444,7 @@
         <section id="tab-jurnal" class="tab-panel hidden">
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
-              <h2 style="margin:0;font-size:17px;">Jurnal Mengajar Per Rombel</h2>
+              <h2 style="margin:0;font-size:17px;">📓 Jurnal Mengajar Per Rombel</h2>
               <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
                 <select id="jurnal-filter-rombel" style="width:auto;padding:7px 10px;font-size:12.5px;"></select>
                 <button type="button" id="btn-edit-jurnal-rombel" class="btn btn-sm btn-gold">✏️ Edit Rombel</button>
@@ -406,12 +452,12 @@
             </div>
 
             <form id="jurnal-form" class="grid-2" style="margin-bottom:14px;">
-              <div><label for="j-tgl">Tanggal</label><input id="j-tgl" type="date" required /></div>
-              <div><label for="j-hari">Hari (Otomatis)</label><input id="j-hari" readonly /></div>
-              <div><label for="j-rombel">Rombel</label><input id="j-rombel" list="rombel-datalist" placeholder="Pilih/ketik rombel" required /></div>
-              <div><label for="j-mapel">Mapel</label><select id="j-mapel" required></select></div>
-              <div style="grid-column:1/-1;"><label for="j-materi">Materi & Refleksi</label><textarea id="j-materi" rows="2" required></textarea></div>
-              <button type="submit" class="btn btn-primary btn-sm">Simpan Jurnal</button>
+              <div><label for="j-tgl">📅 Tanggal</label><input id="j-tgl" type="date" required /></div>
+              <div><label for="j-hari">🗓️ Hari (Otomatis)</label><input id="j-hari" readonly /></div>
+              <div><label for="j-rombel">🏫 Rombel</label><input id="j-rombel" list="rombel-datalist" placeholder="Pilih/ketik rombel" required /></div>
+              <div><label for="j-mapel">📚 Mapel</label><select id="j-mapel" required></select></div>
+              <div style="grid-column:1/-1;"><label for="j-materi">✍️ Materi & Refleksi</label><textarea id="j-materi" rows="2" required></textarea></div>
+              <button type="submit" class="btn btn-primary btn-sm">💾 Simpan Jurnal</button>
             </form>
             <datalist id="rombel-datalist"></datalist>
             <div id="jurnal-list" style="display:flex;flex-direction:column;gap:8px;"></div>
@@ -422,21 +468,21 @@
         <section id="tab-profil" class="tab-panel hidden">
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
-              <h2 style="margin:0;font-size:17px;">Profil Guru, Logo, Mapel & Backup</h2>
+              <h2 style="margin:0;font-size:17px;">⚙️ Profil Guru, Logo, Mapel & Backup</h2>
               <button type="button" class="btn btn-sm" data-tab="dashboard">← Kembali ke Dashboard</button>
             </div>
 
             <div class="grid-2" style="margin-bottom:14px;">
               <div>
-                <label for="profil-logo">Unggah Logo Madrasah / Guru</label>
+                <label for="profil-logo">🖼️ Unggah Logo Madrasah / Guru</label>
                 <input id="profil-logo" type="file" accept="image/*" />
                 <div style="margin-top:6px;display:flex;gap:8px;align-items:center;">
                   <div class="logo-box" id="profil-logo-preview" style="width:48px;height:48px;">AG</div>
-                  <button type="button" id="btn-clear-logo" class="btn btn-sm">Hapus Logo</button>
+                  <button type="button" id="btn-clear-logo" class="btn btn-sm">🗑️ Hapus Logo</button>
                 </div>
               </div>
               <div>
-                <label for="profil-theme">Tema Tampilan Aplikasi</label>
+                <label for="profil-theme">🎨 Tema Tampilan Aplikasi</label>
                 <select id="profil-theme">
                   <option value="emerald-ivory">1. Hijau Zamrud & Putih Gading</option>
                   <option value="slate-indigo">2. Slate Elegan & Indigo</option>
@@ -447,25 +493,25 @@
             </div>
 
             <form id="profil-form" class="grid-2" style="margin-bottom:16px;">
-              <div><label for="p-nama">Nama & Gelar</label><input id="p-nama" /></div>
-              <div><label for="p-tapel">Tahun Pelajaran</label><input id="p-tapel" placeholder="2026/2027" /></div>
-              <div><label for="p-kamad">Kepala Madrasah</label><input id="p-kamad" /></div>
-              <div style="display:flex;align-items:flex-end;"><button type="submit" class="btn btn-primary btn-sm">Simpan Profil</button></div>
+              <div><label for="p-nama">👤 Nama & Gelar</label><input id="p-nama" /></div>
+              <div><label for="p-tapel">📅 Tahun Pelajaran</label><input id="p-tapel" placeholder="2026/2027" /></div>
+              <div><label for="p-kamad">🏛️ Kepala Madrasah</label><input id="p-kamad" /></div>
+              <div style="display:flex;align-items:flex-end;"><button type="submit" class="btn btn-primary btn-sm">💾 Simpan Profil</button></div>
             </form>
 
             <div style="border-top:1px solid var(--border);padding-top:14px;margin-bottom:14px;">
-              <h3 style="margin:0 0 8px;font-size:15px;">Daftar Mapel Guru</h3>
+              <h3 style="margin:0 0 8px;font-size:15px;">📚 Daftar Mapel Guru</h3>
               <form id="mapel-form" style="display:flex;gap:8px;margin-bottom:10px;">
                 <input id="new-mapel" placeholder="Tambah mapel lain (mis. Fiqih, Akidah Akhlak, SKI)" required />
-                <button type="submit" class="btn btn-primary btn-sm">+ Tambah</button>
+                <button type="submit" class="btn btn-primary btn-sm">➕ Tambah</button>
               </form>
               <div id="mapel-chips" class="chips"></div>
             </div>
 
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" id="btn-backup" class="btn btn-sm btn-primary">Unduh Backup JSON</button>
+              <button type="button" id="btn-backup" class="btn btn-sm btn-primary">💾 Unduh Backup JSON</button>
               <label class="btn btn-sm" style="cursor:pointer;">
-                Pulihkan Backup JSON
+                📤 Pulihkan Backup JSON
                 <input id="restore-file" type="file" accept="application/json" style="display:none;" />
               </label>
             </div>
@@ -475,11 +521,11 @@
     </div>
 
     <nav class="bottom-nav" aria-label="Navigasi HP">
-      <button type="button" class="bnav-btn active" data-tab="dashboard">Beranda</button>
-      <button type="button" class="bnav-btn" data-tab="rombel">EMIS</button>
-      <button type="button" class="bnav-btn" data-tab="absensi">Absensi</button>
-      <button type="button" class="bnav-btn" data-tab="rdm">RDM</button>
-      <button type="button" class="bnav-btn" data-tab="jurnal">Jurnal</button>
+      <button type="button" class="bnav-btn active" data-tab="dashboard"><span class="ico">🏠</span><span>Beranda</span></button>
+      <button type="button" class="bnav-btn" data-tab="rombel"><span class="ico">👥</span><span>EMIS</span></button>
+      <button type="button" class="bnav-btn" data-tab="absensi"><span class="ico">✅</span><span>Absensi</span></button>
+      <button type="button" class="bnav-btn" data-tab="rdm"><span class="ico">📊</span><span>RDM</span></button>
+      <button type="button" class="bnav-btn" data-tab="jurnal"><span class="ico">📓</span><span>Jurnal</span></button>
     </nav>
   </div>
 
@@ -500,14 +546,14 @@
         murid: [],
         absensi: {},
         sumatifCount: 2,
-        nilaiByRombelMapel: {}, // { [rombel]: { [mapel]: { [nisn]: { f, sumatif: {}, sas } } } }
-        jurnalByRombel: {}      // { [rombel]: [ { tanggal, hari, mapel, materi } ] }
+        nilaiByRombelMapel: {},
+        jurnalByRombel: {}
       }]
     });
 
     let state = loadState();
     let selectedLoginId = state.madrasah[0]?.id || null;
-    let editingMuridIdx = null;
+    let inlineEditingKey = null;
 
     function applyTheme(theme) {
       const t = theme || 'emerald-ivory';
@@ -536,6 +582,7 @@
       return (s.startsWith('p') || s.includes('perempuan') || s.includes('wanita')) ? 'P' : 'L';
     }
     function normalizeRombelKey(r) { return cleanCell(r).replace(/\s+/g, ' ').toLowerCase(); }
+    function muridKey(s) { return `${normalizeRombelKey(s.rombel)}__${s.nisn}`; }
 
     function renderLogos(m) {
       const initials = (m.nama || 'AG').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
@@ -637,10 +684,10 @@
       if (replaceSameRombels && incomingKeys.size > 0) {
         base = base.filter(s => !incomingKeys.has(normalizeRombelKey(s.rombel)));
       }
-      const map = new Map(base.map(s => [`${normalizeRombelKey(s.rombel)}__${s.nisn}`, s]));
+      const map = new Map(base.map(s => [muridKey(s), s]));
       let added = 0, updated = 0;
       incoming.forEach(item => {
-        const key = `${normalizeRombelKey(item.rombel)}__${item.nisn}`;
+        const key = muridKey(item);
         if (map.has(key)) { map.set(key, { ...map.get(key), ...item }); updated++; }
         else { map.set(key, item); added++; }
       });
@@ -654,10 +701,10 @@
         if (el.dataset.tab) el.classList.toggle('active', el.dataset.tab === tab);
       });
       const titles = {
-        dashboard: 'Beranda', rombel: 'Rombel & EMIS 4.0', absensi: 'Absensi 1 Ketuk',
-        rdm: 'Nilai RDM Merdeka', jurnal: 'Jurnal Mengajar', profil: 'Profil, Tema & Backup'
+        dashboard: '🏠 Beranda', rombel: '👥 Rombel & EMIS 4.0', absensi: '✅ Absensi 1 Ketuk',
+        rdm: '📊 Nilai RDM Merdeka', jurnal: '📓 Jurnal Mengajar', profil: '⚙️ Profil, Tema & Backup'
       };
-      document.getElementById('hdr-title').textContent = titles[tab] || 'Beranda';
+      document.getElementById('hdr-title').textContent = titles[tab] || '🏠 Beranda';
       renderAll();
     }
 
@@ -667,8 +714,8 @@
       const wrap = document.getElementById('madrasah-list');
       wrap.innerHTML = state.madrasah.map(m => `
         <button type="button" class="madrasah-item ${m.id === selectedLoginId ? 'active' : ''}" data-select-m="${m.id}">
-          <div style="font-weight:700;font-size:14px;">${m.nama}</div>
-          <div style="font-size:11px;color:var(--muted);">${m.pin ? 'Terlindung PIN' : 'Tanpa PIN'}</div>
+          <div style="font-weight:700;font-size:14px;">🏫 ${m.nama}</div>
+          <div style="font-size:11px;color:var(--muted);">${m.pin ? '🔒 Terlindung PIN' : '🔓 Tanpa PIN'}</div>
         </button>
       `).join('');
       wrap.querySelectorAll('[data-select-m]').forEach(btn => btn.addEventListener('click', () => { selectedLoginId = btn.dataset.selectM; renderLogin(); }));
@@ -716,7 +763,7 @@
       // Rombel chips & filter
       document.getElementById('rombel-chips').innerHTML = rombels.map(r => {
         const cnt = m.murid.filter(s => s.rombel === r).length;
-        return `<span class="chip">${r} (${cnt}) <button type="button" title="Edit nama rombel" data-rename-chip="${r}">✎</button></span>`;
+        return `<span class="chip">🏫 ${r} (${cnt}) <button type="button" title="Edit nama rombel" data-rename-chip="${r}">✎</button></span>`;
       }).join('');
       document.querySelectorAll('[data-rename-chip]').forEach(btn => btn.addEventListener('click', () => promptRenameRombel(btn.dataset.renameChip)));
 
@@ -725,48 +772,75 @@
       filterRombelSel.innerHTML = '<option value="">Semua Rombel</option>' + rombels.map(r => `<option value="${r}">${r}</option>`).join('');
       if (rombels.includes(prevFilter)) filterRombelSel.value = prevFilter;
 
-      const shownMurid = filterRombelSel.value ? m.murid.filter(s => s.rombel === filterRombelSel.value) : m.murid;
-      document.getElementById('murid-tbody').innerHTML = shownMurid.map(s => {
-        const realIdx = m.murid.indexOf(s);
+      const sortMode = document.getElementById('sort-nama').value;
+      let shownMurid = filterRombelSel.value ? m.murid.filter(s => s.rombel === filterRombelSel.value) : [...m.murid];
+      if (sortMode === 'az') shownMurid.sort((a, b) => a.nama.localeCompare(b.nama, 'id', { sensitivity: 'base' }));
+      if (sortMode === 'za') shownMurid.sort((a, b) => b.nama.localeCompare(a.nama, 'id', { sensitivity: 'base' }));
+
+      document.getElementById('murid-tbody').innerHTML = shownMurid.map((s, idx) => {
+        const key = muridKey(s);
+        const isEditing = inlineEditingKey === key;
+        const rombelCell = isEditing
+          ? `<div class="inline-edit-wrap">
+               <input type="text" class="inline-edit-input" data-inline-rombel-input="${key}" value="${s.rombel}" list="rombel-datalist" />
+               <button type="button" class="btn btn-sm btn-primary" data-save-inline="${key}">💾</button>
+               <button type="button" class="btn btn-sm" data-cancel-inline="1">✖</button>
+             </div>`
+          : `<span>${s.rombel}</span>`;
+
         return `
           <tr>
-            <td>${s.nisn}</td>
-            <td style="font-weight:600;">${s.nama}</td>
-            <td>${s.lp}</td>
-            <td>${s.rombel}</td>
+            <td>${idx + 1}</td>
+            <td><span class="lock-badge">🔒</span> ${s.nisn}</td>
+            <td style="font-weight:600;"><span class="lock-badge">🔒</span> ${s.nama}</td>
+            <td>
+              <div class="inline-edit-wrap">
+                <span>${s.lp === 'P' ? '♀️ P' : '♂️ L'}</span>
+                ${!isEditing ? `<button type="button" class="btn btn-sm btn-gold" data-edit-inline="${key}" title="Edit rombel murid">✏️ Edit Rombel</button>` : ''}
+              </div>
+            </td>
+            <td>${rombelCell}</td>
             <td>${s.wali || '-'}</td>
             <td>
-              <div style="display:flex;gap:4px;">
-                <button type="button" class="btn btn-sm btn-gold" data-edit-m="${realIdx}">Edit</button>
-                <button type="button" class="btn btn-sm" data-del-m="${realIdx}">Hapus</button>
-              </div>
+              <button type="button" class="btn btn-sm" data-del-key="${key}">🗑️ Hapus</button>
             </td>
           </tr>
         `;
-      }).join('') || '<tr><td colspan="6">Belum ada data murid.</td></tr>';
+      }).join('') || '<tr><td colspan="7">Belum ada data murid.</td></tr>';
 
-      document.querySelectorAll('[data-edit-m]').forEach(b => b.addEventListener('click', () => {
-        const idx = Number(b.dataset.editM);
-        const s = m.murid[idx];
-        if (!s) return;
-        editingMuridIdx = idx;
-        document.getElementById('m-nisn').value = s.nisn;
-        document.getElementById('m-nama').value = s.nama;
-        document.getElementById('m-lp').value = s.lp || 'L';
-        document.getElementById('m-rombel').value = s.rombel;
-        document.getElementById('m-wali').value = s.wali || '';
-        document.getElementById('btn-save-murid').textContent = 'Simpan Perubahan';
-        document.getElementById('btn-cancel-edit-murid').classList.remove('hidden');
+      document.querySelectorAll('[data-edit-inline]').forEach(btn => btn.addEventListener('click', () => {
+        inlineEditingKey = btn.dataset.editInline;
+        renderAll();
+        const inp = document.querySelector(`[data-inline-rombel-input="${inlineEditingKey}"]`);
+        if (inp) { inp.focus(); inp.select(); }
       }));
 
-      document.querySelectorAll('[data-del-m]').forEach(b => b.addEventListener('click', () => {
-        m.murid.splice(Number(b.dataset.delM), 1);
-        if (editingMuridIdx === Number(b.dataset.delM)) resetMuridForm();
+      document.querySelectorAll('[data-cancel-inline]').forEach(btn => btn.addEventListener('click', () => {
+        inlineEditingKey = null;
+        renderAll();
+      }));
+
+      document.querySelectorAll('[data-save-inline]').forEach(btn => btn.addEventListener('click', () => {
+        const key = btn.dataset.saveInline;
+        const inp = document.querySelector(`[data-inline-rombel-input="${key}"]`);
+        const nextRombel = cleanCell(inp?.value);
+        if (!nextRombel) return alert('Rombel tidak boleh kosong.');
+        const target = m.murid.find(s => muridKey(s) === key);
+        if (target) target.rombel = nextRombel;
+        inlineEditingKey = null;
         saveState();
         renderAll();
       }));
 
-      // Absensi
+      document.querySelectorAll('[data-del-key]').forEach(btn => btn.addEventListener('click', () => {
+        const key = btn.dataset.delKey;
+        m.murid = m.murid.filter(s => muridKey(s) !== key);
+        if (inlineEditingKey === key) inlineEditingKey = null;
+        saveState();
+        renderAll();
+      }));
+
+      // Absensi Harian & Rekap Bulanan
       const absRombelSel = document.getElementById('abs-rombel');
       const prevAbs = absRombelSel.value;
       absRombelSel.innerHTML = '<option value="">Semua Rombel</option>' + rombels.map(r => `<option value="${r}">${r}</option>`).join('');
@@ -774,20 +848,27 @@
 
       const tgl = document.getElementById('abs-tanggal').value || new Date().toISOString().slice(0, 10);
       document.getElementById('abs-tanggal').value = tgl;
+      const bulanEl = document.getElementById('abs-bulan');
+      const ym = bulanEl.value || tgl.slice(0, 7);
+      bulanEl.value = ym;
+
       const dayMap = m.absensi[tgl] || {};
       const filteredMurid = absRombelSel.value ? m.murid.filter(s => s.rombel === absRombelSel.value) : m.murid;
       const counts = { H: 0, I: 0, S: 0, A: 0 };
-      document.getElementById('abs-tbody').innerHTML = filteredMurid.map(s => {
+
+      document.getElementById('abs-tbody').innerHTML = filteredMurid.map((s, idx) => {
         const st = dayMap[s.nisn] || 'H';
         counts[st] = (counts[st] || 0) + 1;
         return `
           <tr>
+            <td>${idx + 1}</td>
             <td>${s.nama} <span style="color:var(--muted);">(${s.rombel})</span></td>
             <td><div class="status-group">${['H','I','S','A'].map(code => `<button type="button" class="pill ${st===code?'active':''}" data-abs="${s.nisn}|${code}">${code}</button>`).join('')}</div></td>
           </tr>
         `;
-      }).join('') || '<tr><td colspan="2">Belum ada murid.</td></tr>';
+      }).join('') || '<tr><td colspan="3">Belum ada murid.</td></tr>';
       document.getElementById('abs-summary').textContent = `H: ${counts.H} | I: ${counts.I} | S: ${counts.S} | A: ${counts.A}`;
+
       document.querySelectorAll('[data-abs]').forEach(btn => btn.addEventListener('click', () => {
         const [nisn, code] = btn.dataset.abs.split('|');
         m.absensi[tgl] = m.absensi[tgl] || {};
@@ -795,6 +876,32 @@
         saveState();
         renderAll();
       }));
+
+      // Rekap Bulanan Per Murid
+      const monthDates = Object.keys(m.absensi || {}).filter(d => d.startsWith(ym)).sort();
+      document.getElementById('abs-month-info').textContent = `Bulan ${ym} • ${monthDates.length} hari tercatat`;
+      document.getElementById('abs-month-tbody').innerHTML = filteredMurid.map((s, idx) => {
+        const mc = { H: 0, I: 0, S: 0, A: 0 };
+        monthDates.forEach(d => {
+          const code = m.absensi[d]?.[s.nisn] || 'H';
+          mc[code] = (mc[code] || 0) + 1;
+        });
+        const total = mc.H + mc.I + mc.S + mc.A;
+        const pct = total ? Math.round((mc.H / total) * 100) : 100;
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>${s.nisn}</td>
+            <td style="font-weight:600;">${s.nama}</td>
+            <td>${s.rombel}</td>
+            <td>${mc.H}</td>
+            <td>${mc.I}</td>
+            <td>${mc.S}</td>
+            <td>${mc.A}</td>
+            <td><strong>${pct}%</strong></td>
+          </tr>
+        `;
+      }).join('') || '<tr><td colspan="9">Belum ada data rekap bulanan.</td></tr>';
 
       // RDM per Rombel & Mapel
       const rdmRombelSel = document.getElementById('rdm-rombel');
@@ -810,12 +917,12 @@
       const nilaiMap = m.nilaiByRombelMapel[activeRdmRombel][activeRdmMapel];
 
       const rdmMurid = m.murid.filter(s => s.rombel === activeRdmRombel);
-      let headHtml = '<tr><th>NISN</th><th>Nama (Terkunci)</th><th>Formatif</th>';
+      let headHtml = '<tr><th>#</th><th>NISN</th><th>🔒 Nama (Terkunci)</th><th>Formatif</th>';
       for (let i = 1; i <= sCount; i++) headHtml += `<th>SUM ${i}</th>`;
       headHtml += '<th>SAS</th><th>Nilai Akhir</th></tr>';
       document.getElementById('rdm-thead').innerHTML = headHtml;
 
-      document.getElementById('rdm-tbody').innerHTML = rdmMurid.map(s => {
+      document.getElementById('rdm-tbody').innerHTML = rdmMurid.map((s, idx) => {
         const rec = nilaiMap[s.nisn] || { f: 0, sumatif: {}, sas: 0 };
         const f = Number(rec.f ?? 0);
         const sas = Number(rec.sas ?? 0);
@@ -824,15 +931,15 @@
         const avgSum = sumVals.reduce((a, b) => a + b, 0) / sCount;
         const akhir = Math.round((f + avgSum + sas) / 3);
 
-        let row = `<td>${s.nisn}</td><td>${s.nama}</td>`;
+        let row = `<td>${idx + 1}</td><td>${s.nisn}</td><td>${s.nama}</td>`;
         row += `<td><input type="number" min="0" max="100" value="${f}" data-rdm="${s.nisn}|f" style="width:68px;" /></td>`;
-        sumVals.forEach((val, idx) => {
-          row += `<td><input type="number" min="0" max="100" value="${val}" data-rdm="${s.nisn}|s|SUM ${idx + 1}" style="width:68px;" /></td>`;
+        sumVals.forEach((val, i) => {
+          row += `<td><input type="number" min="0" max="100" value="${val}" data-rdm="${s.nisn}|s|SUM ${i + 1}" style="width:68px;" /></td>`;
         });
         row += `<td><input type="number" min="0" max="100" value="${sas}" data-rdm="${s.nisn}|sas" style="width:68px;" /></td>`;
         row += `<td><strong>${akhir}</strong></td>`;
         return `<tr>${row}</tr>`;
-      }).join('') || `<tr><td colspan="6">Belum ada murid pada rombel ${activeRdmRombel}.</td></tr>`;
+      }).join('') || `<tr><td colspan="7">Belum ada murid pada rombel ${activeRdmRombel}.</td></tr>`;
 
       document.querySelectorAll('[data-rdm]').forEach(inp => inp.addEventListener('change', () => {
         const [nisn, kind, key] = inp.dataset.rdm.split('|');
@@ -855,7 +962,7 @@
       const jRows = m.jurnalByRombel[activeJurnalRombel] || [];
       document.getElementById('jurnal-list').innerHTML = jRows.map(j => `
         <div style="border:1px solid var(--border);border-radius:12px;padding:12px;font-size:13px;">
-          <strong>${j.hari}, ${j.tanggal}</strong> • <span class="chip" style="margin:0;">${activeJurnalRombel}</span> • <strong>${j.mapel}</strong>
+          <strong>🗓️ ${j.hari}, ${j.tanggal}</strong> • <span class="chip" style="margin:0;">🏫 ${activeJurnalRombel}</span> • <strong>📚 ${j.mapel}</strong>
           <div style="color:var(--muted);margin-top:4px;">${j.materi}</div>
         </div>
       `).join('') || `<div style="font-size:13px;color:var(--muted);">Belum ada jurnal untuk rombel ${activeJurnalRombel}.</div>`;
@@ -865,20 +972,13 @@
       document.getElementById('p-tapel').value = m.profil.tapel || '';
       document.getElementById('p-kamad').value = m.profil.kamad || '';
       document.getElementById('mapel-chips').innerHTML = m.mapelList.map((mp, idx) => `
-        <span class="chip">${mp} ${m.mapelList.length > 1 ? `<button type="button" data-del-mp="${idx}">×</button>` : ''}</span>
+        <span class="chip">📚 ${mp} ${m.mapelList.length > 1 ? `<button type="button" data-del-mp="${idx}">×</button>` : ''}</span>
       `).join('');
-      document.querySelectorAll('[data-del-mp]').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('[data-del-mp]').forEach(b => btn.addEventListener('click', () => {
         m.mapelList.splice(Number(b.dataset.delMp), 1);
         saveState();
         renderAll();
       }));
-    }
-
-    function resetMuridForm() {
-      editingMuridIdx = null;
-      document.getElementById('murid-form').reset();
-      document.getElementById('btn-save-murid').textContent = '+ Tambah Murid';
-      document.getElementById('btn-cancel-edit-murid').classList.add('hidden');
     }
 
     // Events
@@ -955,8 +1055,8 @@
       e.target.value = '';
     });
 
-    document.getElementById('filter-rombel').addEventListener('change', renderAll);
-    document.getElementById('btn-cancel-edit-murid').addEventListener('click', resetMuridForm);
+    document.getElementById('filter-rombel').addEventListener('change', () => { inlineEditingKey = null; renderAll(); });
+    document.getElementById('sort-nama').addEventListener('change', () => { inlineEditingKey = null; renderAll(); });
 
     document.getElementById('murid-form').addEventListener('submit', e => {
       e.preventDefault();
@@ -969,9 +1069,8 @@
         wali: cleanCell(document.getElementById('m-wali').value),
         nik: ''
       };
-      if (editingMuridIdx !== null && m.murid[editingMuridIdx]) m.murid[editingMuridIdx] = { ...m.murid[editingMuridIdx], ...item };
-      else upsertMuridByRombel(m, [item], false);
-      resetMuridForm();
+      upsertMuridByRombel(m, [item], false);
+      e.target.reset();
       saveState();
       renderAll();
     });
@@ -988,21 +1087,58 @@
 
     document.getElementById('btn-export-emis').addEventListener('click', () => {
       const m = getCurrentMadrasah();
-      const rows = ['NISN,NIK,Nama Lengkap,L/P,Kelas/Rombel,Nama Wali'];
-      m.murid.forEach(s => rows.push(`"${s.nisn}","${s.nik||''}","${s.nama}","${s.lp}","${s.rombel}","${s.wali||''}"`));
+      const rows = ['No,NISN,NIK,Nama Lengkap,L/P,Kelas/Rombel,Nama Wali'];
+      m.murid.forEach((s, i) => rows.push(`${i+1},"${s.nisn}","${s.nik||''}","${s.nama}","${s.lp}","${s.rombel}","${s.wali||''}"`));
       downloadFile(rows.join('\n'), 'emis_4_0.csv', 'text/csv;charset=utf-8;');
     });
 
-    // Absensi
+    // Absensi Harian & Ekspor Bulanan .xlsx
     document.getElementById('abs-rombel').addEventListener('change', renderAll);
-    document.getElementById('abs-tanggal').addEventListener('change', renderAll);
+    document.getElementById('abs-tanggal').addEventListener('change', e => {
+      document.getElementById('abs-bulan').value = e.target.value.slice(0, 7);
+      renderAll();
+    });
+    document.getElementById('abs-bulan').addEventListener('change', renderAll);
+
     document.getElementById('btn-semua-hadir').addEventListener('click', () => {
       const m = getCurrentMadrasah();
       const tgl = document.getElementById('abs-tanggal').value;
-      m.absensi[tgl] = {};
-      m.murid.forEach(s => { m.absensi[tgl][s.nisn] = 'H'; });
+      const rom = document.getElementById('abs-rombel').value;
+      m.absensi[tgl] = m.absensi[tgl] || {};
+      m.murid.filter(s => !rom || s.rombel === rom).forEach(s => { m.absensi[tgl][s.nisn] = 'H'; });
       saveState();
       renderAll();
+    });
+
+    document.getElementById('btn-export-abs-xlsx').addEventListener('click', () => {
+      const m = getCurrentMadrasah();
+      const ym = document.getElementById('abs-bulan').value || new Date().toISOString().slice(0, 7);
+      const rom = document.getElementById('abs-rombel').value;
+      const list = rom ? m.murid.filter(s => s.rombel === rom) : m.murid;
+      const dates = Object.keys(m.absensi || {}).filter(d => d.startsWith(ym)).sort();
+
+      const wb = XLSX.utils.book_new();
+      const rekapRows = [['No', 'NISN', 'Nama Murid', 'Rombel', 'H', 'I', 'S', 'A', '% Hadir']];
+      const matrixRows = [['No', 'NISN', 'Nama Murid', 'Rombel', ...dates.map(d => d.slice(8, 10))]];
+
+      list.forEach((s, i) => {
+        const mc = { H: 0, I: 0, S: 0, A: 0 };
+        const dayVals = dates.map(d => {
+          const st = m.absensi[d]?.[s.nisn] || 'H';
+          mc[st] = (mc[st] || 0) + 1;
+          return st;
+        });
+        const total = mc.H + mc.I + mc.S + mc.A;
+        const pct = total ? Math.round((mc.H / total) * 100) : 100;
+        rekapRows.push([i + 1, s.nisn, s.nama, s.rombel, mc.H, mc.I, mc.S, mc.A, `${pct}%`]);
+        matrixRows.push([i + 1, s.nisn, s.nama, s.rombel, ...dayVals]);
+      });
+
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rekapRows), 'Rekap Bulanan');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(matrixRows), 'Matriks Tanggal');
+
+      const safeRom = (rom || 'Semua_Rombel').replace(/[^a-zA-Z0-9_-]+/g, '_');
+      XLSX.writeFile(wb, `Absensi_Bulanan_${ym}_${safeRom}.xlsx`);
     });
 
     // RDM events & Unduh .xlsx saja
