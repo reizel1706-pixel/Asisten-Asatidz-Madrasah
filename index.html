@@ -32,39 +32,19 @@
     }
 
     body[data-theme="slate-indigo"] {
-      --bg: #eef2f6;
-      --surface-subtle: #f8fafc;
-      --sidebar-bg: #1e293b;
-      --sidebar-text: #f8fafc;
-      --sidebar-muted: #94a3b8;
-      --accent: #4f46e5;
-      --accent-2: #4338ca;
-      --accent-soft: #eef2ff;
-      --accent-ring: rgba(79, 70, 229, 0.14);
+      --bg: #eef2f6; --surface-subtle: #f8fafc; --sidebar-bg: #1e293b;
+      --sidebar-text: #f8fafc; --sidebar-muted: #94a3b8; --accent: #4f46e5;
+      --accent-2: #4338ca; --accent-soft: #eef2ff; --accent-ring: rgba(79, 70, 229, 0.14);
     }
-
     body[data-theme="marun-emas"] {
-      --bg: #fbf6f2;
-      --surface-subtle: #fdf8f4;
-      --sidebar-bg: #4c0519;
-      --sidebar-text: #fff1f2;
-      --sidebar-muted: #fecdd3;
-      --accent: #9f1239;
-      --accent-2: #b45309;
-      --accent-soft: #fff1f2;
-      --accent-ring: rgba(159, 18, 57, 0.14);
+      --bg: #fbf6f2; --surface-subtle: #fdf8f4; --sidebar-bg: #4c0519;
+      --sidebar-text: #fff1f2; --sidebar-muted: #fecdd3; --accent: #9f1239;
+      --accent-2: #b45309; --accent-soft: #fff1f2; --accent-ring: rgba(159, 18, 57, 0.14);
     }
-
     body[data-theme="safir-perak"] {
-      --bg: #f1f5f9;
-      --surface-subtle: #f8fafc;
-      --sidebar-bg: #0f172a;
-      --sidebar-text: #e2e8f0;
-      --sidebar-muted: #93c5fd;
-      --accent: #0369a1;
-      --accent-2: #0284c7;
-      --accent-soft: #f0f9ff;
-      --accent-ring: rgba(3, 105, 161, 0.14);
+      --bg: #f1f5f9; --surface-subtle: #f8fafc; --sidebar-bg: #0f172a;
+      --sidebar-text: #e2e8f0; --sidebar-muted: #93c5fd; --accent: #0369a1;
+      --accent-2: #0284c7; --accent-soft: #f0f9ff; --accent-ring: rgba(3, 105, 161, 0.14);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -75,7 +55,6 @@
     }
     .hidden { display: none !important; }
 
-    /* LOGIN */
     .login-wrap { min-height: 100dvh; display: grid; place-items: center; padding: 18px; }
     .login-card {
       width: 100%; max-width: 560px; background: var(--surface);
@@ -88,7 +67,6 @@
     }
     .madrasah-item.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 3px var(--accent-ring); }
 
-    /* SHELL: HP = Bottom Nav | Laptop >= 1024px = Sidebar */
     .app-shell { display: flex; min-height: 100dvh; width: 100%; }
     .sidebar, .desktop-only { display: none; }
     .main-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; padding-bottom: 84px; }
@@ -180,7 +158,7 @@
     .chip {
       padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
       background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border);
-      display: inline-flex; align-items: center; gap: 6px;
+      display: inline-flex; align-items: center; gap: 5px;
     }
     .chip button { border: 0; background: transparent; color: inherit; cursor: pointer; font-weight: 800; padding: 0 2px; line-height: 1; }
     .chip button:hover { color: var(--danger); }
@@ -189,9 +167,15 @@
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     th, td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; white-space: nowrap; vertical-align: middle; }
     th { background: var(--surface-subtle); font-weight: 700; }
+    .th-sort {
+      border: 0; background: transparent; color: inherit; font: inherit; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px; padding: 0;
+    }
+    .th-sort:hover { color: var(--accent); }
+    .sort-ind { font-size: 10px; color: var(--accent); }
 
     .inline-edit-wrap { display: inline-flex; align-items: center; gap: 6px; }
-    .inline-edit-input { width: 120px; padding: 5px 8px; font-size: 12px; border-radius: 8px; }
+    .inline-edit-select { width: 145px; padding: 5px 8px; font-size: 12px; border-radius: 8px; }
     .lock-badge { font-size: 10.5px; color: var(--muted); }
 
     .status-group { display: inline-flex; gap: 4px; }
@@ -316,12 +300,10 @@
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
               <div>
                 <h2 style="margin:0;font-size:17px;">👥 Rombel & Impor EMIS 4.0</h2>
-                <p style="margin:2px 0 0;font-size:12.5px;color:var(--muted);">1 rombel di file → 1 rombel; 2 rombel → 2 rombel. Edit murid cukup di samping L/P (hanya rombel yang diubah).</p>
+                <p style="margin:2px 0 0;font-size:12.5px;color:var(--muted);">Klik ✎ untuk ubah nama rombel, 🗑️ untuk hapus rombel. Edit murid pakai dropdown rombel yang sudah ada.</p>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="button" id="btn-rename-rombel" class="btn btn-sm btn-gold">✏️ Edit Nama Rombel</button>
                 <button type="button" id="btn-sample-murid" class="btn btn-sm">📋 Muat Contoh</button>
-                <button type="button" id="btn-export-emis" class="btn btn-sm btn-primary">📤 Ekspor CSV</button>
               </div>
             </div>
 
@@ -338,12 +320,8 @@
                 <select id="filter-rombel"></select>
               </div>
               <div>
-                <label for="sort-nama">🔤 Urutkan Nama</label>
-                <select id="sort-nama">
-                  <option value="default">Urutan Asli</option>
-                  <option value="az">Nama A → Z</option>
-                  <option value="za">Nama Z → A</option>
-                </select>
+                <label for="search-murid">🔍 Cari Nama / NISN</label>
+                <input id="search-murid" type="search" placeholder="Ketik nama atau NISN..." />
               </div>
             </div>
 
@@ -362,12 +340,12 @@
               <table>
                 <thead>
                   <tr>
-                    <th>#</th>
-                    <th>🔒 NISN</th>
-                    <th>🔒 Nama Lengkap</th>
-                    <th>L/P</th>
-                    <th>🏫 Rombel & Edit</th>
-                    <th>👨‍👩‍👧 Nama Wali</th>
+                    <th><button type="button" class="th-sort" data-sort="index"># <span class="sort-ind" id="sort-ind-index"></span></button></th>
+                    <th><button type="button" class="th-sort" data-sort="nisn">🔒 NISN <span class="sort-ind" id="sort-ind-nisn"></span></button></th>
+                    <th><button type="button" class="th-sort" data-sort="nama">🔒 Nama Lengkap <span class="sort-ind" id="sort-ind-nama"></span></button></th>
+                    <th><button type="button" class="th-sort" data-sort="lp">L/P <span class="sort-ind" id="sort-ind-lp"></span></button></th>
+                    <th><button type="button" class="th-sort" data-sort="rombel">🏫 Rombel & Edit <span class="sort-ind" id="sort-ind-rombel"></span></button></th>
+                    <th><button type="button" class="th-sort" data-sort="wali">👨‍👩‍👧 Nama Wali <span class="sort-ind" id="sort-ind-wali"></span></button></th>
                     <th>🗑️ Aksi</th>
                   </tr>
                 </thead>
@@ -377,7 +355,7 @@
           </div>
         </section>
 
-        <!-- ABSENSI 1 KETUK (PERBULAN + EXPORT .XLSX) -->
+        <!-- ABSENSI 1 KETUK -->
         <section id="tab-absensi" class="tab-panel hidden">
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
@@ -418,18 +396,17 @@
           </div>
         </section>
 
-        <!-- NILAI RDM MERDEKA (PER ROMBEL & MAPEL, HANYA UNDUH .XLSX) -->
+        <!-- NILAI RDM MERDEKA -->
         <section id="tab-rdm" class="tab-panel hidden">
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
               <div>
                 <h2 style="margin:0;font-size:17px;">📊 Buku Nilai RDM Per Rombel</h2>
-                <p style="margin:2px 0 0;font-size:12.5px;color:var(--muted);">Tidak ada unggah nilai; kelola langsung per rombel & mapel lalu unduh format <strong>.xlsx</strong>.</p>
+                <p style="margin:2px 0 0;font-size:12.5px;color:var(--muted);">Kelola langsung per rombel & mapel lalu unduh format <strong>.xlsx</strong>.</p>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                 <select id="rdm-rombel" style="width:auto;padding:7px 10px;font-size:12.5px;"></select>
                 <select id="rdm-mapel" style="width:auto;padding:7px 10px;font-size:12.5px;"></select>
-                <button type="button" id="btn-edit-rdm-rombel" class="btn btn-sm btn-gold">✏️ Edit Rombel</button>
                 <button type="button" id="btn-add-sumatif" class="btn btn-sm">➕ Sumatif</button>
                 <button type="button" id="btn-export-rdm-xlsx" class="btn btn-sm btn-primary">⬇️ Unduh Nilai (.xlsx)</button>
               </div>
@@ -444,14 +421,13 @@
           </div>
         </section>
 
-        <!-- JURNAL MENGAJAR (PER ROMBEL & MAPEL) -->
+        <!-- JURNAL MENGAJAR -->
         <section id="tab-jurnal" class="tab-panel hidden">
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
               <h2 style="margin:0;font-size:17px;">📓 Jurnal Mengajar Per Rombel</h2>
               <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
                 <select id="jurnal-filter-rombel" style="width:auto;padding:7px 10px;font-size:12.5px;"></select>
-                <button type="button" id="btn-edit-jurnal-rombel" class="btn btn-sm btn-gold">✏️ Edit Rombel</button>
               </div>
             </div>
 
@@ -566,6 +542,8 @@
     let state = loadState();
     let selectedLoginId = state.madrasah[0]?.id || null;
     let inlineEditingKey = null;
+    let sortCol = 'index';
+    let sortDir = 'asc';
 
     function applyTheme(theme) {
       const t = theme || 'emerald-ivory';
@@ -613,7 +591,7 @@
         ...Object.keys(m.nilaiByRombelMapel || {}),
         ...Object.keys(m.jurnalByRombel || {})
       ]);
-      return [...set];
+      return [...set].sort((a, b) => a.localeCompare(b, 'id', { numeric: true, sensitivity: 'base' }));
     }
 
     function renameRombel(m, oldName, newName) {
@@ -625,24 +603,36 @@
 
       m.nilaiByRombelMapel = m.nilaiByRombelMapel || {};
       if (m.nilaiByRombelMapel[oldClean]) {
-        m.nilaiByRombelMapel[newClean] = {
-          ...(m.nilaiByRombelMapel[newClean] || {}),
-          ...m.nilaiByRombelMapel[oldClean]
-        };
+        m.nilaiByRombelMapel[newClean] = { ...(m.nilaiByRombelMapel[newClean] || {}), ...m.nilaiByRombelMapel[oldClean] };
         delete m.nilaiByRombelMapel[oldClean];
       }
 
       m.jurnalByRombel = m.jurnalByRombel || {};
       if (m.jurnalByRombel[oldClean]) {
-        m.jurnalByRombel[newClean] = [
-          ...(m.jurnalByRombel[oldClean] || []),
-          ...(m.jurnalByRombel[newClean] || [])
-        ];
+        m.jurnalByRombel[newClean] = [...(m.jurnalByRombel[oldClean] || []), ...(m.jurnalByRombel[newClean] || [])];
         delete m.jurnalByRombel[oldClean];
       }
 
       saveState();
       return true;
+    }
+
+    function deleteRombel(m, rombelName) {
+      const target = cleanCell(rombelName);
+      if (!target) return;
+      const muridCount = m.murid.filter(s => s.rombel === target).length;
+      const ok = confirm(`Hapus rombel "${target}" beserta ${muridCount} murid, nilai RDM, dan jurnal pada rombel ini?`);
+      if (!ok) return;
+
+      m.murid = m.murid.filter(s => s.rombel !== target);
+      if (m.nilaiByRombelMapel) delete m.nilaiByRombelMapel[target];
+      if (m.jurnalByRombel) delete m.jurnalByRombel[target];
+
+      if (document.getElementById('filter-rombel').value === target) document.getElementById('filter-rombel').value = '';
+      if (document.getElementById('abs-rombel').value === target) document.getElementById('abs-rombel').value = '';
+      inlineEditingKey = null;
+      saveState();
+      renderAll();
     }
 
     function promptRenameRombel(defaultRombel = '') {
@@ -654,8 +644,6 @@
       if (!next) return;
       if (renameRombel(m, target, next)) {
         document.getElementById('filter-rombel').value = cleanCell(next);
-        document.getElementById('rdm-rombel').value = cleanCell(next);
-        document.getElementById('jurnal-filter-rombel').value = cleanCell(next);
         renderAll();
       }
     }
@@ -771,32 +759,55 @@
       const totalJurnal = Object.values(m.jurnalByRombel).reduce((sum, arr) => sum + (arr?.length || 0), 0);
       document.getElementById('stat-jurnal').textContent = totalJurnal;
 
-      // Datalist rombel
       document.getElementById('rombel-datalist').innerHTML = rombels.map(r => `<option value="${r}"></option>`).join('');
 
-      // Rombel chips & filter
+      // Rombel chips (edit ✎ + hapus 🗑️)
       document.getElementById('rombel-chips').innerHTML = rombels.map(r => {
         const cnt = m.murid.filter(s => s.rombel === r).length;
-        return `<span class="chip">🏫 ${r} (${cnt}) <button type="button" title="Edit nama rombel" data-rename-chip="${r}">✎</button></span>`;
+        return `
+          <span class="chip">
+            🏫 ${r} (${cnt})
+            <button type="button" title="Edit nama rombel" data-rename-chip="${r}">✎</button>
+            <button type="button" title="Hapus rombel" data-delete-chip="${r}">🗑️</button>
+          </span>`;
       }).join('');
       document.querySelectorAll('[data-rename-chip]').forEach(btn => btn.addEventListener('click', () => promptRenameRombel(btn.dataset.renameChip)));
+      document.querySelectorAll('[data-delete-chip]').forEach(btn => btn.addEventListener('click', () => deleteRombel(m, btn.dataset.deleteChip)));
 
       const filterRombelSel = document.getElementById('filter-rombel');
       const prevFilter = filterRombelSel.value;
       filterRombelSel.innerHTML = '<option value="">Semua Rombel</option>' + rombels.map(r => `<option value="${r}">${r}</option>`).join('');
       if (rombels.includes(prevFilter)) filterRombelSel.value = prevFilter;
 
-      const sortMode = document.getElementById('sort-nama').value;
-      let shownMurid = filterRombelSel.value ? m.murid.filter(s => s.rombel === filterRombelSel.value) : [...m.murid];
-      if (sortMode === 'az') shownMurid.sort((a, b) => a.nama.localeCompare(b.nama, 'id', { sensitivity: 'base' }));
-      if (sortMode === 'za') shownMurid.sort((a, b) => b.nama.localeCompare(a.nama, 'id', { sensitivity: 'base' }));
+      const query = (document.getElementById('search-murid').value || '').trim().toLowerCase();
+      let shownMurid = m.murid
+        .map((s, originalIdx) => ({ s, originalIdx }))
+        .filter(({ s }) => !filterRombelSel.value || s.rombel === filterRombelSel.value)
+        .filter(({ s }) => !query || s.nama.toLowerCase().includes(query) || String(s.nisn).toLowerCase().includes(query));
 
-      document.getElementById('murid-tbody').innerHTML = shownMurid.map((s, idx) => {
+      const dir = sortDir === 'asc' ? 1 : -1;
+      shownMurid.sort((a, b) => {
+        if (sortCol === 'index') return (a.originalIdx - b.originalIdx) * dir;
+        const va = String(a.s[sortCol] ?? '');
+        const vb = String(b.s[sortCol] ?? '');
+        return va.localeCompare(vb, 'id', { numeric: true, sensitivity: 'base' }) * dir;
+      });
+
+      ['index', 'nisn', 'nama', 'lp', 'rombel', 'wali'].forEach(col => {
+        const el = document.getElementById('sort-ind-' + col);
+        if (el) el.textContent = sortCol === col ? (sortDir === 'asc' ? '▲' : '▼') : '';
+      });
+
+      const rombelOptionsBase = rombels.length ? rombels : ['Umum'];
+      document.getElementById('murid-tbody').innerHTML = shownMurid.map(({ s }, idx) => {
         const key = muridKey(s);
         const isEditing = inlineEditingKey === key;
+        const opts = rombelOptionsBase.includes(s.rombel) ? rombelOptionsBase : [s.rombel, ...rombelOptionsBase];
         const rombelCell = isEditing
           ? `<div class="inline-edit-wrap">
-               <input type="text" class="inline-edit-input" data-inline-rombel-input="${key}" value="${s.rombel}" list="rombel-datalist" />
+               <select class="inline-edit-select" data-inline-rombel-select="${key}">
+                 ${opts.map(r => `<option value="${r}" ${r === s.rombel ? 'selected' : ''}>${r}</option>`).join('')}
+               </select>
                <button type="button" class="btn btn-sm btn-primary" data-save-inline="${key}">💾</button>
                <button type="button" class="btn btn-sm" data-cancel-inline="1">✖</button>
              </div>`
@@ -815,37 +826,30 @@
             </td>
             <td>${rombelCell}</td>
             <td>${s.wali || '-'}</td>
-            <td>
-              <button type="button" class="btn btn-sm" data-del-key="${key}">🗑️ Hapus</button>
-            </td>
+            <td><button type="button" class="btn btn-sm" data-del-key="${key}">🗑️ Hapus</button></td>
           </tr>
         `;
-      }).join('') || '<tr><td colspan="7">Belum ada data murid.</td></tr>';
+      }).join('') || '<tr><td colspan="7">Belum ada data murid yang cocok.</td></tr>';
 
       document.querySelectorAll('[data-edit-inline]').forEach(btn => btn.addEventListener('click', () => {
         inlineEditingKey = btn.dataset.editInline;
         renderAll();
-        const inp = document.querySelector(`[data-inline-rombel-input="${inlineEditingKey}"]`);
-        if (inp) { inp.focus(); inp.select(); }
       }));
-
       document.querySelectorAll('[data-cancel-inline]').forEach(btn => btn.addEventListener('click', () => {
         inlineEditingKey = null;
         renderAll();
       }));
-
       document.querySelectorAll('[data-save-inline]').forEach(btn => btn.addEventListener('click', () => {
         const key = btn.dataset.saveInline;
-        const inp = document.querySelector(`[data-inline-rombel-input="${key}"]`);
-        const nextRombel = cleanCell(inp?.value);
-        if (!nextRombel) return alert('Rombel tidak boleh kosong.');
+        const sel = document.querySelector(`[data-inline-rombel-select="${key}"]`);
+        const nextRombel = cleanCell(sel?.value);
+        if (!nextRombel) return;
         const target = m.murid.find(s => muridKey(s) === key);
         if (target) target.rombel = nextRombel;
         inlineEditingKey = null;
         saveState();
         renderAll();
       }));
-
       document.querySelectorAll('[data-del-key]').forEach(btn => btn.addEventListener('click', () => {
         const key = btn.dataset.delKey;
         m.murid = m.murid.filter(s => muridKey(s) !== key);
@@ -878,8 +882,7 @@
             <td>${idx + 1}</td>
             <td>${s.nama} <span style="color:var(--muted);">(${s.rombel})</span></td>
             <td><div class="status-group">${['H','I','S','A'].map(code => `<button type="button" class="pill ${st===code?'active':''}" data-abs="${s.nisn}|${code}">${code}</button>`).join('')}</div></td>
-          </tr>
-        `;
+          </tr>`;
       }).join('') || '<tr><td colspan="3">Belum ada murid.</td></tr>';
       document.getElementById('abs-summary').textContent = `H: ${counts.H} | I: ${counts.I} | S: ${counts.S} | A: ${counts.A}`;
 
@@ -891,7 +894,6 @@
         renderAll();
       }));
 
-      // Rekap Bulanan Per Murid
       const monthDates = Object.keys(m.absensi || {}).filter(d => d.startsWith(ym)).sort();
       document.getElementById('abs-month-info').textContent = `Bulan ${ym} • ${monthDates.length} hari tercatat`;
       document.getElementById('abs-month-tbody').innerHTML = filteredMurid.map((s, idx) => {
@@ -904,17 +906,9 @@
         const pct = total ? Math.round((mc.H / total) * 100) : 100;
         return `
           <tr>
-            <td>${idx + 1}</td>
-            <td>${s.nisn}</td>
-            <td style="font-weight:600;">${s.nama}</td>
-            <td>${s.rombel}</td>
-            <td>${mc.H}</td>
-            <td>${mc.I}</td>
-            <td>${mc.S}</td>
-            <td>${mc.A}</td>
-            <td><strong>${pct}%</strong></td>
-          </tr>
-        `;
+            <td>${idx + 1}</td><td>${s.nisn}</td><td style="font-weight:600;">${s.nama}</td>
+            <td>${s.rombel}</td><td>${mc.H}</td><td>${mc.I}</td><td>${mc.S}</td><td>${mc.A}</td><td><strong>${pct}%</strong></td>
+          </tr>`;
       }).join('') || '<tr><td colspan="9">Belum ada data rekap bulanan.</td></tr>';
 
       // RDM per Rombel & Mapel
@@ -940,10 +934,8 @@
         const rec = nilaiMap[s.nisn] || { f: 0, sumatif: {}, sas: 0 };
         const f = Number(rec.f ?? 0);
         const sas = Number(rec.sas ?? 0);
-        const sumVals = [];
-        for (let i = 1; i <= sCount; i++) sumVals.push(Number(rec.sumatif?.[`SUM ${i}`] ?? 0));
-        const avgSum = sumVals.reduce((a, b) => a + b, 0) / sCount;
-        const akhir = Math.round((f + avgSum + sas) / 3);
+        const sumVals = Array.from({ length: sCount }, (_, i) => Number(rec.sumatif?.[`SUM ${i + 1}`] ?? 0));
+        const akhir = Math.round((f + sumVals.reduce((a, b) => a + b, 0) / sCount + sas) / 3);
 
         let row = `<td>${idx + 1}</td><td>${s.nisn}</td><td>${s.nama}</td>`;
         row += `<td><input type="number" min="0" max="100" value="${f}" data-rdm="${s.nisn}|f" style="width:68px;" /></td>`;
@@ -999,12 +991,7 @@
       }));
 
       const delMadrasahBtn = document.getElementById('btn-delete-madrasah');
-      if (delMadrasahBtn) {
-        delMadrasahBtn.disabled = state.madrasah.length <= 1;
-        delMadrasahBtn.title = state.madrasah.length <= 1
-          ? 'Minimal harus ada 1 jenjang/madrasah tersimpan.'
-          : 'Hapus jenjang/madrasah yang sedang aktif';
-      }
+      if (delMadrasahBtn) delMadrasahBtn.disabled = state.madrasah.length <= 1;
     }
 
     // Events
@@ -1013,6 +1000,14 @@
     document.getElementById('btn-topbar-toggle').addEventListener('click', toggleSidebar);
     document.getElementById('login-theme').addEventListener('change', e => applyTheme(e.target.value));
     document.getElementById('profil-theme').addEventListener('change', e => applyTheme(e.target.value));
+
+    document.querySelectorAll('.th-sort').forEach(btn => btn.addEventListener('click', () => {
+      const col = btn.dataset.sort;
+      if (sortCol === col) sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+      else { sortCol = col; sortDir = 'asc'; }
+      inlineEditingKey = null;
+      renderAll();
+    }));
 
     document.getElementById('login-form').addEventListener('submit', e => {
       e.preventDefault();
@@ -1045,16 +1040,10 @@
     document.getElementById('btn-logout').addEventListener('click', () => { state.activeMadrasahId = null; saveState(); syncAuthView(); });
     document.getElementById('btn-switch-madrasah').addEventListener('click', () => { state.activeMadrasahId = null; saveState(); syncAuthView(); });
 
-    // Hapus jenjang / madrasah aktif dari Profil
     document.getElementById('btn-delete-madrasah').addEventListener('click', () => {
       const m = getCurrentMadrasah();
-      if (!m) return;
-      if (state.madrasah.length <= 1) {
-        return alert('Minimal harus ada 1 jenjang/madrasah tersimpan.');
-      }
-      const ok = confirm(`Yakin ingin menghapus jenjang/madrasah "${m.nama}" beserta seluruh data di dalamnya?`);
-      if (!ok) return;
-
+      if (!m || state.madrasah.length <= 1) return alert('Minimal harus ada 1 jenjang/madrasah tersimpan.');
+      if (!confirm(`Yakin ingin menghapus jenjang/madrasah "${m.nama}" beserta seluruh data di dalamnya?`)) return;
       state.madrasah = state.madrasah.filter(item => item.id !== m.id);
       state.activeMadrasahId = null;
       selectedLoginId = state.madrasah[0]?.id || null;
@@ -1063,12 +1052,6 @@
       syncAuthView();
     });
 
-    // Edit nama rombel
-    document.getElementById('btn-rename-rombel').addEventListener('click', () => promptRenameRombel(document.getElementById('filter-rombel').value));
-    document.getElementById('btn-edit-rdm-rombel').addEventListener('click', () => promptRenameRombel(document.getElementById('rdm-rombel').value));
-    document.getElementById('btn-edit-jurnal-rombel').addEventListener('click', () => promptRenameRombel(document.getElementById('jurnal-filter-rombel').value));
-
-    // Impor EMIS 4.0 murid
     document.getElementById('emis-file').addEventListener('change', e => {
       const file = e.target.files?.[0];
       if (!file) return;
@@ -1100,7 +1083,7 @@
     });
 
     document.getElementById('filter-rombel').addEventListener('change', () => { inlineEditingKey = null; renderAll(); });
-    document.getElementById('sort-nama').addEventListener('change', () => { inlineEditingKey = null; renderAll(); });
+    document.getElementById('search-murid').addEventListener('input', () => { inlineEditingKey = null; renderAll(); });
 
     document.getElementById('murid-form').addEventListener('submit', e => {
       e.preventDefault();
@@ -1123,20 +1106,13 @@
       const m = getCurrentMadrasah();
       upsertMuridByRombel(m, [
         { nisn: '3098718639', nama: 'AHMAD FEBRIANNOR', lp: 'L', rombel: 'XI.11', wali: '', nik: '' },
-        { nisn: '3108011930', nama: "AHMAD NU`MAN", lp: 'L', rombel: 'XI.11', wali: '', nik: '' }
+        { nisn: '3108011930', nama: "AHMAD NU`MAN", lp: 'L', rombel: 'XI.12', wali: '', nik: '' }
       ], false);
       saveState();
       renderAll();
     });
 
-    document.getElementById('btn-export-emis').addEventListener('click', () => {
-      const m = getCurrentMadrasah();
-      const rows = ['No,NISN,NIK,Nama Lengkap,L/P,Kelas/Rombel,Nama Wali'];
-      m.murid.forEach((s, i) => rows.push(`${i+1},"${s.nisn}","${s.nik||''}","${s.nama}","${s.lp}","${s.rombel}","${s.wali||''}"`));
-      downloadFile(rows.join('\n'), 'emis_4_0.csv', 'text/csv;charset=utf-8;');
-    });
-
-    // Absensi Harian & Ekspor Bulanan .xlsx
+    // Absensi & Ekspor Bulanan .xlsx
     document.getElementById('abs-rombel').addEventListener('change', renderAll);
     document.getElementById('abs-tanggal').addEventListener('change', e => {
       document.getElementById('abs-bulan').value = e.target.value.slice(0, 7);
@@ -1180,12 +1156,11 @@
 
       XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rekapRows), 'Rekap Bulanan');
       XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(matrixRows), 'Matriks Tanggal');
-
       const safeRom = (rom || 'Semua_Rombel').replace(/[^a-zA-Z0-9_-]+/g, '_');
       XLSX.writeFile(wb, `Absensi_Bulanan_${ym}_${safeRom}.xlsx`);
     });
 
-    // RDM events & Unduh .xlsx saja
+    // RDM events & Unduh .xlsx
     document.getElementById('rdm-rombel').addEventListener('change', renderAll);
     document.getElementById('rdm-mapel').addEventListener('change', renderAll);
     document.getElementById('btn-add-sumatif').addEventListener('click', () => {
@@ -1214,36 +1189,11 @@
         rekapRows.push([i + 1, s.nisn, s.nama, f, ...sums, sas, akhir]);
       });
       XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rekapRows), 'Rekap Nilai');
-
-      for (let k = 1; k <= sCount; k++) {
-        const sumSheet = [
-          ['Template Nilai Sumatif', '', '', '', '', ''],
-          ['Nama', `SUM ${k}`, '', 'Kelas/Mapel:', `${rombel}/${mapel}`, ''],
-          ['No', 'NISN', 'Nama Murid', 'Nilai', '', '']
-        ];
-        muridRombel.forEach((s, i) => {
-          const val = Number(nilaiMap[s.nisn]?.sumatif?.[`SUM ${k}`] ?? 0);
-          sumSheet.push([i + 1, s.nisn, s.nama, val, '', '']);
-        });
-        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(sumSheet), `SUM ${k}`);
-      }
-
-      const sasSheet = [
-        ['Template SAS', '', '', '', '', ''],
-        ['Nama', 'SAS 1', '', 'Kelas/Mapel:', `${rombel}/${mapel}`, ''],
-        ['No', 'NISN', 'Nama Murid', 'Nilai', '', '']
-      ];
-      muridRombel.forEach((s, i) => {
-        const val = Number(nilaiMap[s.nisn]?.sas ?? 0);
-        sasSheet.push([i + 1, s.nisn, s.nama, val, '', '']);
-      });
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(sasSheet), 'SAS 1');
-
       const safeName = `${rombel}_${mapel}`.replace(/[^a-zA-Z0-9_-]+/g, '_');
       XLSX.writeFile(wb, `Nilai_RDM_${safeName}.xlsx`);
     });
 
-    // Jurnal per rombel
+    // Jurnal
     document.getElementById('jurnal-filter-rombel').addEventListener('change', e => {
       document.getElementById('j-rombel').value = e.target.value;
       renderAll();
@@ -1260,10 +1210,8 @@
       const d = new Date(tanggal + 'T00:00:00');
       m.jurnalByRombel[rombel] = m.jurnalByRombel[rombel] || [];
       m.jurnalByRombel[rombel].unshift({
-        tanggal,
-        hari: Number.isNaN(d.getTime()) ? '' : HARI[d.getDay()],
-        mapel: document.getElementById('j-mapel').value,
-        materi: document.getElementById('j-materi').value.trim()
+        tanggal, hari: Number.isNaN(d.getTime()) ? '' : HARI[d.getDay()],
+        mapel: document.getElementById('j-mapel').value, materi: document.getElementById('j-materi').value.trim()
       });
       document.getElementById('jurnal-filter-rombel').value = rombel;
       saveState();
@@ -1271,28 +1219,20 @@
       renderAll();
     });
 
-    // Logo upload & profil
+    // Logo, Profil, Mapel & Backup
     document.getElementById('profil-logo').addEventListener('change', e => {
       const file = e.target.files?.[0];
       if (!file) return;
       const m = getCurrentMadrasah();
       const reader = new FileReader();
-      reader.onload = () => {
-        m.logo = String(reader.result || '');
-        saveState();
-        renderAll();
-      };
+      reader.onload = () => { m.logo = String(reader.result || ''); saveState(); renderAll(); };
       reader.readAsDataURL(file);
       e.target.value = '';
     });
-
     document.getElementById('btn-clear-logo').addEventListener('click', () => {
       const m = getCurrentMadrasah();
-      m.logo = '';
-      saveState();
-      renderAll();
+      m.logo = ''; saveState(); renderAll();
     });
-
     document.getElementById('profil-form').addEventListener('submit', e => {
       e.preventDefault();
       const m = getCurrentMadrasah();
@@ -1301,22 +1241,16 @@
         tapel: document.getElementById('p-tapel').value.trim(),
         kamad: document.getElementById('p-kamad').value.trim()
       };
-      saveState();
-      renderAll();
-      alert('Profil tersimpan.');
+      saveState(); renderAll(); alert('Profil tersimpan.');
     });
-
     document.getElementById('mapel-form').addEventListener('submit', e => {
       e.preventDefault();
       const m = getCurrentMadrasah();
       const val = cleanCell(document.getElementById('new-mapel').value);
       if (!val) return;
       if (!m.mapelList.includes(val)) m.mapelList.push(val);
-      saveState();
-      e.target.reset();
-      renderAll();
+      saveState(); e.target.reset(); renderAll();
     });
-
     document.getElementById('btn-backup').addEventListener('click', () => downloadFile(JSON.stringify(state, null, 2), 'backup_asisten_guru.json', 'application/json'));
     document.getElementById('restore-file').addEventListener('change', e => {
       const file = e.target.files?.[0];
@@ -1328,13 +1262,11 @@
       };
       reader.readAsText(file);
     });
-
     document.getElementById('btn-tts').addEventListener('click', () => {
       const m = getCurrentMadrasah();
       if (!('speechSynthesis' in window)) return alert('Perangkat tidak mendukung TTS.');
       const utter = new SpeechSynthesisUtterance(`Pengingat mengajar untuk ${m?.profil?.nama || 'guru'} di ${m?.nama || 'madrasah'}.`);
-      utter.lang = 'id-ID';
-      speechSynthesis.speak(utter);
+      utter.lang = 'id-ID'; speechSynthesis.speak(utter);
     });
 
     function downloadFile(content, filename, mime) {
