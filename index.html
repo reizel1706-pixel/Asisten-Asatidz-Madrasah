@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <title>Asisten Guru Pro — Madrasah</title>
+  <title>Asisten Asatidz Madrasah</title>
   <meta name="theme-color" content="#047857">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./logo.png" type="image/png">
@@ -86,13 +86,13 @@
   </div>
 </div>
 
-<!-- LOGIN MULTI-MADRASAH -->
+<!-- LOGIN MULTI-MADRASAH (ASISTEN ASATIDZ) -->
 <div id="view-login" class="min-h-[100dvh] flex flex-col items-center justify-center p-4">
   <div class="w-full max-w-lg space-y-4">
     <div class="text-center space-y-2">
       <img src="./logo.png" onerror="this.style.display='none'" alt="Logo" class="w-20 h-20 mx-auto object-contain rounded-2xl bg-white p-1.5 shadow">
-      <h1 class="text-2xl font-extrabold theme-accent-text">Asisten Guru Pro</h1>
-      <p class="text-xs theme-muted">Khusus Guru • Multi-Madrasah • 5 Tahap + EMIS 4.0 + RDM + AI BYOK</p>
+      <h1 class="text-2xl font-extrabold theme-accent-text">Asisten Asatidz Madrasah</h1>
+      <p class="text-xs theme-muted">Khusus Asatidz • Multi-Madrasah • 5 Tahap + EMIS 4.0 + RDM + AI BYOK</p>
     </div>
     <div id="madrasah-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
     <form id="form-add-madrasah" class="theme-card border rounded-2xl p-4 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -125,7 +125,7 @@
         <img src="./logo.png" onerror="this.style.display='none'" class="w-9 h-9 rounded-xl bg-white p-0.5 object-contain shrink-0">
         <div class="sb-text min-w-0">
           <p id="sb-madrasah" class="text-xs font-bold truncate">Madrasah</p>
-          <p id="sb-paket" class="text-[10px] text-white/75 truncate">Paket Mengajar</p>
+          <p id="sb-paket" class="text-[10px] text-white/75 truncate">Asisten Asatidz</p>
         </div>
       </div>
       <button type="button" onclick="toggleSidebar()" class="p-1.5 rounded-lg hover:bg-white/15 text-xs">⇄</button>
@@ -150,7 +150,7 @@
         <button type="button" onclick="goStage('awal')" class="text-xs px-2.5 py-1.5 rounded-lg theme-accent-soft border font-semibold shrink-0">← Awal</button>
         <div class="min-w-0">
           <h2 id="hdr-title" class="text-sm font-bold truncate">1. Awal & Kalender JP</h2>
-          <p id="hdr-sub" class="text-[10px] theme-muted truncate">Madrasah</p>
+          <p id="hdr-sub" class="text-[10px] theme-muted truncate">Asisten Asatidz Madrasah</p>
         </div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
@@ -176,7 +176,7 @@
         <div class="theme-accent-bg rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <p id="dash-tgl" class="text-xs text-white/80">-</p>
-            <h3 id="dash-sapaan" class="text-xl font-extrabold">Assalamu'alaikum</h3>
+            <h3 id="dash-sapaan" class="text-xl font-extrabold">Assalamu'alaikum, Ustadz/Ustadzah</h3>
             <p id="dash-jp-info" class="text-xs text-white/85">Estimasi JP Efektif: 0 JP</p>
           </div>
           <button type="button" onclick="testTTS()" class="bg-white text-slate-900 font-bold text-xs px-4 py-2.5 rounded-2xl shrink-0">🔔 Tes Alarm TTS</button>
@@ -229,7 +229,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="font-bold text-sm theme-accent-text">Generator Perangkat Ajar (AI BYOK + Offline)</h3>
-              <p class="text-[11px] theme-muted">Default Gemini per guru; API key disimpan lokal & tidak ikut Backup JSON.</p>
+              <p class="text-[11px] theme-muted">Default Gemini per asatidz; API key disimpan lokal & tidak ikut Backup JSON.</p>
             </div>
             <button type="button" onclick="downloadDocDraft()" class="bg-slate-800 text-white text-xs font-semibold px-3 py-2 rounded-xl">Unduh .DOC</button>
           </div>
@@ -300,7 +300,7 @@
           <div id="abs-rows" class="space-y-2"></div>
         </div>
 
-        <!-- JURNAL GURU: OPSIONAL SUM + PENGINGAT PEMAHAMAN -->
+        <!-- JURNAL ASATIDZ: OPSIONAL SUM + PENGINGAT PEMAHAMAN -->
         <div class="theme-card border rounded-2xl p-4 space-y-3">
           <div>
             <h3 class="font-bold text-sm theme-accent-text">Jurnal Mengajar (SUM Opsional & Pengingat Pemahaman)</h3>
@@ -388,7 +388,7 @@
         </div>
 
         <div class="theme-card border rounded-2xl p-4 space-y-3">
-          <h3 class="font-bold text-sm theme-accent-text">Profil Guru & Identitas Madrasah</h3>
+          <h3 class="font-bold text-sm theme-accent-text">Profil Asatidz & Identitas Madrasah</h3>
           <form id="form-profil" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
             <input id="p-nama" required placeholder="Nama Lengkap & Gelar" class="border rounded-xl px-3 py-2">
             <input id="p-nip" placeholder="NIP / NPK" class="border rounded-xl px-3 py-2">
@@ -412,7 +412,7 @@
 
       <div class="print-only mt-8 pt-4 grid grid-cols-2 gap-8 text-xs text-center">
         <div><p>Kepala Madrasah</p><div class="h-14"></div><p id="ttd-kamad" class="font-bold underline">-</p></div>
-        <div><p>Guru Mata Pelajaran</p><div class="h-14"></div><p id="ttd-guru" class="font-bold underline">-</p></div>
+        <div><p>Ustadz/Ustadzah Mata Pelajaran</p><div class="h-14"></div><p id="ttd-guru" class="font-bold underline">-</p></div>
       </div>
     </main>
   </div>
@@ -428,7 +428,7 @@
 </div>
 
 <script>
-  const M_LIST_KEY = 'agp_madrasah_list_v1';
+  const M_LIST_KEY = 'aa_madrasah_list_v1';
   let activeM = null, pendingM = null, db = null;
 
   function toast(msg) {
@@ -440,7 +440,7 @@
   }
   function setTheme(theme) {
     document.body.setAttribute('data-theme', theme);
-    if (activeM) localStorage.setItem('agp_theme_' + activeM.id, theme);
+    if (activeM) localStorage.setItem('aa_theme_' + activeM.id, theme);
     toast('Tema diubah: ' + theme);
   }
   function getMList() {
@@ -481,27 +481,28 @@
     const m = pendingM; closePin(); enterM(m);
   });
 
-  function dbKey() { return 'agp_db_' + activeM.id; }
-  function aiKey() { return 'agp_ai_' + activeM.id; }
+  function dbKey() { return 'aa_db_' + activeM.id; }
+  function aiKey() { return 'aa_ai_' + activeM.id; }
   function saveDB() { localStorage.setItem(dbKey(), JSON.stringify(db)); }
   function defaultDB(nama) {
     return {
-      profil: { nama: 'Bapak/Ibu Guru', nip: '-', ta: '2026/2027 - Ganjil', kamad: '-' },
+      profil: { nama: 'Ustadz/Ustadzah', nip: '-', ta: '2026/2027 - Ganjil', kamad: '-' },
       paket: { jenjang: 'MTs', kelas: '7A', fase: 'Fase D', mapel: 'Ilmu Hadis', jpMinggu: 4, pekan: 16, liburJp: 0 },
       jadwal: [], siswa: [], absensi: {},
       tpList: [{ id: 'tp1', kode: 'TP 1', desc: 'Memahami konsep dasar', kktp: 70 }],
       sumatifCount: 3,
-      sumMateri: {},   // { 'SUM 1': 'Materi...', 'SUM 2': '...' }
-      sumActive: {},   // { 'SUM 1': true } -> terhubung otomatis saat guru mulai input nilai
-      nilai: {},       // { [siswaId]: { sumatif: [70, 75, ...], asas: '' } }
+      sumMateri: {},
+      sumActive: {},
+      nilai: {},
       jurnal: [], admKelas: ''
     };
   }
   function enterM(m) {
     activeM = m;
-    const savedTheme = localStorage.getItem('agp_theme_' + m.id) || 'emerald-ivory';
+    const savedTheme = localStorage.getItem('aa_theme_' + m.id) || localStorage.getItem('agp_theme_' + m.id) || 'emerald-ivory';
     document.body.setAttribute('data-theme', savedTheme);
-    db = Object.assign(defaultDB(m.nama), JSON.parse(localStorage.getItem(dbKey()) || '{}'));
+    const raw = localStorage.getItem(dbKey()) || localStorage.getItem('agp_db_' + m.id) || '{}';
+    db = Object.assign(defaultDB(m.nama), JSON.parse(raw));
     db.sumMateri = db.sumMateri || {};
     db.sumActive = db.sumActive || {};
     document.getElementById('view-login').classList.add('hidden');
@@ -635,7 +636,7 @@
     toast('API Key tersimpan lokal (tidak masuk backup).');
   }
   function loadAIConfig() {
-    const c = JSON.parse(localStorage.getItem(aiKey()) || '{}');
+    const c = JSON.parse(localStorage.getItem(aiKey()) || localStorage.getItem('agp_ai_' + activeM.id) || '{}');
     document.getElementById('ai-provider').value = c.provider || 'gemini';
     document.getElementById('ai-model').value = c.model || '';
     document.getElementById('ai-key').value = c.key || '';
@@ -676,7 +677,7 @@
     const html = `<html><body><h2>${activeM.nama}</h2><pre>${document.getElementById('ai-output').textContent}</pre></body></html>`;
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([html], { type: 'application/msword' }));
-    a.download = 'Perangkat_Ajar_Madrasah.doc'; a.click();
+    a.download = 'Perangkat_Ajar_Asisten_Asatidz.doc'; a.click();
   }
 
   function pickCol(row, keys) {
@@ -749,7 +750,6 @@
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type:'text/csv' })); a.download = `Absensi_${ym}.csv`; a.click();
   }
 
-  // Sinkronisasi SUM <-> Jurnal Guru (SUM opsional)
   function getSumKeys() {
     const sc = db.sumatifCount || 3;
     return Array.from({ length: sc }, (_, i) => `SUM ${i + 1}`);
@@ -878,7 +878,6 @@
     saveDB(); renderNilai();
   }
 
-  // Ekspor .XLSX sesuai template nilai RDM (multi-sheet SUM 1..N)
   function exportRDMTemplateXLSX() {
     const wb = XLSX.utils.book_new();
     const sc = db.sumatifCount || 3;
@@ -911,7 +910,7 @@
       XLSX.utils.book_append_sheet(wb, ws, sheetName);
     }
     XLSX.writeFile(wb, `Template Nilai Sumatif-${kelasMapel.replace(/[\\/:*?"<>|]/g, '-')}.xlsx`);
-    toast('File .XLSX RDM berhasil diekspor.');
+    toast('File .XLSX RDM Asisten Asatidz berhasil diekspor.');
   }
 
   function saveAdmKelas() { db.admKelas = document.getElementById('adm-kelas').value; saveDB(); }
@@ -923,7 +922,7 @@
   function backupJSON() {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type:'application/json' }));
-    a.download = `Backup_${activeM.nama.replace(/\s+/g,'_')}.json`; a.click();
+    a.download = `Backup_Asisten_Asatidz_${activeM.nama.replace(/\s+/g,'_')}.json`; a.click();
   }
   function restoreJSON(e) {
     const f = e.target.files?.[0]; if (!f) return;
