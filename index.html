@@ -26,6 +26,8 @@
       --accent-ring: rgba(4, 120, 87, 0.14);
       --gold: #b45309;
       --gold-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
       --shadow: 0 10px 28px -14px rgba(15, 23, 42, 0.16);
     }
 
@@ -170,6 +172,7 @@
     .sidebar .btn { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.16); color: #fff; }
     .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-color: var(--accent); color: #fff; }
     .btn-gold { background: var(--gold-soft); border-color: #fcd34d; color: var(--gold); }
+    .btn-danger { background: var(--danger-soft); border-color: #fca5a5; color: var(--danger); }
     .btn-sm { padding: 6px 10px; font-size: 12px; }
 
     .notice { padding: 10px 12px; border-radius: 12px; font-size: 12.5px; background: var(--accent-soft); color: var(--text); border: 1px solid var(--border); margin-bottom: 12px; }
@@ -179,7 +182,8 @@
       background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border);
       display: inline-flex; align-items: center; gap: 6px;
     }
-    .chip button { border: 0; background: transparent; color: inherit; cursor: pointer; font-weight: 800; padding: 0; }
+    .chip button { border: 0; background: transparent; color: inherit; cursor: pointer; font-weight: 800; padding: 0 2px; line-height: 1; }
+    .chip button:hover { color: var(--danger); }
 
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
@@ -229,7 +233,7 @@
       </form>
 
       <details>
-        <summary class="btn btn-sm btn-gold" style="cursor:pointer;">➕ Tambah Tempat Mengajar</summary>
+        <summary class="btn btn-sm btn-gold" style="cursor:pointer;">➕ Tambah Tempat Mengajar / Jenjang</summary>
         <form id="add-madrasah-form" style="margin-top:10px;display:flex;flex-direction:column;gap:8px;">
           <input id="new-madrasah-name" type="text" required placeholder="Contoh: MIS Darussalam / MA Negeri" />
           <input id="new-madrasah-pin" type="password" inputmode="numeric" placeholder="PIN opsional" />
@@ -508,12 +512,20 @@
               <div id="mapel-chips" class="chips"></div>
             </div>
 
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
               <button type="button" id="btn-backup" class="btn btn-sm btn-primary">💾 Unduh Backup JSON</button>
               <label class="btn btn-sm" style="cursor:pointer;">
                 📤 Pulihkan Backup JSON
                 <input id="restore-file" type="file" accept="application/json" style="display:none;" />
               </label>
+            </div>
+
+            <div style="border-top:1px solid var(--border);padding-top:14px;">
+              <h3 style="margin:0 0 6px;font-size:15px;color:var(--danger);">🏫 Kelola Jenjang / Madrasah Ini</h3>
+              <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);">
+                Menghapus jenjang akan menghapus seluruh data murid, absensi, nilai RDM, dan jurnal pada jenjang yang sedang aktif.
+              </p>
+              <button type="button" id="btn-delete-madrasah" class="btn btn-sm btn-danger">🗑️ Hapus Jenjang / Madrasah Ini</button>
             </div>
           </div>
         </section>
@@ -542,7 +554,7 @@
         pin: '',
         logo: '',
         profil: { nama: 'Ustadz/Ustadzah', tapel: '2026/2027', kamad: 'Kepala Madrasah' },
-        mapelList: ['Ilmu Hadis', 'Al-Qur\'an Hadis', 'Fiqih'],
+        mapelList: ['Ilmu Hadis', "Al-Qur'an Hadis", 'Fiqih'],
         murid: [],
         absensi: {},
         sumatifCount: 2,
@@ -568,7 +580,9 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : defaultState();
+        const parsed = raw ? JSON.parse(raw) : defaultState();
+        if (!Array.isArray(parsed.madrasah) || !parsed.madrasah.length) return defaultState();
+        return parsed;
       } catch {
         return defaultState();
       }
@@ -972,13 +986,25 @@
       document.getElementById('p-tapel').value = m.profil.tapel || '';
       document.getElementById('p-kamad').value = m.profil.kamad || '';
       document.getElementById('mapel-chips').innerHTML = m.mapelList.map((mp, idx) => `
-        <span class="chip">📚 ${mp} ${m.mapelList.length > 1 ? `<button type="button" data-del-mp="${idx}">×</button>` : ''}</span>
+        <span class="chip">📚 ${mp} ${m.mapelList.length > 1 ? `<button type="button" title="Hapus mapel" data-del-mp="${idx}">×</button>` : ''}</span>
       `).join('');
-      document.querySelectorAll('[data-del-mp]').forEach(b => btn.addEventListener('click', () => {
-        m.mapelList.splice(Number(b.dataset.delMp), 1);
+      document.querySelectorAll('[data-del-mp]').forEach(btn => btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.delMp);
+        const removed = m.mapelList[idx];
+        if (!removed || m.mapelList.length <= 1) return;
+        if (!confirm(`Hapus mapel "${removed}"?`)) return;
+        m.mapelList.splice(idx, 1);
         saveState();
         renderAll();
       }));
+
+      const delMadrasahBtn = document.getElementById('btn-delete-madrasah');
+      if (delMadrasahBtn) {
+        delMadrasahBtn.disabled = state.madrasah.length <= 1;
+        delMadrasahBtn.title = state.madrasah.length <= 1
+          ? 'Minimal harus ada 1 jenjang/madrasah tersimpan.'
+          : 'Hapus jenjang/madrasah yang sedang aktif';
+      }
     }
 
     // Events
@@ -1018,6 +1044,24 @@
 
     document.getElementById('btn-logout').addEventListener('click', () => { state.activeMadrasahId = null; saveState(); syncAuthView(); });
     document.getElementById('btn-switch-madrasah').addEventListener('click', () => { state.activeMadrasahId = null; saveState(); syncAuthView(); });
+
+    // Hapus jenjang / madrasah aktif dari Profil
+    document.getElementById('btn-delete-madrasah').addEventListener('click', () => {
+      const m = getCurrentMadrasah();
+      if (!m) return;
+      if (state.madrasah.length <= 1) {
+        return alert('Minimal harus ada 1 jenjang/madrasah tersimpan.');
+      }
+      const ok = confirm(`Yakin ingin menghapus jenjang/madrasah "${m.nama}" beserta seluruh data di dalamnya?`);
+      if (!ok) return;
+
+      state.madrasah = state.madrasah.filter(item => item.id !== m.id);
+      state.activeMadrasahId = null;
+      selectedLoginId = state.madrasah[0]?.id || null;
+      inlineEditingKey = null;
+      saveState();
+      syncAuthView();
+    });
 
     // Edit nama rombel
     document.getElementById('btn-rename-rombel').addEventListener('click', () => promptRenameRombel(document.getElementById('filter-rombel').value));
