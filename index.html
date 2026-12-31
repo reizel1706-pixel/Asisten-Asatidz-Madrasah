@@ -198,7 +198,7 @@
     .btn-danger { background: var(--danger-soft); border-color: rgba(248, 113, 113, 0.45); color: var(--danger); }
     .btn-sm { padding: 6px 10px; font-size: 12px; }
 
-    .notice { padding: 10px 12px; border-radius: 12px; font-size: 12.5px; background: var(--accent-soft); color: var(--text); border: 1px solid var(--border); margin-bottom: 12px; }
+    .notice { padding: 10px 12px; border-radius: 12px; font-size: 12.5px; background: var(--accent-soft); color: var(--text); border: 1px solid var(--border); margin-bottom: 12px; line-height: 1.5; }
     .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
     .chip {
       padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
@@ -364,7 +364,7 @@
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
               <div>
                 <h2 style="margin:0;font-size:17px;">👥 Rombel & Impor EMIS 4.0</h2>
-                <p style="margin:2px 0 0;font-size:12.5px;color:var(--muted);">Tambah rombel manual jika upload tidak terbaca, klik ✎ untuk ubah nama, atau 🗑️ untuk hapus rombel.</p>
+                <p style="margin:2px 0 0;font-size:12.5px;color:var(--muted);">Bisa unggah banyak file Excel/CSV sekaligus. Rombel dipisahkan otomatis per kelas/sheet/nama file.</p>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button type="button" id="btn-sample-murid" class="btn btn-sm">📋 Muat Contoh</button>
@@ -386,8 +386,8 @@
 
             <div class="grid-3" style="margin-bottom:14px;">
               <div>
-                <label for="emis-file">📥 Unggah EMIS 4.0 (.xlsx / .xls / .csv)</label>
-                <input id="emis-file" type="file" accept=".xlsx,.xls,.csv,text/csv" />
+                <label for="emis-file">📥 Unggah Massal EMIS (.xlsx / .xls / .csv)</label>
+                <input id="emis-file" type="file" multiple accept=".xlsx,.xls,.csv,text/csv" />
               </div>
               <div>
                 <label for="filter-rombel">🔎 Filter Rombel</label>
@@ -695,6 +695,18 @@
     function normalizeRombelKey(r) { return cleanCell(r).replace(/\s+/g, ' ').toLowerCase(); }
     function muridKey(s) { return `${normalizeRombelKey(s.rombel)}__${s.nisn}`; }
 
+    function isGenericSheetName(name) {
+      return /^(sheet\d*|worksheet\d*|data|siswa|murid|table\d*|export|emis)$/i.test(cleanCell(name));
+    }
+
+    function cleanRombelFromFileName(fileName) {
+      return cleanCell(fileName)
+        .replace(/\.[^.]+$/, '')
+        .replace(/[_-]+/g, ' ')
+        .replace(/^\s*(daftar\s*siswa|data\s*siswa|data\s*murid|emis|template)\s*/i, '')
+        .trim();
+    }
+
     function renderLogos(m) {
       const initials = (m.nama || 'AG').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
       const content = m.logo ? `<img src="${m.logo}" alt="Logo" />` : initials;
@@ -798,33 +810,58 @@
       }
     }
 
-    function mapEmisRows(rows, fallbackSheetName = '') {
-      if (!rows.length) return [];
-      const headers = rows[0].map(h => cleanCell(h).toLowerCase());
-      const findCol = (candidates, fallbackIdx) => {
-        const idx = headers.findIndex(h => candidates.some(c => h.includes(c)));
-        return idx >= 0 ? idx : fallbackIdx;
-      };
-      const colNama = findCol(['nama lengkap', 'nama siswa', 'nama'], 1);
-      const colNisn = findCol(['nisn'], 2);
-      const colNik = findCol(['nik'], 3);
-      const colRombel = findCol(['tingkat - rombel', 'rombel', 'kelas'], 6);
-      const colJk = findCol(['jenis kelamin', 'l/p', 'jk'], 9);
-      const colWali = findCol(['nama wali', 'wali'], 17);
+    function mapEmisRows(rows, sheetName = '', fileName = '') {
+      if (!rows || !rows.length) return [];
+
+      // Cari baris header di 15 baris pertama
+      let headerIdx = 0;
+      let bestScore = -1;
+      for (let i = 0; i < Math.min(rows.length, 15); i++) {
+        const line = (rows[i] || []).map(c => cleanCell(c).toLowerCase());
+        let score = 0;
+        if (line.some(h => h.includes('nama'))) score += 2;
+        if (line.some(h => h.includes('nisn'))) score += 2;
+        if (line.some(h => h.includes('rombel') || h.includes('kelas'))) score += 2;
+        if (line.some(h => h.includes('kelamin') || h === 'jk' || h === 'l/p')) score += 1;
+        if (score > bestScore) { bestScore = score; headerIdx = i; }
+      }
+
+      const headers = (rows[headerIdx] || []).map(h => cleanCell(h).toLowerCase());
+      const findCol = (candidates, exactOnly = false) => headers.findIndex(h =>
+        exactOnly ? candidates.some(c => h === c) : candidates.some(c => h.includes(c))
+      );
+
+      const colNama = findCol(['nama lengkap', 'nama siswa', 'nama peserta', 'nama']);
+      const colNisn = findCol(['nisn']);
+      const colNik = findCol(['nik']);
+      const colRombel = findCol(['tingkat - rombel', 'nama rombel', 'rombel', 'kelas']);
+      const colJk = findCol(['jenis kelamin', 'l/p', 'jk']);
+      const colWali = findCol(['nama wali', 'wali']);
+
+      const cleanSheet = !isGenericSheetName(sheetName) ? cleanCell(sheetName) : '';
+      const cleanFile = cleanRombelFromFileName(fileName);
+      const fallbackRombel = cleanSheet || cleanFile || 'Umum';
 
       const out = [];
-      for (let i = 1; i < rows.length; i++) {
+      for (let i = headerIdx + 1; i < rows.length; i++) {
         const r = rows[i] || [];
-        const nama = cleanCell(r[colNama]);
-        const nisn = cleanCell(r[colNisn]);
+        const nama = colNama >= 0 ? cleanCell(r[colNama]) : cleanCell(r[1]);
+        const nisn = colNisn >= 0 ? cleanCell(r[colNisn]) : cleanCell(r[2]);
         if (!nama && !nisn) continue;
+        if (/^(jumlah|total|rata-rata|no\.?)$/i.test(nama)) continue;
+
+        const rombelFromCell = colRombel >= 0 ? cleanCell(r[colRombel]) : '';
+        const rombelFinal = (rombelFromCell && rombelFromCell.toLowerCase() !== 'umum')
+          ? rombelFromCell
+          : fallbackRombel;
+
         out.push({
-          nisn: nisn || `TMP-${i}`,
-          nik: cleanCell(r[colNik]),
+          nisn: nisn || `TMP-${fallbackRombel}-${i}`,
+          nik: colNik >= 0 ? cleanCell(r[colNik]) : '',
           nama: nama || 'Tanpa Nama',
-          lp: normalizeGender(r[colJk]),
-          rombel: cleanCell(r[colRombel]) || fallbackSheetName || 'Umum',
-          wali: cleanCell(r[colWali])
+          lp: colJk >= 0 ? normalizeGender(r[colJk]) : 'L',
+          rombel: rombelFinal,
+          wali: colWali >= 0 ? cleanCell(r[colWali]) : ''
         });
       }
       return out;
@@ -838,13 +875,21 @@
       }
       const map = new Map(base.map(s => [muridKey(s), s]));
       let added = 0, updated = 0;
+      const rombelCounts = {};
+      m.customRombels = Array.isArray(m.customRombels) ? m.customRombels : [];
+
       incoming.forEach(item => {
         const key = muridKey(item);
         if (map.has(key)) { map.set(key, { ...map.get(key), ...item }); updated++; }
         else { map.set(key, item); added++; }
+        rombelCounts[item.rombel] = (rombelCounts[item.rombel] || 0) + 1;
+        if (!m.customRombels.some(r => normalizeRombelKey(r) === normalizeRombelKey(item.rombel))) {
+          m.customRombels.push(item.rombel);
+        }
       });
+
       m.murid = Array.from(map.values());
-      return { added, updated, rombelCount: incomingKeys.size };
+      return { added, updated, rombelCount: incomingKeys.size, rombelCounts };
     }
 
     function setActiveTab(tab) {
@@ -922,7 +967,7 @@
             <button type="button" title="Edit nama rombel" data-rename-chip="${r}">✎</button>
             <button type="button" title="Hapus rombel" data-delete-chip="${r}">🗑️</button>
           </span>`;
-      }).join('') || '<span style="font-size:12px;color:var(--muted);">Belum ada rombel. Gunakan form <strong>+ Rombel</strong> di atas atau unggah EMIS.</span>';
+      }).join('') || '<span style="font-size:12px;color:var(--muted);">Belum ada rombel. Gunakan form <strong>+ Rombel</strong> di atas atau unggah file Excel/CSV.</span>';
       document.querySelectorAll('[data-rename-chip]').forEach(btn => btn.addEventListener('click', () => promptRenameRombel(btn.dataset.renameChip)));
       document.querySelectorAll('[data-delete-chip]').forEach(btn => btn.addEventListener('click', () => deleteRombel(m, btn.dataset.deleteChip)));
 
@@ -1097,7 +1142,7 @@
         saveState(); renderAll();
       }));
 
-      // Jurnal (SUM opsional + status pemahaman)
+      // Jurnal
       const jFilterSel = document.getElementById('jurnal-filter-rombel');
       fillSelect(jFilterSel, rombels.length ? rombels : ['Umum']);
       const activeJurnalRombel = jFilterSel.value || rombels[0] || 'Umum';
@@ -1203,27 +1248,52 @@
       renderAll();
     });
 
-    document.getElementById('emis-file').addEventListener('change', e => {
-      const file = e.target.files?.[0]; if (!file) return;
+    // UNGGAH MASSAL (BANYAK FILE EXCELL / CSV)
+    document.getElementById('emis-file').addEventListener('change', async e => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
       const m = getCurrentMadrasah();
-      const ext = file.name.split('.').pop()?.toLowerCase();
-      const reader = new FileReader();
-      reader.onload = () => {
+      let allParsed = [];
+      let failed = [];
+
+      for (const file of files) {
         try {
-          const wb = ext === 'csv' ? XLSX.read(String(reader.result), { type: 'string' }) : XLSX.read(new Uint8Array(reader.result), { type: 'array' });
-          let parsed = [];
-          wb.SheetNames.forEach(name => {
-            const rows = XLSX.utils.sheet_to_json(wb.Sheets[name], { header: 1, defval: '' });
-            parsed.push(...mapEmisRows(rows, name));
+          const ext = file.name.split('.').pop()?.toLowerCase();
+          let wb;
+          if (ext === 'csv') {
+            const text = await file.text();
+            wb = XLSX.read(text, { type: 'string' });
+          } else {
+            const buf = await file.arrayBuffer();
+            wb = XLSX.read(new Uint8Array(buf), { type: 'array' });
+          }
+          wb.SheetNames.forEach(sheetName => {
+            const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, defval: '' });
+            allParsed.push(...mapEmisRows(rows, sheetName, file.name));
           });
-          const res = upsertMuridByRombel(m, parsed, true);
-          saveState(); renderAll();
-          const el = document.getElementById('emis-status');
-          el.textContent = `Impor selesai: ${res.rombelCount} rombel (${parsed.length} murid, +${res.added} baru, ${res.updated} diperbarui).`;
-          el.classList.remove('hidden');
-        } catch (err) { alert('Gagal mengimpor EMIS: ' + (err?.message || 'error')); }
-      };
-      if (ext === 'csv') reader.readAsText(file); else reader.readAsArrayBuffer(file);
+        } catch (err) {
+          failed.push(file.name);
+        }
+      }
+
+      if (!allParsed.length) {
+        alert('Tidak ada data murid yang terbaca. Pastikan file memiliki kolom Nama / NISN.');
+        e.target.value = '';
+        return;
+      }
+
+      const res = upsertMuridByRombel(m, allParsed, true);
+      saveState(); renderAll();
+
+      const detail = Object.entries(res.rombelCounts)
+        .sort((a, b) => a[0].localeCompare(b[0], 'id', { numeric: true }))
+        .map(([r, c]) => `${r}: ${c} murid`)
+        .join(' • ');
+
+      const el = document.getElementById('emis-status');
+      el.innerHTML = `<strong>Impor massal selesai (${files.length} file):</strong> ${res.rombelCount} rombel, total ${allParsed.length} murid (+${res.added} baru, ${res.updated} diperbarui).<br/><span>${detail}</span>` +
+        (failed.length ? `<br/><span style="color:var(--danger);">Gagal dibaca: ${failed.join(', ')}</span>` : '');
+      el.classList.remove('hidden');
       e.target.value = '';
     });
 
