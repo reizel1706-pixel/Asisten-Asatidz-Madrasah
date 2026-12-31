@@ -208,6 +208,12 @@
     .chip button { border: 0; background: transparent; color: inherit; cursor: pointer; font-weight: 800; padding: 0 2px; line-height: 1; }
     .chip button:hover { color: var(--danger); }
 
+    .rombel-add-bar {
+      display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+      padding: 10px 12px; border-radius: 14px; border: 1px solid var(--border);
+      background: var(--surface-subtle); margin-bottom: 12px;
+    }
+
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     th, td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; white-space: nowrap; vertical-align: middle; }
@@ -358,7 +364,7 @@
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
               <div>
                 <h2 style="margin:0;font-size:17px;">👥 Rombel & Impor EMIS 4.0</h2>
-                <p style="margin:2px 0 0;font-size:12.5px;color:var(--muted);">Klik ✎ untuk ubah nama rombel, 🗑️ untuk hapus rombel. Edit murid pakai dropdown rombel yang sudah ada.</p>
+                <p style="margin:2px 0 0;font-size:12.5px;color:var(--muted);">Tambah rombel manual jika upload tidak terbaca, klik ✎ untuk ubah nama, atau 🗑️ untuk hapus rombel.</p>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button type="button" id="btn-sample-murid" class="btn btn-sm">📋 Muat Contoh</button>
@@ -366,6 +372,16 @@
             </div>
 
             <div id="emis-status" class="notice hidden"></div>
+
+            <!-- TAMBAH ROMBEL MANUAL -->
+            <form id="add-rombel-form" class="rombel-add-bar">
+              <div style="flex:1;min-width:200px;">
+                <label for="new-rombel-name" style="margin-bottom:3px;">➕ Tambah Rombel Manual</label>
+                <input id="new-rombel-name" type="text" required placeholder="Contoh: XI.11, VII-A, 5B" />
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm" style="align-self:flex-end;">+ Rombel</button>
+            </form>
+
             <div id="rombel-chips" class="chips"></div>
 
             <div class="grid-3" style="margin-bottom:14px;">
@@ -454,7 +470,7 @@
           </div>
         </section>
 
-        <!-- NILAI RDM MERDEKA (TANPA FORMATIF, TERHUBUNG JURNAL, EKSPOR TEMPLATE .XLSX) -->
+        <!-- NILAI RDM MERDEKA -->
         <section id="tab-rdm" class="tab-panel hidden">
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
@@ -500,7 +516,7 @@
           </div>
         </section>
 
-        <!-- JURNAL MENGAJAR (OPSIONAL SUM + PENGINGAT ULANG MATERI) -->
+        <!-- JURNAL MENGAJAR -->
         <section id="tab-jurnal" class="tab-panel hidden">
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
@@ -632,6 +648,7 @@
         logo: '',
         profil: { nama: 'Ustadz/Ustadzah', tapel: '2026/2027', kamad: 'Kepala Madrasah' },
         mapelList: ['Ilmu Hadis', "Al-Qur'an Hadis", 'Fiqih'],
+        customRombels: [],
         murid: [],
         absensi: {},
         sumatifCount: 4,
@@ -688,13 +705,25 @@
     }
 
     function getAllRombels(m) {
+      m.customRombels = Array.isArray(m.customRombels) ? m.customRombels : [];
       const set = new Set([
+        ...m.customRombels.filter(Boolean),
         ...m.murid.map(s => s.rombel).filter(Boolean),
         ...Object.keys(m.nilaiByRombelMapel || {}),
         ...Object.keys(m.sumMetaByRombelMapel || {}),
         ...Object.keys(m.jurnalByRombel || {})
       ]);
       return [...set].sort((a, b) => a.localeCompare(b, 'id', { numeric: true, sensitivity: 'base' }));
+    }
+
+    function addManualRombel(m, name) {
+      const clean = cleanCell(name);
+      if (!clean) return false;
+      m.customRombels = Array.isArray(m.customRombels) ? m.customRombels : [];
+      const exists = getAllRombels(m).some(r => normalizeRombelKey(r) === normalizeRombelKey(clean));
+      if (!exists) m.customRombels.push(clean);
+      saveState();
+      return true;
     }
 
     function getSumMeta(m, rombel, mapel, sumKey) {
@@ -709,6 +738,9 @@
       const oldClean = cleanCell(oldName);
       const newClean = cleanCell(newName);
       if (!oldClean || !newClean || oldClean === newClean) return false;
+
+      m.customRombels = (m.customRombels || []).map(r => r === oldClean ? newClean : r);
+      if (!m.customRombels.includes(newClean)) m.customRombels.push(newClean);
 
       m.murid.forEach(s => { if (s.rombel === oldClean) s.rombel = newClean; });
 
@@ -740,6 +772,7 @@
       const muridCount = m.murid.filter(s => s.rombel === target).length;
       if (!confirm(`Hapus rombel "${target}" beserta ${muridCount} murid, nilai RDM, dan jurnal pada rombel ini?`)) return;
 
+      m.customRombels = (m.customRombels || []).filter(r => r !== target);
       m.murid = m.murid.filter(s => s.rombel !== target);
       if (m.nilaiByRombelMapel) delete m.nilaiByRombelMapel[target];
       if (m.sumMetaByRombelMapel) delete m.sumMetaByRombelMapel[target];
@@ -857,6 +890,7 @@
       const m = getCurrentMadrasah();
       if (!m) return;
       m.mapelList = m.mapelList?.length ? m.mapelList : ['Ilmu Hadis'];
+      m.customRombels = Array.isArray(m.customRombels) ? m.customRombels : [];
       m.nilaiByRombelMapel = m.nilaiByRombelMapel || {};
       m.sumMetaByRombelMapel = m.sumMetaByRombelMapel || {};
       m.jurnalByRombel = m.jurnalByRombel || {};
@@ -888,7 +922,7 @@
             <button type="button" title="Edit nama rombel" data-rename-chip="${r}">✎</button>
             <button type="button" title="Hapus rombel" data-delete-chip="${r}">🗑️</button>
           </span>`;
-      }).join('');
+      }).join('') || '<span style="font-size:12px;color:var(--muted);">Belum ada rombel. Gunakan form <strong>+ Rombel</strong> di atas atau unggah EMIS.</span>';
       document.querySelectorAll('[data-rename-chip]').forEach(btn => btn.addEventListener('click', () => promptRenameRombel(btn.dataset.renameChip)));
       document.querySelectorAll('[data-delete-chip]').forEach(btn => btn.addEventListener('click', () => deleteRombel(m, btn.dataset.deleteChip)));
 
@@ -1138,6 +1172,7 @@
         id, nama, pin, logo: '',
         profil: { nama: 'Guru', tapel: '2026/2027', kamad: '' },
         mapelList: ['Ilmu Hadis', 'Fiqih'],
+        customRombels: [],
         murid: [], absensi: {}, sumatifCount: 4, nilaiByRombelMapel: {}, sumMetaByRombelMapel: {}, jurnalByRombel: {}
       });
       selectedLoginId = id; saveState(); e.target.reset(); renderLogin();
@@ -1153,6 +1188,19 @@
       state.madrasah = state.madrasah.filter(item => item.id !== m.id);
       state.activeMadrasahId = null; selectedLoginId = state.madrasah[0]?.id || null;
       inlineEditingKey = null; saveState(); syncAuthView();
+    });
+
+    document.getElementById('add-rombel-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const m = getCurrentMadrasah();
+      const input = document.getElementById('new-rombel-name');
+      const val = cleanCell(input.value);
+      if (!val) return;
+      addManualRombel(m, val);
+      document.getElementById('filter-rombel').value = val;
+      document.getElementById('m-rombel').value = val;
+      input.value = '';
+      renderAll();
     });
 
     document.getElementById('emis-file').addEventListener('change', e => {
@@ -1185,11 +1233,13 @@
     document.getElementById('murid-form').addEventListener('submit', e => {
       e.preventDefault();
       const m = getCurrentMadrasah();
+      const rom = cleanCell(document.getElementById('m-rombel').value);
+      addManualRombel(m, rom);
       upsertMuridByRombel(m, [{
         nisn: cleanCell(document.getElementById('m-nisn').value),
         nama: cleanCell(document.getElementById('m-nama').value),
         lp: document.getElementById('m-lp').value,
-        rombel: cleanCell(document.getElementById('m-rombel').value),
+        rombel: rom,
         wali: cleanCell(document.getElementById('m-wali').value),
         nik: ''
       }], false);
@@ -1285,7 +1335,6 @@
       const muridRombel = m.murid.filter(s => s.rombel === rombel);
       const wb = XLSX.utils.book_new();
 
-      // Sheet SUM 1..N sesuai Template Nilai Sumatif
       for (let k = 1; k <= sCount; k++) {
         const sumKey = `SUM ${k}`;
         const meta = getSumMeta(m, rombel, mapel, sumKey);
@@ -1304,7 +1353,6 @@
         XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(sheetRows), sumKey);
       }
 
-      // Sheet Rekap Nilai (tanpa Formatif)
       const sumHeaders = Array.from({ length: sCount }, (_, i) => `SUM ${i + 1}`);
       const rekapRows = [['No', 'NISN', 'Nama Murid', ...sumHeaders, 'SAS', 'Nilai Akhir']];
       muridRombel.forEach((s, i) => {
@@ -1316,7 +1364,6 @@
       });
       XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rekapRows), 'Rekap Nilai');
 
-      // Sheet SAS 1
       const sasRows = [
         ['Template SAS', '', '', '', '', ''],
         ['Nama', 'SAS 1', '', 'Kelas/Mapel:', `${rombel}/${mapel}`, ''],
@@ -1342,6 +1389,7 @@
       e.preventDefault();
       const m = getCurrentMadrasah();
       const rombel = cleanCell(document.getElementById('j-rombel').value) || 'Umum';
+      addManualRombel(m, rombel);
       const mapel = document.getElementById('j-mapel').value;
       const sumKey = document.getElementById('j-sum').value;
       const status = document.getElementById('j-status').value;
