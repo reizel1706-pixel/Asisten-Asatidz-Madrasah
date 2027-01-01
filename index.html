@@ -394,7 +394,6 @@
 
             <div id="emis-status" class="notice hidden"></div>
 
-            <!-- TAMBAH ROMBEL MANUAL -->
             <form id="add-rombel-form" class="rombel-add-bar">
               <div style="flex:1;min-width:200px;">
                 <label for="new-rombel-name" style="margin-bottom:3px;">➕ Tambah Rombel Manual</label>
@@ -420,7 +419,6 @@
               </div>
             </div>
 
-            <!-- FITUR TAMBAH MURID MANUAL (DISEMBUNYIKAN / COLLAPSIBLE UNTUK HP) -->
             <details class="manual-murid-box">
               <summary class="manual-murid-summary">
                 <span>👤+ Tambah Murid Manual (klik untuk buka form)</span>
@@ -653,6 +651,28 @@
               </label>
             </div>
 
+            <!-- SNAPSHOT 1-KLIK & KODE BACKUP -->
+            <div id="local-recovery-box" style="border-top:1px solid var(--border);padding-top:14px;margin-bottom:16px;">
+              <h3 style="margin:0 0 6px;font-size:15px;">🕒 Snapshot 1-Klik & Kode Backup (Tanpa File)</h3>
+              <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);">
+                Data tetap 100% di browser perangkat ini. Gunakan snapshot untuk batal/pulih cepat, atau salin-tempel kode untuk pindah perangkat.
+              </p>
+
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                <button type="button" id="btn-make-snapshot" class="btn btn-sm btn-primary">📸 Buat Snapshot Sekarang</button>
+                <button type="button" id="btn-copy-code" class="btn btn-sm btn-gold">📋 Salin Kode Backup</button>
+                <button type="button" id="btn-apply-code" class="btn btn-sm">📥 Terapkan Kode Tempelan</button>
+              </div>
+
+              <div style="margin-bottom:12px;">
+                <label for="backup-code-area">Kode Backup / Pindah Perangkat (JSON Ringkas)</label>
+                <textarea id="backup-code-area" rows="3" placeholder="Klik 'Salin Kode Backup' untuk menyalin, atau tempel kode dari perangkat lain lalu klik 'Terapkan Kode Tempelan'..."></textarea>
+              </div>
+
+              <div style="font-size:12.5px;font-weight:700;margin-bottom:6px;">Riwayat Snapshot Perangkat Ini (Maks. 5)</div>
+              <div id="snapshot-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+            </div>
+
             <div style="border-top:1px solid var(--border);padding-top:14px;">
               <h3 style="margin:0 0 6px;font-size:15px;color:var(--danger);">🏫 Kelola Jenjang / Madrasah Ini</h3>
               <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);">
@@ -677,6 +697,7 @@
   <script>
     const STORAGE_KEY = 'agmm_v4_state';
     const THEME_KEY = 'agmm_v4_theme';
+    const SNAP_PREFIX = 'agmm_snap_v4_';
     const HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
     const PRESENSI_META = [
       { code: 'H', icon: '✅', label: 'Hadir' },
@@ -732,6 +753,59 @@
     }
     function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
     function getCurrentMadrasah() { return state.madrasah.find(m => m.id === state.activeMadrasahId) || null; }
+
+    function saveSnapshot(m, reason = 'manual') {
+      if (!m) return;
+      const key = `${SNAP_PREFIX}${m.id}`;
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem(key) || '[]'); } catch { list = []; }
+      list.unshift({
+        id: Date.now(),
+        at: new Date().toLocaleString('id-ID'),
+        reason,
+        muridCount: (m.murid || []).length,
+        data: JSON.parse(JSON.stringify(m))
+      });
+      try {
+        localStorage.setItem(key, JSON.stringify(list.slice(0, 5)));
+      } catch {
+        localStorage.setItem(key, JSON.stringify(list.slice(0, 2)));
+      }
+      renderSnapshots();
+    }
+
+    function renderSnapshots() {
+      const wrap = document.getElementById('snapshot-list');
+      const m = getCurrentMadrasah();
+      if (!wrap || !m) return;
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem(`${SNAP_PREFIX}${m.id}`) || '[]'); } catch { list = []; }
+      if (!list.length) {
+        wrap.innerHTML = '<div style="font-size:12px;color:var(--muted);">Belum ada snapshot tersimpan.</div>';
+        return;
+      }
+      wrap.innerHTML = list.map(item => `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:12px;background:var(--surface-subtle);">
+          <span><strong>${item.at}</strong> • ${item.muridCount} murid (${item.reason})</span>
+          <button type="button" class="btn btn-sm" data-restore-snap="${item.id}">↩️ Pulihkan</button>
+        </div>
+      `).join('');
+
+      wrap.querySelectorAll('[data-restore-snap]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const snapId = Number(btn.dataset.restoreSnap);
+          const found = list.find(x => x.id === snapId);
+          if (!found) return;
+          if (!confirm(`Pulihkan ${m.nama} ke snapshot ${found.at}?`)) return;
+          saveSnapshot(m, 'sebelum-pulih');
+          const idx = state.madrasah.findIndex(x => x.id === m.id);
+          state.madrasah[idx] = JSON.parse(JSON.stringify(found.data));
+          saveState();
+          renderAll();
+          alert('Snapshot berhasil dipulihkan.');
+        });
+      });
+    }
 
     function cleanCell(val) { return String(val ?? '').replace(/^'+/, '').trim(); }
     function normalizeGender(val) {
@@ -830,6 +904,7 @@
       const muridCount = m.murid.filter(s => s.rombel === target).length;
       if (!confirm(`Hapus rombel "${target}" beserta ${muridCount} murid, nilai RDM, dan jurnal pada rombel ini?`)) return;
 
+      saveSnapshot(m, `sebelum-hapus-rombel-${target}`);
       m.customRombels = (m.customRombels || []).filter(r => r !== target);
       m.murid = m.murid.filter(s => s.rombel !== target);
       if (m.nilaiByRombelMapel) delete m.nilaiByRombelMapel[target];
@@ -1001,7 +1076,6 @@
 
       document.getElementById('rombel-datalist').innerHTML = rombels.map(r => `<option value="${r}"></option>`).join('');
 
-      // Rombel chips
       document.getElementById('rombel-chips').innerHTML = rombels.map(r => {
         const cnt = m.murid.filter(s => s.rombel === r).length;
         return `
@@ -1014,7 +1088,6 @@
       document.querySelectorAll('[data-rename-chip]').forEach(btn => btn.addEventListener('click', () => promptRenameRombel(btn.dataset.renameChip)));
       document.querySelectorAll('[data-delete-chip]').forEach(btn => btn.addEventListener('click', () => deleteRombel(m, btn.dataset.deleteChip)));
 
-      // Murid table
       const filterRombelSel = document.getElementById('filter-rombel');
       const prevFilter = filterRombelSel.value;
       filterRombelSel.innerHTML = '<option value="">Semua Rombel</option>' + rombels.map(r => `<option value="${r}">${r}</option>`).join('');
@@ -1087,7 +1160,7 @@
         saveState(); renderAll();
       }));
 
-      // Presensi (Default Kosong + Ikon)
+      // Presensi
       const absRombelSel = document.getElementById('abs-rombel');
       const prevAbs = absRombelSel.value;
       absRombelSel.innerHTML = '<option value="">Semua Rombel</option>' + rombels.map(r => `<option value="${r}">${r}</option>`).join('');
@@ -1146,7 +1219,7 @@
         return `<tr><td>${idx + 1}</td><td>${s.nisn}</td><td style="font-weight:600;">${s.nama}</td><td>${s.rombel}</td><td>${mc.H}</td><td>${mc.I}</td><td>${mc.S}</td><td>${mc.A}</td><td><strong>${pct}</strong></td></tr>`;
       }).join('') || '<tr><td colspan="9">Belum ada data rekap bulanan.</td></tr>';
 
-      // RDM (TANPA FORMATIF)
+      // RDM
       const rdmRombelSel = document.getElementById('rdm-rombel');
       fillSelect(rdmRombelSel, rombels.length ? rombels : ['Umum']);
       const activeRdmRombel = rdmRombelSel.value || rombels[0] || 'Umum';
@@ -1246,6 +1319,8 @@
 
       const delMadrasahBtn = document.getElementById('btn-delete-madrasah');
       if (delMadrasahBtn) delMadrasahBtn.disabled = state.madrasah.length <= 1;
+
+      renderSnapshots();
     }
 
     // Events
@@ -1315,6 +1390,7 @@
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
       const m = getCurrentMadrasah();
+      saveSnapshot(m, 'sebelum-impor-emis');
       let allParsed = [];
       let failed = [];
 
@@ -1333,7 +1409,7 @@
             const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, defval: '' });
             allParsed.push(...mapEmisRows(rows, sheetName, file.name));
           });
-        } catch (err) {
+        } catch {
           failed.push(file.name);
         }
       }
@@ -1406,6 +1482,7 @@
       if (!tgl || !m.absensi[tgl]) return alert('Belum ada presensi tersimpan pada tanggal ini.');
       const label = rom ? `rombel "${rom}" pada tanggal ${tgl}` : `semua rombel pada tanggal ${tgl}`;
       if (!confirm(`Hapus semua presensi (H/I/S/A) untuk ${label}?`)) return;
+      saveSnapshot(m, `sebelum-hapus-abs-${tgl}`);
       if (!rom) {
         delete m.absensi[tgl];
       } else {
@@ -1445,7 +1522,7 @@
       XLSX.writeFile(wb, `Presensi_Bulanan_${ym}_${safeRom}.xlsx`);
     });
 
-    // RDM events & Ekspor .xlsx sesuai template
+    // RDM events & Ekspor .xlsx
     document.getElementById('rdm-rombel').addEventListener('change', renderAll);
     document.getElementById('rdm-mapel').addEventListener('change', renderAll);
     document.getElementById('rdm-sum-select').addEventListener('change', renderAll);
@@ -1566,7 +1643,7 @@
       saveState(); e.target.reset(); renderAll();
     });
 
-    // Logo, Profil, Mapel & Backup
+    // Logo, Profil, Mapel, Backup, Snapshot & Kode
     document.getElementById('profil-logo').addEventListener('change', e => {
       const file = e.target.files?.[0]; if (!file) return;
       const m = getCurrentMadrasah();
@@ -1594,11 +1671,70 @@
       const file = e.target.files?.[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
-        try { state = JSON.parse(String(reader.result)); saveState(); syncAuthView(); alert('Backup berhasil dipulihkan.'); }
-        catch { alert('File JSON tidak valid.'); }
+        try {
+          const cur = getCurrentMadrasah();
+          if (cur) saveSnapshot(cur, 'sebelum-pulih-json');
+          state = JSON.parse(String(reader.result));
+          saveState(); syncAuthView(); alert('Backup berhasil dipulihkan.');
+        } catch { alert('File JSON tidak valid.'); }
       };
       reader.readAsText(file);
     });
+
+    document.getElementById('btn-make-snapshot').addEventListener('click', () => {
+      const m = getCurrentMadrasah();
+      if (!m) return;
+      saveSnapshot(m, 'manual');
+      alert('Snapshot tersimpan di perangkat ini.');
+    });
+
+    document.getElementById('btn-copy-code').addEventListener('click', async () => {
+      const m = getCurrentMadrasah();
+      if (!m) return;
+      const code = JSON.stringify({ kind: 'agmm_madrasah_v1', madrasah: m });
+      const area = document.getElementById('backup-code-area');
+      if (area) area.value = code;
+      try {
+        await navigator.clipboard.writeText(code);
+        alert('Kode backup disalin ke clipboard.');
+      } catch {
+        area?.select();
+        alert('Kode tampil di kotak—silakan salin manual.');
+      }
+    });
+
+    document.getElementById('btn-apply-code').addEventListener('click', () => {
+      const area = document.getElementById('backup-code-area');
+      const raw = (area?.value || '').trim();
+      if (!raw) return alert('Tempelkan kode backup terlebih dahulu.');
+      try {
+        const parsed = JSON.parse(raw);
+        const incoming = parsed.kind === 'agmm_madrasah_v1' ? parsed.madrasah : parsed;
+        if (!incoming || !incoming.nama) return alert('Format kode backup tidak dikenali.');
+
+        const current = getCurrentMadrasah();
+        if (current) saveSnapshot(current, 'sebelum-tempel-kode');
+
+        const idx = state.madrasah.findIndex(x => x.id === incoming.id);
+        if (idx >= 0) {
+          if (!confirm(`Timpa data madrasah "${incoming.nama}" di perangkat ini?`)) return;
+          state.madrasah[idx] = incoming;
+          state.activeMadrasahId = incoming.id;
+        } else {
+          const existsSameName = state.madrasah.some(x => x.nama === incoming.nama);
+          if (existsSameName) incoming.id = 'm-' + Date.now();
+          state.madrasah.push(incoming);
+          state.activeMadrasahId = incoming.id;
+        }
+
+        saveState();
+        syncAuthView();
+        alert('Data berhasil dipulihkan dari kode.');
+      } catch {
+        alert('Kode JSON tidak valid atau terpotong.');
+      }
+    });
+
     document.getElementById('btn-tts').addEventListener('click', () => {
       const m = getCurrentMadrasah();
       if (!('speechSynthesis' in window)) return alert('Perangkat tidak mendukung TTS.');
