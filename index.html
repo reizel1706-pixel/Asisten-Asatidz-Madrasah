@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     :root {
       --bg: #f6f4ee;
@@ -192,6 +193,7 @@
       padding: 8.5px 13px; border-radius: 11px; font-size: 12.5px; font-weight: 600;
       cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
     }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .sidebar .btn { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.16); color: #fff; }
     .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-color: var(--accent); color: #fff; }
     .btn-gold { background: var(--gold-soft); border-color: rgba(245, 158, 11, 0.45); color: var(--gold); }
@@ -673,6 +675,20 @@
               <div id="snapshot-list" style="display:flex;flex-direction:column;gap:6px;"></div>
             </div>
 
+            <!-- CADANGAN GOOGLE DRIVE PRIBADI GURU -->
+            <div id="gdrive-sync-box" style="border-top:1px solid var(--border);padding-top:14px;margin-bottom:16px;">
+              <h3 style="margin:0 0 6px;font-size:15px;">☁️ Cadangan Google Drive Pribadi Guru</h3>
+              <p id="gdrive-status" style="margin:0 0 10px;font-size:12.5px;color:var(--muted);">
+                Belum terhubung. Login dengan email Google masing-masing untuk menyimpan di ruang khusus aplikasi (appDataFolder).
+              </p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" id="btn-gdrive-login" class="btn btn-sm btn-primary">🔐 Masuk dengan Google</button>
+                <button type="button" id="btn-gdrive-push" class="btn btn-sm btn-gold" disabled>⬆️ Simpan ke Drive</button>
+                <button type="button" id="btn-gdrive-pull" class="btn btn-sm" disabled>⬇️ Tarik dari Drive</button>
+                <button type="button" id="btn-gdrive-logout" class="btn btn-sm" disabled>🚪 Lepas Drive</button>
+              </div>
+            </div>
+
             <div style="border-top:1px solid var(--border);padding-top:14px;">
               <h3 style="margin:0 0 6px;font-size:15px;color:var(--danger);">🏫 Kelola Jenjang / Madrasah Ini</h3>
               <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);">
@@ -706,6 +722,11 @@
       { code: 'A', icon: '❌', label: 'Alpa' }
     ];
 
+    // Google Drive appDataFolder (hanya client_id; jangan pernah taruh client_secret di kode publik)
+    const GDRIVE_CLIENT_ID = '798908915584-p79jm9fq6u7n4vqfqp7lv851dtqtum5u.apps.googleusercontent.com';
+    const GDRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.appdata';
+    const GDRIVE_FILE_NAME = 'asisten_guru_backup.json';
+
     const defaultState = () => ({
       activeMadrasahId: null,
       madrasah: [{
@@ -730,6 +751,10 @@
     let inlineEditingKey = null;
     let sortCol = 'index';
     let sortDir = 'asc';
+
+    let gdriveToken = '';
+    let gdriveTokenExp = 0;
+    let gdriveTokenClient = null;
 
     function applyTheme(theme) {
       const t = theme || 'emerald-ivory';
@@ -805,6 +830,109 @@
           alert('Snapshot berhasil dipulihkan.');
         });
       });
+    }
+
+    function updateGdriveUI() {
+      const active = Boolean(gdriveToken && Date.now() < gdriveTokenExp);
+      const statusEl = document.getElementById('gdrive-status');
+      if (statusEl) {
+        statusEl.textContent = active
+          ? 'Terhubung ke Google Drive pribadi (siap simpan / tarik).'
+          : 'Belum terhubung. Login dengan email Google masing-masing untuk menyimpan di ruang khusus aplikasi (appDataFolder).';
+      }
+      ['btn-gdrive-push', 'btn-gdrive-pull', 'btn-gdrive-logout'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = !active;
+      });
+    }
+
+    function requestGdriveToken(onSuccess) {
+      if (!window.google?.accounts?.oauth2) {
+        return alert('Layanan Google belum termuat. Cek koneksi internet lalu coba lagi.');
+      }
+      if (!gdriveTokenClient) {
+        gdriveTokenClient = google.accounts.oauth2.initTokenClient({
+          client_id: GDRIVE_CLIENT_ID,
+          scope: GDRIVE_SCOPE,
+          callback: (resp) => {
+            if (resp.error) return alert('Gagal login Google: ' + resp.error);
+            gdriveToken = resp.access_token;
+            gdriveTokenExp = Date.now() + (Number(resp.expires_in || 3600) - 60) * 1000;
+            updateGdriveUI();
+            if (typeof onSuccess === 'function') onSuccess();
+          }
+        });
+      }
+      gdriveTokenClient.requestAccessToken({ prompt: gdriveToken ? '' : 'consent' });
+    }
+
+    async function findGdriveBackupFile() {
+      const q = encodeURIComponent(`name='${GDRIVE_FILE_NAME}' and trashed=false`);
+      const res = await fetch(
+        `https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${q}&fields=files(id,name,modifiedTime)`,
+        { headers: { Authorization: `Bearer ${gdriveToken}` } }
+      );
+      if (!res.ok) throw new Error('Gagal mencari file di Drive');
+      const data = await res.json();
+      return data.files?.[0] || null;
+    }
+
+    async function pushToGdrive() {
+      const m = getCurrentMadrasah();
+      if (m) saveSnapshot(m, 'sebelum-simpan-drive');
+
+      const existing = await findGdriveBackupFile();
+      const payload = JSON.stringify({
+        kind: 'agmm_gdrive_v1',
+        savedAt: new Date().toISOString(),
+        state
+      });
+
+      const metadata = existing
+        ? { name: GDRIVE_FILE_NAME }
+        : { name: GDRIVE_FILE_NAME, parents: ['appDataFolder'] };
+
+      const boundary = '-------agmm_boundary_' + Date.now();
+      const body =
+        `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(metadata)}\r\n` +
+        `--${boundary}\r\nContent-Type: application/json\r\n\r\n${payload}\r\n--${boundary}--`;
+
+      const url = existing
+        ? `https://www.googleapis.com/upload/drive/v3/files/${existing.id}?uploadType=multipart`
+        : 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart';
+
+      const res = await fetch(url, {
+        method: existing ? 'PATCH' : 'POST',
+        headers: {
+          Authorization: `Bearer ${gdriveToken}`,
+          'Content-Type': `multipart/related; boundary=${boundary}`
+        },
+        body
+      });
+      if (!res.ok) throw new Error('Gagal mengunggah ke Drive');
+      alert('Data berhasil disimpan ke Google Drive pribadi.');
+    }
+
+    async function pullFromGdrive() {
+      const file = await findGdriveBackupFile();
+      if (!file) return alert('Belum ada cadangan di Google Drive untuk akun ini.');
+
+      const res = await fetch(
+        `https://www.googleapis.com/drive/v3/files/${file.id}?alt=media`,
+        { headers: { Authorization: `Bearer ${gdriveToken}` } }
+      );
+      if (!res.ok) throw new Error('Gagal mengunduh dari Drive');
+      const parsed = await res.json();
+      if (!parsed?.state?.madrasah?.length) return alert('Format cadangan di Drive tidak valid.');
+
+      const cur = getCurrentMadrasah();
+      if (cur) saveSnapshot(cur, 'sebelum-tarik-drive');
+
+      if (!confirm('Timpa data di perangkat ini dengan cadangan dari Google Drive?')) return;
+      state = parsed.state;
+      saveState();
+      syncAuthView();
+      alert('Data berhasil dipulihkan dari Google Drive.');
     }
 
     function cleanCell(val) { return String(val ?? '').replace(/^'+/, '').trim(); }
@@ -1321,6 +1449,7 @@
       if (delMadrasahBtn) delMadrasahBtn.disabled = state.madrasah.length <= 1;
 
       renderSnapshots();
+      updateGdriveUI();
     }
 
     // Events
@@ -1643,7 +1772,7 @@
       saveState(); e.target.reset(); renderAll();
     });
 
-    // Logo, Profil, Mapel, Backup, Snapshot & Kode
+    // Logo, Profil, Mapel, Backup, Snapshot, Kode & Google Drive
     document.getElementById('profil-logo').addEventListener('change', e => {
       const file = e.target.files?.[0]; if (!file) return;
       const m = getCurrentMadrasah();
@@ -1733,6 +1862,24 @@
       } catch {
         alert('Kode JSON tidak valid atau terpotong.');
       }
+    });
+
+    document.getElementById('btn-gdrive-login')?.addEventListener('click', () => requestGdriveToken());
+    document.getElementById('btn-gdrive-logout')?.addEventListener('click', () => {
+      if (gdriveToken && window.google?.accounts?.oauth2) {
+        google.accounts.oauth2.revoke(gdriveToken, () => {});
+      }
+      gdriveToken = '';
+      gdriveTokenExp = 0;
+      updateGdriveUI();
+    });
+    document.getElementById('btn-gdrive-push')?.addEventListener('click', () => {
+      const run = () => pushToGdrive().catch(err => alert(err.message));
+      if (Date.now() >= gdriveTokenExp) requestGdriveToken(run); else run();
+    });
+    document.getElementById('btn-gdrive-pull')?.addEventListener('click', () => {
+      const run = () => pullFromGdrive().catch(err => alert(err.message));
+      if (Date.now() >= gdriveTokenExp) requestGdriveToken(run); else run();
     });
 
     document.getElementById('btn-tts').addEventListener('click', () => {
