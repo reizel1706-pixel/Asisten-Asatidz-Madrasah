@@ -179,7 +179,7 @@
     }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; margin-bottom: 14px; }
     .stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow); }
 
     label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
@@ -297,9 +297,7 @@
       border-radius: 14px; padding: 12px; margin-bottom: 12px;
     }
 
-    /* =========================================================
-       FORMAT CETAK A4 RESMI (KOP SURAT, JUDUL, TABEL, TTD)
-       ========================================================= */
+    /* FORMAT CETAK A4 RESMI */
     @page {
       size: A4 portrait;
       margin: 14mm 16mm 14mm 16mm;
@@ -340,7 +338,7 @@
       }
       .card > h2, .card > div:first-child { display: none !important; }
       #tab-dashboard .hero-banner, #tab-dashboard .stats { display: flex !important; }
-      #tab-dashboard .stats { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 8px !important; }
+      #tab-dashboard .stats { display: grid !important; grid-template-columns: repeat(5, 1fr) !important; gap: 8px !important; }
       #tab-dashboard .stat-box { border: 1px solid #000 !important; border-radius: 0 !important; box-shadow: none !important; }
       #tab-dashboard .hero-banner { background: #fff !important; color: #000 !important; border: 1px solid #000 !important; border-radius: 0 !important; }
 
@@ -353,23 +351,13 @@
         margin-bottom: 14px;
       }
       .print-kop-logo {
-        width: 68px;
-        height: 68px;
-        object-fit: contain;
-        flex-shrink: 0;
-        border: 1px solid #cbd5e1;
-        padding: 2px;
+        width: 68px; height: 68px; object-fit: contain; flex-shrink: 0;
+        border: 1px solid #cbd5e1; padding: 2px;
       }
       .print-kop-logo-fallback {
-        width: 68px;
-        height: 68px;
-        border: 1.5px solid #000;
-        display: flex !important;
-        align-items: center;
-        justify-content: center;
-        font-weight: 700;
-        font-size: 16pt;
-        flex-shrink: 0;
+        width: 68px; height: 68px; border: 1.5px solid #000;
+        display: flex !important; align-items: center; justify-content: center;
+        font-weight: 700; font-size: 16pt; flex-shrink: 0;
       }
       .print-kop-text { flex: 1; text-align: center; }
       .print-kop-instansi { font-size: 11pt; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
@@ -381,28 +369,13 @@
       .print-meta { width: 100%; border: 0 !important; margin-bottom: 10px; font-size: 10pt; }
       .print-meta td { border: 0 !important; padding: 1.5px 4px !important; white-space: normal !important; }
 
-      .table-wrap {
-        max-height: none !important;
-        overflow: visible !important;
-        border: 0 !important;
-        border-radius: 0 !important;
-      }
-      table {
-        width: 100% !important;
-        border-collapse: collapse !important;
-        font-size: 9.5pt !important;
-      }
-      thead th, th.sticky-col, td.sticky-col {
-        position: static !important;
-        box-shadow: none !important;
-      }
+      .table-wrap { max-height: none !important; overflow: visible !important; border: 0 !important; border-radius: 0 !important; }
+      table { width: 100% !important; border-collapse: collapse !important; font-size: 9.5pt !important; }
+      thead th, th.sticky-col, td.sticky-col { position: static !important; box-shadow: none !important; }
       th, td {
-        border: 1px solid #000000 !important;
-        padding: 4px 6px !important;
-        color: #000000 !important;
-        background: #ffffff !important;
-        white-space: normal !important;
-        max-width: none !important;
+        border: 1px solid #000000 !important; padding: 4px 6px !important;
+        color: #000000 !important; background: #ffffff !important;
+        white-space: normal !important; max-width: none !important;
       }
       th { background: #f1f5f9 !important; font-weight: 700 !important; text-align: center !important; }
       td input, td select {
@@ -411,13 +384,7 @@
       }
       tr { page-break-inside: avoid; }
 
-      .print-ttd {
-        display: flex !important;
-        justify-content: space-between;
-        margin-top: 28px;
-        page-break-inside: avoid;
-        font-size: 10.5pt;
-      }
+      .print-ttd { display: flex !important; justify-content: space-between; margin-top: 28px; page-break-inside: avoid; font-size: 10.5pt; }
       .print-ttd-col { width: 44%; text-align: center; }
       .print-ttd-space { height: 58px; }
       .print-ttd-name { font-weight: 700; text-decoration: underline; }
@@ -494,6 +461,7 @@
       </div>
       <nav class="sidebar-nav">
         <button type="button" class="nav-btn active" data-tab="dashboard"><span>🏠</span><span class="nav-label">Beranda</span></button>
+        <button type="button" class="nav-btn" data-tab="jadwal"><span>🗓️</span><span class="nav-label">Jadwal & JP</span></button>
         <button type="button" class="nav-btn" data-tab="rombel"><span>👥</span><span class="nav-label">Rombel & EMIS 4.0</span></button>
         <button type="button" class="nav-btn" data-tab="absensi"><span>✅</span><span class="nav-label">Presensi 1 Ketuk</span></button>
         <button type="button" class="nav-btn" data-tab="rdm"><span>📊</span><span class="nav-label">Nilai RDM Merdeka</span></button>
@@ -518,6 +486,7 @@
           </div>
         </div>
         <div class="no-print" style="display:flex;gap:6px;">
+          <button type="button" class="btn btn-sm mobile-only" data-tab="jadwal">🗓️ Jadwal</button>
           <button type="button" class="btn btn-sm mobile-only" data-tab="backup">☁️ Backup</button>
           <button type="button" class="btn btn-sm mobile-only" data-tab="profil">⚙️ Profil</button>
           <button type="button" id="btn-logout" class="btn btn-sm">🚪 Keluar</button>
@@ -525,7 +494,7 @@
       </header>
 
       <main class="content">
-        <!-- KOP SURAT RESMI (HANYA MUNCUL SAAT CETAK A4) -->
+        <!-- KOP SURAT RESMI -->
         <div class="print-only" id="print-header-area">
           <div class="print-kop">
             <div id="print-kop-logo-wrap"></div>
@@ -566,23 +535,77 @@
             </div>
           </div>
           <div class="stats">
+            <div class="stat-box"><div style="font-size:11px;color:var(--muted);">⏱️ Total JP / Minggu</div><div id="stat-jp" style="font-size:24px;font-weight:800;color:var(--accent);">0 JP</div></div>
             <div class="stat-box"><div style="font-size:11px;color:var(--muted);">🎓 Total Murid</div><div id="stat-murid" style="font-size:24px;font-weight:800;">0</div></div>
             <div class="stat-box"><div style="font-size:11px;color:var(--muted);">🏫 Jumlah Rombel</div><div id="stat-rombel" style="font-size:24px;font-weight:800;">0</div></div>
             <div class="stat-box"><div style="font-size:11px;color:var(--muted);">📚 Mapel Terdaftar</div><div id="stat-mapel" style="font-size:24px;font-weight:800;">0</div></div>
             <div class="stat-box"><div style="font-size:11px;color:var(--muted);">📓 Jurnal Tercatat</div><div id="stat-jurnal" style="font-size:24px;font-weight:800;">0</div></div>
           </div>
 
-          <!-- JADWAL JAM MENGAJAR -->
-          <div class="card no-print">
+          <!-- RINGKASAN JADWAL DI DASHBOARD -->
+          <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
               <div>
                 <h3 style="margin:0;font-size:15px;">🗓️ Jadwal Jam Mengajar</h3>
-                <p style="margin:2px 0 0;font-size:12.5px;color:var(--muted);">Format: Hari, Jam, Kelas, Mapel • Tersimpan otomatis per madrasah.</p>
+                <p id="dash-jadwal-sub" style="margin:2px 0 0;font-size:12.5px;color:var(--muted);">Durasi 1 JP: 35 menit • Total: 0 JP</p>
               </div>
-              <span class="chip" id="jadwal-today-badge">Hari ini: -</span>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <span class="chip" id="jadwal-today-badge">Hari ini: -</span>
+                <button type="button" class="btn btn-sm btn-primary no-print" data-tab="jadwal">✏️ Kelola / Edit Jadwal</button>
+              </div>
             </div>
 
-            <form id="jadwal-form" class="grid-2" style="margin-bottom:12px;">
+            <div class="table-wrap" style="max-height:45dvh;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Hari</th>
+                    <th>Jam</th>
+                    <th>Kelas</th>
+                    <th>Mapel</th>
+                    <th>JP</th>
+                  </tr>
+                </thead>
+                <tbody id="dash-jadwal-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card no-print">
+            <h3 style="margin:0 0 6px;font-size:15px;">🔔 Alarm Suara (TTS) & Pengingat</h3>
+            <p style="margin:0 0 12px;font-size:13px;color:var(--muted);">Uji pelafalan pengingat mengajar. Untuk notifikasi saat layar terkunci, tetap gunakan alarm bawaan HP.</p>
+            <button type="button" id="btn-tts" class="btn btn-primary btn-sm">🔊 Tes Alarm Suara (TTS)</button>
+          </div>
+        </section>
+
+        <!-- SUB-MENU KHUSUS: JADWAL & HITUNGAN JP -->
+        <section id="tab-jadwal" class="tab-panel hidden">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+              <div>
+                <h2 style="margin:0;font-size:17px;">🗓️ Pengaturan Jadwal & Hitungan JP</h2>
+                <p style="margin:2px 0 0;font-size:12.5px;color:var(--muted);">Atur durasi 1 JP, lalu input Jam Mulai & Jumlah JP untuk menghitung jam selesai otomatis.</p>
+              </div>
+              <button type="button" class="btn btn-sm" data-tab="dashboard">← Kembali ke Beranda</button>
+            </div>
+
+            <div class="sum-box" style="margin-bottom:14px;">
+              <div class="grid-3" style="align-items:end;">
+                <div>
+                  <label for="jp-menit-input">⏱️ Durasi 1 JP (menit)</label>
+                  <input id="jp-menit-input" type="number" min="10" max="120" step="1" value="35" />
+                </div>
+                <div>
+                  <button type="button" id="btn-save-jp-menit" class="btn btn-sm btn-primary">💾 Simpan Durasi JP</button>
+                </div>
+                <div style="font-size:12.5px;font-weight:700;color:var(--accent);" id="jadwal-total-summary">
+                  Total Beban: 0 JP (0 jam 0 mnt)
+                </div>
+              </div>
+            </div>
+
+            <form id="jadwal-form" class="grid-3" style="margin-bottom:14px;">
               <div>
                 <label for="jd-hari">Hari</label>
                 <select id="jd-hari" required>
@@ -595,8 +618,12 @@
                 </select>
               </div>
               <div>
-                <label for="jd-jam">Jam</label>
-                <input id="jd-jam" type="text" placeholder="Contoh: 07:30 - 09:00" required />
+                <label for="jd-jam-mulai">Jam Mulai</label>
+                <input id="jd-jam-mulai" type="time" value="07:00" required />
+              </div>
+              <div>
+                <label for="jd-jp">Jumlah JP</label>
+                <input id="jd-jp" type="number" min="1" max="12" value="3" required />
               </div>
               <div>
                 <label for="jd-kelas">Kelas / Rombel</label>
@@ -606,12 +633,17 @@
                 <label for="jd-mapel">Mapel</label>
                 <select id="jd-mapel" required></select>
               </div>
+              <div>
+                <label>Estimasi Jam Mengajar</label>
+                <div id="jd-preview" class="notice" style="margin:0;padding:9px 12px;font-weight:700;">07:00 - 08:45 (105 mnt)</div>
+              </div>
               <div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="submit" class="btn btn-primary btn-sm">➕ Simpan Jadwal</button>
+                <button type="submit" id="btn-submit-jadwal" class="btn btn-primary btn-sm">➕ Simpan Jadwal</button>
+                <button type="button" id="btn-cancel-edit-jadwal" class="btn btn-sm hidden">✖ Batal Edit</button>
               </div>
             </form>
 
-            <div class="table-wrap" style="max-height:45dvh;">
+            <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
@@ -620,18 +652,13 @@
                     <th>Jam</th>
                     <th>Kelas</th>
                     <th>Mapel</th>
+                    <th>JP</th>
                     <th>Aksi</th>
                   </tr>
                 </thead>
                 <tbody id="jadwal-tbody"></tbody>
               </table>
             </div>
-          </div>
-
-          <div class="card no-print">
-            <h3 style="margin:0 0 6px;font-size:15px;">🔔 Alarm Suara (TTS) & Pengingat</h3>
-            <p style="margin:0 0 12px;font-size:13px;color:var(--muted);">Uji pelafalan pengingat mengajar. Untuk notifikasi saat layar terkunci, tetap gunakan alarm bawaan HP.</p>
-            <button type="button" id="btn-tts" class="btn btn-primary btn-sm">🔊 Tes Alarm Suara (TTS)</button>
           </div>
         </section>
 
@@ -847,7 +874,7 @@
           </div>
         </section>
 
-        <!-- BACKUP & SINKRONISASI (TERPISAH DARI PROFIL) -->
+        <!-- BACKUP & SINKRONISASI -->
         <section id="tab-backup" class="tab-panel hidden no-print">
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
@@ -972,7 +999,7 @@
           </div>
         </section>
 
-        <!-- TANDA TANGAN RESMI (HANYA MUNCUL SAAT CETAK A4) -->
+        <!-- TANDA TANGAN RESMI -->
         <div class="print-only print-ttd" id="print-footer-area">
           <div class="print-ttd-col">
             <div>Mengetahui,</div>
@@ -1038,6 +1065,7 @@
         },
         mapelList: ['Ilmu Hadis', "Al-Qur'an Hadis", 'Fiqih'],
         customRombels: [],
+        durasiJpMenit: 35,
         jadwalMengajar: [],
         murid: [],
         absensi: {},
@@ -1052,6 +1080,7 @@
     let selectedLoginId = state.madrasah[0]?.id || null;
     let activeTab = 'dashboard';
     let inlineEditingKey = null;
+    let editingJadwalId = null;
     let sortCol = 'index';
     let sortDir = 'asc';
 
@@ -1086,6 +1115,44 @@
       return `${d.getDate()} ${BULAN_ID[d.getMonth()]} ${d.getFullYear()}`;
     }
 
+    function parseTimeToMinutes(hhmm) {
+      const m = String(hhmm || '').match(/^(\d{1,2}):(\d{2})$/);
+      if (!m) return null;
+      const h = Number(m[1]), min = Number(m[2]);
+      if (h < 0 || h > 23 || min < 0 || min > 59) return null;
+      return h * 60 + min;
+    }
+
+    function formatMinutesToTime(totalMin) {
+      const wrapped = ((totalMin % 1440) + 1440) % 1440;
+      const h = String(Math.floor(wrapped / 60)).padStart(2, '0');
+      const min = String(wrapped % 60).padStart(2, '0');
+      return `${h}:${min}`;
+    }
+
+    function computeJadwalRange(jamMulai, jp, durasiJpMenit) {
+      const jpNum = Math.max(1, Number(jp) || 1);
+      const dur = Math.max(1, Number(durasiJpMenit) || 35);
+      const totalMenit = jpNum * dur;
+      const startMin = parseTimeToMinutes(jamMulai);
+      if (startMin === null) {
+        return { jam: String(jamMulai || '-'), totalMenit, jamMulai: String(jamMulai || '') };
+      }
+      const endStr = formatMinutesToTime(startMin + totalMenit);
+      const startStr = formatMinutesToTime(startMin);
+      return { jam: `${startStr} - ${endStr}`, totalMenit, jamMulai: startStr };
+    }
+
+    function updateJadwalPreview() {
+      const m = getCurrentMadrasah();
+      const dur = Number(document.getElementById('jp-menit-input')?.value || m?.durasiJpMenit || 35);
+      const mulai = document.getElementById('jd-jam-mulai')?.value || '07:00';
+      const jp = Number(document.getElementById('jd-jp')?.value || 1);
+      const calc = computeJadwalRange(mulai, jp, dur);
+      const el = document.getElementById('jd-preview');
+      if (el) el.textContent = `${calc.jam} (${calc.totalMenit} mnt)`;
+    }
+
     function updatePrintHeader() {
       const m = getCurrentMadrasah();
       if (!m) return;
@@ -1102,7 +1169,8 @@
       document.getElementById('print-kop-alamat').textContent = p.alamat || '—';
 
       const judulMap = {
-        dashboard: 'RINGKASAN ADMINISTRASI GURU',
+        dashboard: 'RINGKASAN & JADWAL MENGAJAR GURU',
+        jadwal: 'JADWAL PELAJARAN & BEBAN JP GURU',
         rombel: 'DAFTAR PESERTA DIDIK / ROMBEL',
         absensi: 'REKAPITULASI PRESENSI BULANAN PESERTA DIDIK',
         rdm: 'DAFTAR NILAI SUMATIF & REKAP NILAI AKHIR (RDM)',
@@ -1145,11 +1213,8 @@
         muridCount: (m.murid || []).length,
         data: JSON.parse(JSON.stringify(m))
       });
-      try {
-        localStorage.setItem(key, JSON.stringify(list.slice(0, 5)));
-      } catch {
-        localStorage.setItem(key, JSON.stringify(list.slice(0, 2)));
-      }
+      try { localStorage.setItem(key, JSON.stringify(list.slice(0, 5))); }
+      catch { localStorage.setItem(key, JSON.stringify(list.slice(0, 2))); }
       renderSnapshots();
     }
 
@@ -1179,9 +1244,7 @@
           saveSnapshot(m, 'sebelum-pulih');
           const idx = state.madrasah.findIndex(x => x.id === m.id);
           state.madrasah[idx] = JSON.parse(JSON.stringify(found.data));
-          saveState();
-          renderAll();
-          alert('Snapshot berhasil dipulihkan.');
+          saveState(); renderAll(); alert('Snapshot berhasil dipulihkan.');
         });
       });
     }
@@ -1201,9 +1264,7 @@
     }
 
     function requestGdriveToken(onSuccess) {
-      if (!window.google?.accounts?.oauth2) {
-        return alert('Layanan Google belum termuat. Cek koneksi internet lalu coba lagi.');
-      }
+      if (!window.google?.accounts?.oauth2) return alert('Layanan Google belum termuat. Cek koneksi internet lalu coba lagi.');
       if (!gdriveTokenClient) {
         gdriveTokenClient = google.accounts.oauth2.initTokenClient({
           client_id: GDRIVE_CLIENT_ID,
@@ -1234,33 +1295,19 @@
     async function pushToGdrive() {
       const m = getCurrentMadrasah();
       if (m) saveSnapshot(m, 'sebelum-simpan-drive');
-
       const existing = await findGdriveBackupFile();
-      const payload = JSON.stringify({
-        kind: 'agmm_gdrive_v1',
-        savedAt: new Date().toISOString(),
-        state
-      });
-
-      const metadata = existing
-        ? { name: GDRIVE_FILE_NAME }
-        : { name: GDRIVE_FILE_NAME, parents: ['appDataFolder'] };
-
+      const payload = JSON.stringify({ kind: 'agmm_gdrive_v1', savedAt: new Date().toISOString(), state });
+      const metadata = existing ? { name: GDRIVE_FILE_NAME } : { name: GDRIVE_FILE_NAME, parents: ['appDataFolder'] };
       const boundary = '-------agmm_boundary_' + Date.now();
       const body =
         `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(metadata)}\r\n` +
         `--${boundary}\r\nContent-Type: application/json\r\n\r\n${payload}\r\n--${boundary}--`;
-
       const url = existing
         ? `https://www.googleapis.com/upload/drive/v3/files/${existing.id}?uploadType=multipart`
         : 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart';
-
       const res = await fetch(url, {
         method: existing ? 'PATCH' : 'POST',
-        headers: {
-          Authorization: `Bearer ${gdriveToken}`,
-          'Content-Type': `multipart/related; boundary=${boundary}`
-        },
+        headers: { Authorization: `Bearer ${gdriveToken}`, 'Content-Type': `multipart/related; boundary=${boundary}` },
         body
       });
       if (!res.ok) throw new Error('Gagal mengunggah ke Drive');
@@ -1270,23 +1317,14 @@
     async function pullFromGdrive() {
       const file = await findGdriveBackupFile();
       if (!file) return alert('Belum ada cadangan di Google Drive untuk akun ini.');
-
-      const res = await fetch(
-        `https://www.googleapis.com/drive/v3/files/${file.id}?alt=media`,
-        { headers: { Authorization: `Bearer ${gdriveToken}` } }
-      );
+      const res = await fetch(`https://www.googleapis.com/drive/v3/files/${file.id}?alt=media`, { headers: { Authorization: `Bearer ${gdriveToken}` } });
       if (!res.ok) throw new Error('Gagal mengunduh dari Drive');
       const parsed = await res.json();
       if (!parsed?.state?.madrasah?.length) return alert('Format cadangan di Drive tidak valid.');
-
       const cur = getCurrentMadrasah();
       if (cur) saveSnapshot(cur, 'sebelum-tarik-drive');
-
       if (!confirm('Timpa data di perangkat ini dengan cadangan dari Google Drive?')) return;
-      state = parsed.state;
-      saveState();
-      syncAuthView();
-      alert('Data berhasil dipulihkan dari Google Drive.');
+      state = parsed.state; saveState(); syncAuthView(); alert('Data berhasil dipulihkan dari Google Drive.');
     }
 
     function cleanCell(val) { return String(val ?? '').replace(/^'+/, '').trim(); }
@@ -1297,10 +1335,7 @@
     function normalizeRombelKey(r) { return cleanCell(r).replace(/\s+/g, ' ').toLowerCase(); }
     function muridKey(s) { return `${normalizeRombelKey(s.rombel)}__${s.nisn}`; }
 
-    function isGenericSheetName(name) {
-      return /^(sheet\d*|worksheet\d*|data|siswa|murid|table\d*|export|emis)$/i.test(cleanCell(name));
-    }
-
+    function isGenericSheetName(name) { return /^(sheet\d*|worksheet\d*|data|siswa|murid|table\d*|export|emis)$/i.test(cleanCell(name)); }
     function cleanRombelFromFileName(fileName) {
       return cleanCell(fileName)
         .replace(/\.[^.]+$/, '')
@@ -1350,36 +1385,25 @@
     }
 
     function renameRombel(m, oldName, newName) {
-      const oldClean = cleanCell(oldName);
-      const newClean = cleanCell(newName);
+      const oldClean = cleanCell(oldName), newClean = cleanCell(newName);
       if (!oldClean || !newClean || oldClean === newClean) return false;
-
       m.customRombels = (m.customRombels || []).map(r => r === oldClean ? newClean : r);
       if (!m.customRombels.includes(newClean)) m.customRombels.push(newClean);
-
       m.murid.forEach(s => { if (s.rombel === oldClean) s.rombel = newClean; });
       (m.jadwalMengajar || []).forEach(j => { if (j.kelas === oldClean) j.kelas = newClean; });
-
-      m.nilaiByRombelMapel = m.nilaiByRombelMapel || {};
-      if (m.nilaiByRombelMapel[oldClean]) {
+      if (m.nilaiByRombelMapel?.[oldClean]) {
         m.nilaiByRombelMapel[newClean] = { ...(m.nilaiByRombelMapel[newClean] || {}), ...m.nilaiByRombelMapel[oldClean] };
         delete m.nilaiByRombelMapel[oldClean];
       }
-
-      m.sumMetaByRombelMapel = m.sumMetaByRombelMapel || {};
-      if (m.sumMetaByRombelMapel[oldClean]) {
+      if (m.sumMetaByRombelMapel?.[oldClean]) {
         m.sumMetaByRombelMapel[newClean] = { ...(m.sumMetaByRombelMapel[newClean] || {}), ...m.sumMetaByRombelMapel[oldClean] };
         delete m.sumMetaByRombelMapel[oldClean];
       }
-
-      m.jurnalByRombel = m.jurnalByRombel || {};
-      if (m.jurnalByRombel[oldClean]) {
+      if (m.jurnalByRombel?.[oldClean]) {
         m.jurnalByRombel[newClean] = [...(m.jurnalByRombel[oldClean] || []), ...(m.jurnalByRombel[newClean] || [])];
         delete m.jurnalByRombel[oldClean];
       }
-
-      saveState();
-      return true;
+      saveState(); return true;
     }
 
     function deleteRombel(m, rombelName) {
@@ -1387,19 +1411,15 @@
       if (!target) return;
       const muridCount = m.murid.filter(s => s.rombel === target).length;
       if (!confirm(`Hapus rombel "${target}" beserta ${muridCount} murid, nilai RDM, dan jurnal pada rombel ini?`)) return;
-
       saveSnapshot(m, `sebelum-hapus-rombel-${target}`);
       m.customRombels = (m.customRombels || []).filter(r => r !== target);
       m.murid = m.murid.filter(s => s.rombel !== target);
-      if (m.nilaiByRombelMapel) delete m.nilaiByRombelMapel[target];
-      if (m.sumMetaByRombelMapel) delete m.sumMetaByRombelMapel[target];
-      if (m.jurnalByRombel) delete m.jurnalByRombel[target];
-
+      delete m.nilaiByRombelMapel?.[target];
+      delete m.sumMetaByRombelMapel?.[target];
+      delete m.jurnalByRombel?.[target];
       if (document.getElementById('filter-rombel').value === target) document.getElementById('filter-rombel').value = '';
       if (document.getElementById('abs-rombel').value === target) document.getElementById('abs-rombel').value = '';
-      inlineEditingKey = null;
-      saveState();
-      renderAll();
+      inlineEditingKey = null; saveState(); renderAll();
     }
 
     function promptRenameRombel(defaultRombel = '') {
@@ -1417,9 +1437,7 @@
 
     function mapEmisRows(rows, sheetName = '', fileName = '') {
       if (!rows || !rows.length) return [];
-
-      let headerIdx = 0;
-      let bestScore = -1;
+      let headerIdx = 0, bestScore = -1;
       for (let i = 0; i < Math.min(rows.length, 15); i++) {
         const line = (rows[i] || []).map(c => cleanCell(c).toLowerCase());
         let score = 0;
@@ -1429,21 +1447,17 @@
         if (line.some(h => h.includes('kelamin') || h === 'jk' || h === 'l/p')) score += 1;
         if (score > bestScore) { bestScore = score; headerIdx = i; }
       }
-
       const headers = (rows[headerIdx] || []).map(h => cleanCell(h).toLowerCase());
       const findCol = (candidates) => headers.findIndex(h => candidates.some(c => h.includes(c)));
-
       const colNama = findCol(['nama lengkap', 'nama siswa', 'nama peserta', 'nama']);
       const colNisn = findCol(['nisn']);
       const colNik = findCol(['nik']);
       const colRombel = findCol(['tingkat - rombel', 'nama rombel', 'rombel', 'kelas']);
       const colJk = findCol(['jenis kelamin', 'l/p', 'jk']);
       const colWali = findCol(['nama wali', 'wali']);
-
       const cleanSheet = !isGenericSheetName(sheetName) ? cleanCell(sheetName) : '';
       const cleanFile = cleanRombelFromFileName(fileName);
       const fallbackRombel = cleanSheet || cleanFile || 'Umum';
-
       const out = [];
       for (let i = headerIdx + 1; i < rows.length; i++) {
         const r = rows[i] || [];
@@ -1451,12 +1465,8 @@
         const nisn = colNisn >= 0 ? cleanCell(r[colNisn]) : cleanCell(r[2]);
         if (!nama && !nisn) continue;
         if (/^(jumlah|total|rata-rata|no\.?)$/i.test(nama)) continue;
-
         const rombelFromCell = colRombel >= 0 ? cleanCell(r[colRombel]) : '';
-        const rombelFinal = (rombelFromCell && rombelFromCell.toLowerCase() !== 'umum')
-          ? rombelFromCell
-          : fallbackRombel;
-
+        const rombelFinal = (rombelFromCell && rombelFromCell.toLowerCase() !== 'umum') ? rombelFromCell : fallbackRombel;
         out.push({
           nisn: nisn || `TMP-${fallbackRombel}-${i}`,
           nik: colNik >= 0 ? cleanCell(r[colNik]) : '',
@@ -1472,24 +1482,18 @@
     function upsertMuridByRombel(m, incoming, replaceSameRombels = false) {
       const incomingKeys = new Set(incoming.map(s => normalizeRombelKey(s.rombel)));
       let base = m.murid;
-      if (replaceSameRombels && incomingKeys.size > 0) {
-        base = base.filter(s => !incomingKeys.has(normalizeRombelKey(s.rombel)));
-      }
+      if (replaceSameRombels && incomingKeys.size > 0) base = base.filter(s => !incomingKeys.has(normalizeRombelKey(s.rombel)));
       const map = new Map(base.map(s => [muridKey(s), s]));
       let added = 0, updated = 0;
       const rombelCounts = {};
       m.customRombels = Array.isArray(m.customRombels) ? m.customRombels : [];
-
       incoming.forEach(item => {
         const key = muridKey(item);
         if (map.has(key)) { map.set(key, { ...map.get(key), ...item }); updated++; }
         else { map.set(key, item); added++; }
         rombelCounts[item.rombel] = (rombelCounts[item.rombel] || 0) + 1;
-        if (!m.customRombels.some(r => normalizeRombelKey(r) === normalizeRombelKey(item.rombel))) {
-          m.customRombels.push(item.rombel);
-        }
+        if (!m.customRombels.some(r => normalizeRombelKey(r) === normalizeRombelKey(item.rombel))) m.customRombels.push(item.rombel);
       });
-
       m.murid = Array.from(map.values());
       return { added, updated, rombelCount: incomingKeys.size, rombelCounts };
     }
@@ -1501,12 +1505,12 @@
         if (el.dataset.tab) el.classList.toggle('active', el.dataset.tab === tab);
       });
       const titles = {
-        dashboard: '🏠 Beranda', rombel: '👥 Rombel & EMIS 4.0', absensi: '✅ Presensi 1 Ketuk',
-        rdm: '📊 Nilai RDM Merdeka', jurnal: '📓 Jurnal Mengajar',
+        dashboard: '🏠 Beranda', jadwal: '🗓️ Jadwal & JP', rombel: '👥 Rombel & EMIS 4.0',
+        absensi: '✅ Presensi 1 Ketuk', rdm: '📊 Nilai RDM Merdeka', jurnal: '📓 Jurnal Mengajar',
         backup: '☁️ Backup & Sinkron', profil: '⚙️ Profil & Tema'
       };
       document.getElementById('hdr-title').textContent = titles[tab] || '🏠 Beranda';
-      if (tab === 'dashboard') {
+      if (tab === 'jadwal' && !editingJadwalId) {
         const hariIni = HARI[new Date().getDay()];
         const jdHari = document.getElementById('jd-hari');
         if (jdHari && URUTAN_HARI[hariIni]) jdHari.value = hariIni;
@@ -1540,8 +1544,26 @@
       if (keepValue && options.includes(prev)) selectEl.value = prev;
     }
 
+    function resetJadwalForm(m) {
+      editingJadwalId = null;
+      const hariIni = HARI[new Date().getDay()];
+      document.getElementById('jd-hari').value = URUTAN_HARI[hariIni] ? hariIni : 'Senin';
+      document.getElementById('jd-jam-mulai').value = '07:00';
+      document.getElementById('jd-jp').value = '3';
+      document.getElementById('jd-kelas').value = '';
+      if (m?.mapelList?.length) document.getElementById('jd-mapel').value = m.mapelList[0];
+      document.getElementById('btn-submit-jadwal').textContent = '➕ Simpan Jadwal';
+      document.getElementById('btn-cancel-edit-jadwal').classList.add('hidden');
+      updateJadwalPreview();
+    }
+
     function renderJadwal(m) {
       m.jadwalMengajar = Array.isArray(m.jadwalMengajar) ? m.jadwalMengajar : [];
+      const dur = Math.max(1, Number(m.durasiJpMenit) || 35);
+      if (document.activeElement !== document.getElementById('jp-menit-input')) {
+        document.getElementById('jp-menit-input').value = dur;
+      }
+
       const hariIni = HARI[new Date().getDay()];
       const badge = document.getElementById('jadwal-today-badge');
       if (badge) badge.textContent = `Hari ini: ${hariIni}`;
@@ -1549,33 +1571,86 @@
       const list = [...m.jadwalMengajar].sort((a, b) => {
         const dh = (URUTAN_HARI[a.hari] || 99) - (URUTAN_HARI[b.hari] || 99);
         if (dh !== 0) return dh;
-        return String(a.jam || '').localeCompare(String(b.jam || ''), 'id', { numeric: true });
+        return String(a.jamMulai || a.jam || '').localeCompare(String(b.jamMulai || b.jam || ''), 'id', { numeric: true });
       });
 
+      const totalJp = list.reduce((sum, x) => sum + (Number(x.jp) || 1), 0);
+      const totalMenit = list.reduce((sum, x) => sum + (Number(x.totalMenit) || ((Number(x.jp) || 1) * dur)), 0);
+      const jamBulat = Math.floor(totalMenit / 60);
+      const sisaMenit = totalMenit % 60;
+
+      document.getElementById('stat-jp').textContent = `${totalJp} JP`;
+      document.getElementById('dash-jadwal-sub').textContent = `Durasi 1 JP: ${dur} menit • Total: ${totalJp} JP (${jamBulat} jam ${sisaMenit} mnt)`;
+      document.getElementById('jadwal-total-summary').textContent = `Total Beban: ${totalJp} JP (${jamBulat} jam ${sisaMenit} mnt)`;
+
+      // Tabel Ringkas di Dashboard
+      const dashTbody = document.getElementById('dash-jadwal-tbody');
+      if (dashTbody) {
+        dashTbody.innerHTML = list.map((item, i) => {
+          const isToday = item.hari === hariIni;
+          const jpVal = Number(item.jp) || 1;
+          return `
+            <tr style="${isToday ? 'background:var(--accent-soft);font-weight:600;' : ''}">
+              <td>${i + 1}</td>
+              <td>${item.hari}${isToday ? ' •' : ''}</td>
+              <td>${item.jam}</td>
+              <td>${item.kelas}</td>
+              <td>${item.mapel}</td>
+              <td><strong>${jpVal} JP</strong></td>
+            </tr>`;
+        }).join('') || '<tr><td colspan="6">Belum ada jadwal mengajar. Klik <strong>Kelola / Edit Jadwal</strong> untuk menambahkan.</td></tr>';
+      }
+
+      // Tabel Lengkap + Edit/Hapus di Sub-Menu Jadwal
       const tbody = document.getElementById('jadwal-tbody');
-      if (!tbody) return;
+      if (tbody) {
+        tbody.innerHTML = list.map((item, i) => {
+          const isToday = item.hari === hariIni;
+          const jpVal = Number(item.jp) || 1;
+          return `
+            <tr style="${isToday ? 'background:var(--accent-soft);font-weight:600;' : ''}">
+              <td>${i + 1}</td>
+              <td>${item.hari}${isToday ? ' •' : ''}</td>
+              <td>${item.jam}</td>
+              <td>${item.kelas}</td>
+              <td>${item.mapel}</td>
+              <td><strong>${jpVal} JP</strong></td>
+              <td>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="btn btn-sm btn-gold" data-edit-jadwal="${item.id}">✏️ Edit</button>
+                  <button type="button" class="btn btn-sm" data-del-jadwal="${item.id}">🗑️ Hapus</button>
+                </div>
+              </td>
+            </tr>`;
+        }).join('') || '<tr><td colspan="7">Belum ada jadwal mengajar. Tambahkan di form atas.</td></tr>';
 
-      tbody.innerHTML = list.map((item, i) => {
-        const isToday = item.hari === hariIni;
-        return `
-          <tr style="${isToday ? 'background:var(--accent-soft);font-weight:600;' : ''}">
-            <td>${i + 1}</td>
-            <td>${item.hari}${isToday ? ' •' : ''}</td>
-            <td>${item.jam}</td>
-            <td>${item.kelas}</td>
-            <td>${item.mapel}</td>
-            <td><button type="button" class="btn btn-sm" data-del-jadwal="${item.id}">🗑️ Hapus</button></td>
-          </tr>`;
-      }).join('') || '<tr><td colspan="6">Belum ada jadwal mengajar. Tambahkan di form atas.</td></tr>';
-
-      tbody.querySelectorAll('[data-del-jadwal]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const id = btn.dataset.delJadwal;
-          m.jadwalMengajar = m.jadwalMengajar.filter(x => x.id !== id);
-          saveState();
-          renderJadwal(m);
+        tbody.querySelectorAll('[data-edit-jadwal]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const item = m.jadwalMengajar.find(x => x.id === btn.dataset.editJadwal);
+            if (!item) return;
+            editingJadwalId = item.id;
+            document.getElementById('jd-hari').value = item.hari || 'Senin';
+            document.getElementById('jd-jam-mulai').value = item.jamMulai || '07:00';
+            document.getElementById('jd-jp').value = item.jp || 1;
+            document.getElementById('jd-kelas').value = item.kelas || '';
+            if (m.mapelList.includes(item.mapel)) document.getElementById('jd-mapel').value = item.mapel;
+            document.getElementById('btn-submit-jadwal').textContent = '💾 Perbarui Jadwal';
+            document.getElementById('btn-cancel-edit-jadwal').classList.remove('hidden');
+            updateJadwalPreview();
+            document.getElementById('jadwal-form').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          });
         });
-      });
+
+        tbody.querySelectorAll('[data-del-jadwal]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.delJadwal;
+            m.jadwalMengajar = m.jadwalMengajar.filter(x => x.id !== id);
+            if (editingJadwalId === id) resetJadwalForm(m);
+            saveState(); renderAll();
+          });
+        });
+      }
+      updateJadwalPreview();
     }
 
     function renderAll() {
@@ -1583,6 +1658,7 @@
       if (!m) return;
       m.mapelList = m.mapelList?.length ? m.mapelList : ['Ilmu Hadis'];
       m.customRombels = Array.isArray(m.customRombels) ? m.customRombels : [];
+      m.durasiJpMenit = Math.max(1, Number(m.durasiJpMenit) || 35);
       m.jadwalMengajar = Array.isArray(m.jadwalMengajar) ? m.jadwalMengajar : [];
       m.nilaiByRombelMapel = m.nilaiByRombelMapel || {};
       m.sumMetaByRombelMapel = m.sumMetaByRombelMapel || {};
@@ -1604,9 +1680,7 @@
       const totalJurnal = Object.values(m.jurnalByRombel).reduce((sum, arr) => sum + (arr?.length || 0), 0);
       document.getElementById('stat-jurnal').textContent = totalJurnal;
 
-      // Jadwal mengajar di Beranda
-      const jdMapelSel = document.getElementById('jd-mapel');
-      if (jdMapelSel) fillSelect(jdMapelSel, m.mapelList);
+      fillSelect(document.getElementById('jd-mapel'), m.mapelList);
       renderJadwal(m);
 
       document.getElementById('rombel-datalist').innerHTML = rombels.map(r => `<option value="${r}"></option>`).join('');
@@ -1753,15 +1827,8 @@
         const pct = total ? `${Math.round((mc.H / total) * 100)}%` : '-';
         return `
           <tr>
-            <td>${idx + 1}</td>
-            <td>${s.nisn}</td>
-            <td class="sticky-col" style="font-weight:600;">${s.nama}</td>
-            <td>${s.rombel}</td>
-            <td>${mc.H}</td>
-            <td>${mc.I}</td>
-            <td>${mc.S}</td>
-            <td>${mc.A}</td>
-            <td><strong>${pct}</strong></td>
+            <td>${idx + 1}</td><td>${s.nisn}</td><td class="sticky-col" style="font-weight:600;">${s.nama}</td>
+            <td>${s.rombel}</td><td>${mc.H}</td><td>${mc.I}</td><td>${mc.S}</td><td>${mc.A}</td><td><strong>${pct}</strong></td>
           </tr>`;
       }).join('') || '<tr><td colspan="9">Belum ada data rekap bulanan.</td></tr>';
 
@@ -1769,28 +1836,22 @@
       const rdmRombelSel = document.getElementById('rdm-rombel');
       fillSelect(rdmRombelSel, rombels.length ? rombels : ['Umum']);
       const activeRdmRombel = rdmRombelSel.value || rombels[0] || 'Umum';
-
       const rdmMapelSel = document.getElementById('rdm-mapel');
       fillSelect(rdmMapelSel, m.mapelList);
       const activeRdmMapel = rdmMapelSel.value || m.mapelList[0];
-
       const sumKeys = Array.from({ length: sCount }, (_, i) => `SUM ${i + 1}`);
       const sumSel = document.getElementById('rdm-sum-select');
       fillSelect(sumSel, sumKeys);
       const activeSumKey = sumSel.value || sumKeys[0];
       const meta = getSumMeta(m, activeRdmRombel, activeRdmMapel, activeSumKey);
-      if (document.activeElement !== document.getElementById('rdm-sum-materi')) {
-        document.getElementById('rdm-sum-materi').value = meta.materi || '';
-      }
-      if (document.activeElement !== document.getElementById('rdm-sum-kktp')) {
-        document.getElementById('rdm-sum-kktp').value = meta.kktp ?? 70;
-      }
+      if (document.activeElement !== document.getElementById('rdm-sum-materi')) document.getElementById('rdm-sum-materi').value = meta.materi || '';
+      if (document.activeElement !== document.getElementById('rdm-sum-kktp')) document.getElementById('rdm-sum-kktp').value = meta.kktp ?? 70;
 
-      m.nilaiByRombelMapel[activeRdmRombel] = m.nilaiByRombelMapel[activeRdmRombel] || {};
+      m.nilaiByRombelMapel[activeRdmRombel] = m.nilaiByRombelMapel[activeRombelRombel] || {};
       m.nilaiByRombelMapel[activeRdmRombel][activeRdmMapel] = m.nilaiByRombelMapel[activeRdmRombel][activeRdmMapel] || {};
       const nilaiMap = m.nilaiByRombelMapel[activeRdmRombel][activeRdmMapel];
-
       const rdmMurid = m.murid.filter(s => s.rombel === activeRdmRombel);
+
       let headHtml = '<tr><th>#</th><th>NISN</th><th class="sticky-col">Nama Murid</th>';
       sumKeys.forEach(k => {
         const hasMateri = Boolean(getSumMeta(m, activeRdmRombel, activeRdmMapel, k).materi);
@@ -1803,15 +1864,10 @@
         const rec = nilaiMap[s.nisn] || { sumatif: {}, sas: 0 };
         const sas = Number(rec.sas ?? 0);
         const sumVals = sumKeys.map(k => Number(rec.sumatif?.[k] ?? 0));
-        const avgSum = sumVals.reduce((a, b) => a + b, 0) / sCount;
-        const akhir = Math.round((avgSum + sas) / 2);
-
+        const akhir = Math.round((sumVals.reduce((a, b) => a + b, 0) / sCount + sas) / 2);
         let row = `<td>${idx + 1}</td><td>${s.nisn}</td><td class="sticky-col" style="font-weight:600;">${s.nama}</td>`;
-        sumKeys.forEach((k, i) => {
-          row += `<td><input type="number" min="0" max="100" value="${sumVals[i]}" data-rdm="${s.nisn}|s|${k}" style="width:68px;" /></td>`;
-        });
-        row += `<td><input type="number" min="0" max="100" value="${sas}" data-rdm="${s.nisn}|sas" style="width:68px;" /></td>`;
-        row += `<td><strong>${akhir}</strong></td>`;
+        sumKeys.forEach((k, i) => { row += `<td><input type="number" min="0" max="100" value="${sumVals[i]}" data-rdm="${s.nisn}|s|${k}" style="width:68px;" /></td>`; });
+        row += `<td><input type="number" min="0" max="100" value="${sas}" data-rdm="${s.nisn}|sas" style="width:68px;" /></td><td><strong>${akhir}</strong></td>`;
         return `<tr>${row}</tr>`;
       }).join('') || `<tr><td colspan="${sCount + 4}">Belum ada murid pada rombel ${activeRdmRombel}.</td></tr>`;
 
@@ -1831,7 +1887,6 @@
       const jRombelInput = document.getElementById('j-rombel');
       if (!jRombelInput.value) jRombelInput.value = activeJurnalRombel;
       fillSelect(document.getElementById('j-mapel'), m.mapelList);
-
       const jSumSel = document.getElementById('j-sum');
       const prevJSum = jSumSel.value;
       jSumSel.innerHTML = '<option value="">— Tanpa SUM (Pengingat Materi) —</option>' + sumKeys.map(k => `<option value="${k}">${k}</option>`).join('');
@@ -1847,7 +1902,7 @@
         </div>
       `).join('') || `<div style="font-size:13px;color:var(--muted);">Belum ada jurnal untuk rombel ${activeJurnalRombel}.</div>`;
 
-      // Profil & Kop Surat
+      // Profil
       document.getElementById('p-nama').value = m.profil.nama || '';
       document.getElementById('p-nip').value = m.profil.nip || '';
       document.getElementById('p-tapel').value = m.profil.tapel || '';
@@ -1865,29 +1920,65 @@
         const removed = m.mapelList[idx];
         if (!removed || m.mapelList.length <= 1) return;
         if (!confirm(`Hapus mapel "${removed}"?`)) return;
-        m.mapelList.splice(idx, 1);
-        saveState(); renderAll();
+        m.mapelList.splice(idx, 1); saveState(); renderAll();
       }));
 
-      const delMadrasahBtn = document.getElementById('btn-delete-madrasah');
-      if (delMadrasahBtn) delMadrasahBtn.disabled = state.madrasah.length <= 1;
-
-      renderSnapshots();
-      updateGdriveUI();
-      updatePrintHeader();
+      document.getElementById('btn-delete-madrasah').disabled = state.madrasah.length <= 1;
+      renderSnapshots(); updateGdriveUI(); updatePrintHeader();
     }
 
     // Events
     document.querySelectorAll('[data-tab]').forEach(btn => btn.addEventListener('click', () => setActiveTab(btn.dataset.tab)));
     document.getElementById('btn-toggle-sidebar').addEventListener('click', toggleSidebar);
     document.getElementById('btn-topbar-toggle').addEventListener('click', toggleSidebar);
-    document.getElementById('btn-print-a4').addEventListener('click', () => {
-      updatePrintHeader();
-      window.print();
-    });
+    document.getElementById('btn-print-a4').addEventListener('click', () => { updatePrintHeader(); window.print(); });
     window.addEventListener('beforeprint', updatePrintHeader);
     document.getElementById('login-theme').addEventListener('change', e => applyTheme(e.target.value));
     document.getElementById('profil-theme').addEventListener('change', e => applyTheme(e.target.value));
+
+    ['jd-jam-mulai', 'jd-jp', 'jp-menit-input'].forEach(id => {
+      document.getElementById(id)?.addEventListener('input', updateJadwalPreview);
+    });
+
+    document.getElementById('btn-save-jp-menit')?.addEventListener('click', () => {
+      const m = getCurrentMadrasah();
+      if (!m) return;
+      const dur = Math.max(10, Math.min(120, Number(document.getElementById('jp-menit-input').value) || 35));
+      m.durasiJpMenit = dur;
+      m.jadwalMengajar = (m.jadwalMengajar || []).map(item => {
+        const calc = computeJadwalRange(item.jamMulai || item.jam?.split('-')[0]?.trim(), item.jp || 1, dur);
+        return { ...item, jam: calc.jam, jamMulai: calc.jamMulai, totalMenit: calc.totalMenit };
+      });
+      saveState(); renderAll(); alert(`Durasi 1 JP diperbarui menjadi ${dur} menit dan seluruh jadwal dihitung ulang.`);
+    });
+
+    document.getElementById('btn-cancel-edit-jadwal')?.addEventListener('click', () => {
+      resetJadwalForm(getCurrentMadrasah());
+    });
+
+    document.getElementById('jadwal-form')?.addEventListener('submit', e => {
+      e.preventDefault();
+      const m = getCurrentMadrasah();
+      if (!m) return;
+      m.jadwalMengajar = Array.isArray(m.jadwalMengajar) ? m.jadwalMengajar : [];
+      const dur = Math.max(1, Number(m.durasiJpMenit) || 35);
+      const hari = document.getElementById('jd-hari').value;
+      const jamMulai = document.getElementById('jd-jam-mulai').value;
+      const jp = Math.max(1, Number(document.getElementById('jd-jp').value) || 1);
+      const kelas = cleanCell(document.getElementById('jd-kelas').value);
+      const mapel = document.getElementById('jd-mapel').value;
+      if (!jamMulai || !kelas || !mapel) return;
+      addManualRombel(m, kelas);
+      const calc = computeJadwalRange(jamMulai, jp, dur);
+      const payload = { hari, jam: calc.jam, jamMulai: calc.jamMulai, jp, totalMenit: calc.totalMenit, kelas, mapel };
+
+      if (editingJadwalId) {
+        m.jadwalMengajar = m.jadwalMengajar.map(x => x.id === editingJadwalId ? { ...x, ...payload } : x);
+      } else {
+        m.jadwalMengajar.push({ id: 'jd-' + Date.now(), ...payload });
+      }
+      saveState(); resetJadwalForm(m); renderAll();
+    });
 
     document.querySelectorAll('.th-sort').forEach(btn => btn.addEventListener('click', () => {
       const col = btn.dataset.sort;
@@ -1912,13 +2003,8 @@
       const id = 'm-' + Date.now();
       state.madrasah.push({
         id, nama, pin, logo: '',
-        profil: {
-          nama: 'Guru', nip: '', tapel: '2026/2027', kamad: '', kamadNip: '',
-          kota: '', instansi: 'KEMENTERIAN AGAMA REPUBLIK INDONESIA', alamat: ''
-        },
-        mapelList: ['Ilmu Hadis', 'Fiqih'],
-        customRombels: [],
-        jadwalMengajar: [],
+        profil: { nama: 'Guru', nip: '', tapel: '2026/2027', kamad: '', kamadNip: '', kota: '', instansi: 'KEMENTERIAN AGAMA REPUBLIK INDONESIA', alamat: '' },
+        mapelList: ['Ilmu Hadis', 'Fiqih'], customRombels: [], durasiJpMenit: 35, jadwalMengajar: [],
         murid: [], absensi: {}, sumatifCount: 4, nilaiByRombelMapel: {}, sumMetaByRombelMapel: {}, jurnalByRombel: {}
       });
       selectedLoginId = id; saveState(); e.target.reset(); renderLogin();
@@ -1926,23 +2012,6 @@
 
     document.getElementById('btn-logout').addEventListener('click', () => { state.activeMadrasahId = null; saveState(); syncAuthView(); });
     document.getElementById('btn-switch-madrasah').addEventListener('click', () => { state.activeMadrasahId = null; saveState(); syncAuthView(); });
-
-    document.getElementById('jadwal-form')?.addEventListener('submit', e => {
-      e.preventDefault();
-      const m = getCurrentMadrasah();
-      if (!m) return;
-      m.jadwalMengajar = Array.isArray(m.jadwalMengajar) ? m.jadwalMengajar : [];
-      const hari = document.getElementById('jd-hari').value;
-      const jam = cleanCell(document.getElementById('jd-jam').value);
-      const kelas = cleanCell(document.getElementById('jd-kelas').value);
-      const mapel = document.getElementById('jd-mapel').value;
-      if (!jam || !kelas || !mapel) return;
-      addManualRombel(m, kelas);
-      m.jadwalMengajar.push({ id: 'jd-' + Date.now(), hari, jam, kelas, mapel });
-      saveState();
-      document.getElementById('jd-jam').value = '';
-      renderAll();
-    });
 
     document.getElementById('btn-delete-madrasah').addEventListener('click', () => {
       const m = getCurrentMadrasah();
@@ -1962,8 +2031,7 @@
       addManualRombel(m, val);
       document.getElementById('filter-rombel').value = val;
       document.getElementById('m-rombel').value = val;
-      input.value = '';
-      renderAll();
+      input.value = ''; renderAll();
     });
 
     document.getElementById('emis-file').addEventListener('change', async e => {
@@ -1971,48 +2039,25 @@
       if (!files.length) return;
       const m = getCurrentMadrasah();
       saveSnapshot(m, 'sebelum-impor-emis');
-      let allParsed = [];
-      let failed = [];
-
+      let allParsed = [], failed = [];
       for (const file of files) {
         try {
           const ext = file.name.split('.').pop()?.toLowerCase();
           let wb;
-          if (ext === 'csv') {
-            const text = await file.text();
-            wb = XLSX.read(text, { type: 'string' });
-          } else {
-            const buf = await file.arrayBuffer();
-            wb = XLSX.read(new Uint8Array(buf), { type: 'array' });
-          }
+          if (ext === 'csv') wb = XLSX.read(await file.text(), { type: 'string' });
+          else wb = XLSX.read(new Uint8Array(await file.arrayBuffer()), { type: 'array' });
           wb.SheetNames.forEach(sheetName => {
             const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, defval: '' });
             allParsed.push(...mapEmisRows(rows, sheetName, file.name));
           });
-        } catch {
-          failed.push(file.name);
-        }
+        } catch { failed.push(file.name); }
       }
-
-      if (!allParsed.length) {
-        alert('Tidak ada data murid yang terbaca. Pastikan file memiliki kolom Nama / NISN.');
-        e.target.value = '';
-        return;
-      }
-
+      if (!allParsed.length) { alert('Tidak ada data murid yang terbaca.'); e.target.value = ''; return; }
       const res = upsertMuridByRombel(m, allParsed, true);
       saveState(); renderAll();
-
-      const detail = Object.entries(res.rombelCounts)
-        .sort((a, b) => a[0].localeCompare(b[0], 'id', { numeric: true }))
-        .map(([r, c]) => `${r}: ${c} murid`)
-        .join(' • ');
-
       const el = document.getElementById('emis-status');
-      el.innerHTML = `<strong>Impor massal selesai (${files.length} file):</strong> ${res.rombelCount} rombel, total ${allParsed.length} murid (+${res.added} baru, ${res.updated} diperbarui).<br/><span>${detail}</span>` +
-        (failed.length ? `<br/><span style="color:var(--danger);">Gagal dibaca: ${failed.join(', ')}</span>` : '');
-      el.classList.remove('hidden');
-      e.target.value = '';
+      el.innerHTML = `<strong>Impor massal selesai (${files.length} file):</strong> ${res.rombelCount} rombel, total ${allParsed.length} murid (+${res.added} baru, ${res.updated} diperbarui).`;
+      el.classList.remove('hidden'); e.target.value = '';
     });
 
     document.getElementById('filter-rombel').addEventListener('change', () => { inlineEditingKey = null; renderAll(); });
@@ -2026,10 +2071,8 @@
       upsertMuridByRombel(m, [{
         nisn: cleanCell(document.getElementById('m-nisn').value),
         nama: cleanCell(document.getElementById('m-nama').value),
-        lp: document.getElementById('m-lp').value,
-        rombel: rom,
-        wali: cleanCell(document.getElementById('m-wali').value),
-        nik: ''
+        lp: document.getElementById('m-lp').value, rombel: rom,
+        wali: cleanCell(document.getElementById('m-wali').value), nik: ''
       }], false);
       e.target.reset(); saveState(); renderAll();
     });
@@ -2047,37 +2090,27 @@
     document.getElementById('abs-tanggal').addEventListener('change', e => { document.getElementById('abs-bulan').value = e.target.value.slice(0, 7); renderAll(); });
     document.getElementById('abs-bulan').addEventListener('change', renderAll);
     document.getElementById('btn-semua-hadir').addEventListener('click', () => {
-      const m = getCurrentMadrasah();
-      const tgl = document.getElementById('abs-tanggal').value;
-      const rom = document.getElementById('abs-rombel').value;
+      const m = getCurrentMadrasah(), tgl = document.getElementById('abs-tanggal').value, rom = document.getElementById('abs-rombel').value;
       m.absensi[tgl] = m.absensi[tgl] || {};
       m.murid.filter(s => !rom || s.rombel === rom).forEach(s => { m.absensi[tgl][s.nisn] = 'H'; });
       saveState(); renderAll();
     });
     document.getElementById('btn-clear-day-abs').addEventListener('click', () => {
-      const m = getCurrentMadrasah();
-      const tgl = document.getElementById('abs-tanggal').value;
-      const rom = document.getElementById('abs-rombel').value;
+      const m = getCurrentMadrasah(), tgl = document.getElementById('abs-tanggal').value, rom = document.getElementById('abs-rombel').value;
       if (!tgl || !m.absensi[tgl]) return alert('Belum ada presensi tersimpan pada tanggal ini.');
-      const label = rom ? `rombel "${rom}" pada tanggal ${tgl}` : `semua rombel pada tanggal ${tgl}`;
-      if (!confirm(`Hapus semua presensi (H/I/S/A) untuk ${label}?`)) return;
+      if (!confirm(`Hapus semua presensi untuk ${rom ? `rombel "${rom}"` : 'semua rombel'} pada ${tgl}?`)) return;
       saveSnapshot(m, `sebelum-hapus-abs-${tgl}`);
-      if (!rom) {
-        delete m.absensi[tgl];
-      } else {
+      if (!rom) delete m.absensi[tgl];
+      else {
         const targetNisns = new Set(m.murid.filter(s => s.rombel === rom).map(s => s.nisn));
-        Object.keys(m.absensi[tgl]).forEach(nisn => {
-          if (targetNisns.has(nisn)) delete m.absensi[tgl][nisn];
-        });
+        Object.keys(m.absensi[tgl]).forEach(nisn => { if (targetNisns.has(nisn)) delete m.absensi[tgl][nisn]; });
         if (!Object.keys(m.absensi[tgl]).length) delete m.absensi[tgl];
       }
       saveState(); renderAll();
     });
 
     document.getElementById('btn-export-abs-xlsx').addEventListener('click', () => {
-      const m = getCurrentMadrasah();
-      const ym = document.getElementById('abs-bulan').value || new Date().toISOString().slice(0, 7);
-      const rom = document.getElementById('abs-rombel').value;
+      const m = getCurrentMadrasah(), ym = document.getElementById('abs-bulan').value || new Date().toISOString().slice(0, 7), rom = document.getElementById('abs-rombel').value;
       const list = rom ? m.murid.filter(s => s.rombel === rom) : m.murid;
       const dates = Object.keys(m.absensi || {}).filter(d => d.startsWith(ym)).sort();
       const wb = XLSX.utils.book_new();
@@ -2085,145 +2118,76 @@
       const matrixRows = [['No', 'NISN', 'Nama Murid', 'Rombel', ...dates.map(d => d.slice(8, 10))]];
       list.forEach((s, i) => {
         const mc = { H: 0, I: 0, S: 0, A: 0 };
-        const dayVals = dates.map(d => {
-          const st = m.absensi[d]?.[s.nisn] || '';
-          if (st && mc[st] !== undefined) mc[st]++;
-          return st;
-        });
+        const dayVals = dates.map(d => { const st = m.absensi[d]?.[s.nisn] || ''; if (st && mc[st] !== undefined) mc[st]++; return st; });
         const total = mc.H + mc.I + mc.S + mc.A;
-        const pct = total ? `${Math.round((mc.H / total) * 100)}%` : '-';
-        rekapRows.push([i + 1, s.nisn, s.nama, s.rombel, mc.H, mc.I, mc.S, mc.A, pct]);
+        rekapRows.push([i + 1, s.nisn, s.nama, s.rombel, mc.H, mc.I, mc.S, mc.A, total ? `${Math.round((mc.H / total) * 100)}%` : '-']);
         matrixRows.push([i + 1, s.nisn, s.nama, s.rombel, ...dayVals]);
       });
       XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rekapRows), 'Rekap Bulanan');
       XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(matrixRows), 'Matriks Tanggal');
-      const safeRom = (rom || 'Semua_Rombel').replace(/[^a-zA-Z0-9_-]+/g, '_');
-      XLSX.writeFile(wb, `Presensi_Bulanan_${ym}_${safeRom}.xlsx`);
+      XLSX.writeFile(wb, `Presensi_Bulanan_${ym}_${(rom || 'Semua_Rombel').replace(/[^a-zA-Z0-9_-]+/g, '_')}.xlsx`);
     });
 
     document.getElementById('rdm-rombel').addEventListener('change', renderAll);
     document.getElementById('rdm-mapel').addEventListener('change', renderAll);
     document.getElementById('rdm-sum-select').addEventListener('change', renderAll);
-    document.getElementById('btn-add-sumatif').addEventListener('click', () => {
-      const m = getCurrentMadrasah();
-      m.sumatifCount = (m.sumatifCount || 4) + 1;
-      saveState(); renderAll();
-    });
+    document.getElementById('btn-add-sumatif').addEventListener('click', () => { const m = getCurrentMadrasah(); m.sumatifCount = (m.sumatifCount || 4) + 1; saveState(); renderAll(); });
     document.getElementById('btn-save-sum-meta').addEventListener('click', () => {
-      const m = getCurrentMadrasah();
-      const rombel = document.getElementById('rdm-rombel').value || 'Umum';
-      const mapel = document.getElementById('rdm-mapel').value || m.mapelList[0];
-      const sumKey = document.getElementById('rdm-sum-select').value || 'SUM 1';
+      const m = getCurrentMadrasah(), rombel = document.getElementById('rdm-rombel').value || 'Umum', mapel = document.getElementById('rdm-mapel').value || m.mapelList[0], sumKey = document.getElementById('rdm-sum-select').value || 'SUM 1';
       const meta = getSumMeta(m, rombel, mapel, sumKey);
       meta.materi = document.getElementById('rdm-sum-materi').value.trim();
       meta.kktp = Number(document.getElementById('rdm-sum-kktp').value || 70);
       saveState(); renderAll(); alert(`Materi ${sumKey} tersimpan.`);
     });
     document.getElementById('btn-go-jurnal-sum').addEventListener('click', () => {
-      const rombel = document.getElementById('rdm-rombel').value || 'Umum';
-      const mapel = document.getElementById('rdm-mapel').value || '';
-      const sumKey = document.getElementById('rdm-sum-select').value || 'SUM 1';
-      const m = getCurrentMadrasah();
-      const meta = getSumMeta(m, rombel, mapel, sumKey);
-      document.getElementById('jurnal-filter-rombel').value = rombel;
-      document.getElementById('j-rombel').value = rombel;
+      const rombel = document.getElementById('rdm-rombel').value || 'Umum', mapel = document.getElementById('rdm-mapel').value || '', sumKey = document.getElementById('rdm-sum-select').value || 'SUM 1';
+      const m = getCurrentMadrasah(), meta = getSumMeta(m, rombel, mapel, sumKey);
+      document.getElementById('jurnal-filter-rombel').value = rombel; document.getElementById('j-rombel').value = rombel;
       if (mapel) document.getElementById('j-mapel').value = mapel;
       document.getElementById('j-sum').value = sumKey;
-      if (meta.materi && !document.getElementById('j-materi').value) {
-        document.getElementById('j-materi').value = meta.materi;
-      }
+      if (meta.materi && !document.getElementById('j-materi').value) document.getElementById('j-materi').value = meta.materi;
       setActiveTab('jurnal');
     });
 
     document.getElementById('btn-export-rdm-xlsx').addEventListener('click', () => {
-      const m = getCurrentMadrasah();
-      const rombel = document.getElementById('rdm-rombel').value || 'Umum';
-      const mapel = document.getElementById('rdm-mapel').value || m.mapelList[0] || 'Mapel';
-      const sCount = m.sumatifCount || 4;
-      const nilaiMap = m.nilaiByRombelMapel?.[rombel]?.[mapel] || {};
-      const muridRombel = m.murid.filter(s => s.rombel === rombel);
+      const m = getCurrentMadrasah(), rombel = document.getElementById('rdm-rombel').value || 'Umum', mapel = document.getElementById('rdm-mapel').value || m.mapelList[0] || 'Mapel';
+      const sCount = m.sumatifCount || 4, nilaiMap = m.nilaiByRombelMapel?.[rombel]?.[mapel] || {}, muridRombel = m.murid.filter(s => s.rombel === rombel);
       const wb = XLSX.utils.book_new();
-
       for (let k = 1; k <= sCount; k++) {
-        const sumKey = `SUM ${k}`;
-        const meta = getSumMeta(m, rombel, mapel, sumKey);
-        const sheetRows = [
-          ['Template Nilai Sumatif', '', '', '', '', ''],
-          ['Nama', sumKey, '', 'Kelas/Mapel:', `${rombel}/${mapel}`, ''],
-          ['Materi', meta.materi || '', '', '', '', ''],
-          ['', '', '', '', '', ''],
-          ['KKTP', '', meta.kktp ?? 70, '', '', ''],
-          ['No', 'ID Siswa', 'NIS', 'Nisn', 'Nama', 'Nilai']
-        ];
-        muridRombel.forEach((s, i) => {
-          const val = Number(nilaiMap[s.nisn]?.sumatif?.[sumKey] ?? 0);
-          sheetRows.push([i + 1, s.idSiswa || '', s.nis || '', s.nisn, s.nama, val]);
-        });
-        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(sheetRows), sumKey);
+        const sumKey = `SUM ${k}`, meta = getSumMeta(m, rombel, mapel, sumKey);
+        const rows = [['Template Nilai Sumatif', '', '', '', '', ''], ['Nama', sumKey, '', 'Kelas/Mapel:', `${rombel}/${mapel}`, ''], ['Materi', meta.materi || '', '', '', '', ''], ['', '', '', '', '', ''], ['KKTP', '', meta.kktp ?? 70, '', '', ''], ['No', 'ID Siswa', 'NIS', 'Nisn', 'Nama', 'Nilai']];
+        muridRombel.forEach((s, i) => rows.push([i + 1, s.idSiswa || '', s.nis || '', s.nisn, s.nama, Number(nilaiMap[s.nisn]?.sumatif?.[sumKey] ?? 0)]));
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), sumKey);
       }
-
       const sumHeaders = Array.from({ length: sCount }, (_, i) => `SUM ${i + 1}`);
       const rekapRows = [['No', 'NISN', 'Nama Murid', ...sumHeaders, 'SAS', 'Nilai Akhir']];
       muridRombel.forEach((s, i) => {
-        const rec = nilaiMap[s.nisn] || { sumatif: {}, sas: 0 };
-        const sas = Number(rec.sas ?? 0);
+        const rec = nilaiMap[s.nisn] || { sumatif: {}, sas: 0 }, sas = Number(rec.sas ?? 0);
         const sums = sumHeaders.map(k => Number(rec.sumatif?.[k] ?? 0));
-        const akhir = Math.round((sums.reduce((a, b) => a + b, 0) / sCount + sas) / 2);
-        rekapRows.push([i + 1, s.nisn, s.nama, ...sums, sas, akhir]);
+        rekapRows.push([i + 1, s.nisn, s.nama, ...sums, sas, Math.round((sums.reduce((a, b) => a + b, 0) / sCount + sas) / 2)]);
       });
       XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rekapRows), 'Rekap Nilai');
-
-      const sasRows = [
-        ['Template SAS', '', '', '', '', ''],
-        ['Nama', 'SAS 1', '', 'Kelas/Mapel:', `${rombel}/${mapel}`, ''],
-        ['Materi', '', '', '', '', ''],
-        ['No', 'ID Siswa', 'NIS', 'Nisn', 'Nama', 'Nilai']
-      ];
-      muridRombel.forEach((s, i) => {
-        sasRows.push([i + 1, s.idSiswa || '', s.nis || '', s.nisn, s.nama, Number(nilaiMap[s.nisn]?.sas ?? 0)]);
-      });
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(sasRows), 'SAS 1');
-
-      const safeName = `${rombel}-${mapel}`.replace(/[^a-zA-Z0-9._-]+/g, '_');
-      XLSX.writeFile(wb, `Template Nilai Sumatif-${safeName}.xlsx`);
+      XLSX.writeFile(wb, `Template Nilai Sumatif-${`${rombel}-${mapel}`.replace(/[^a-zA-Z0-9._-]+/g, '_')}.xlsx`);
     });
 
     document.getElementById('jurnal-filter-rombel').addEventListener('change', e => { document.getElementById('j-rombel').value = e.target.value; renderAll(); });
-    document.getElementById('j-tgl').addEventListener('change', e => {
-      const d = new Date(e.target.value + 'T00:00:00');
-      document.getElementById('j-hari').value = Number.isNaN(d.getTime()) ? '' : HARI[d.getDay()];
-    });
+    document.getElementById('j-tgl').addEventListener('change', e => { const d = new Date(e.target.value + 'T00:00:00'); document.getElementById('j-hari').value = Number.isNaN(d.getTime()) ? '' : HARI[d.getDay()]; });
     document.getElementById('jurnal-form').addEventListener('submit', e => {
       e.preventDefault();
-      const m = getCurrentMadrasah();
-      const rombel = cleanCell(document.getElementById('j-rombel').value) || 'Umum';
+      const m = getCurrentMadrasah(), rombel = cleanCell(document.getElementById('j-rombel').value) || 'Umum';
       addManualRombel(m, rombel);
-      const mapel = document.getElementById('j-mapel').value;
-      const sumKey = document.getElementById('j-sum').value;
-      const status = document.getElementById('j-status').value;
-      const materi = document.getElementById('j-materi').value.trim();
-      const tanggal = document.getElementById('j-tgl').value;
+      const mapel = document.getElementById('j-mapel').value, sumKey = document.getElementById('j-sum').value, status = document.getElementById('j-status').value, materi = document.getElementById('j-materi').value.trim(), tanggal = document.getElementById('j-tgl').value;
       const d = new Date(tanggal + 'T00:00:00');
-
       m.jurnalByRombel[rombel] = m.jurnalByRombel[rombel] || [];
-      m.jurnalByRombel[rombel].unshift({
-        tanggal, hari: Number.isNaN(d.getTime()) ? '' : HARI[d.getDay()],
-        mapel, sumKey, status, materi
-      });
-
-      if (sumKey && materi) {
-        const meta = getSumMeta(m, rombel, mapel, sumKey);
-        if (!meta.materi) meta.materi = materi;
-      }
-
+      m.jurnalByRombel[rombel].unshift({ tanggal, hari: Number.isNaN(d.getTime()) ? '' : HARI[d.getDay()], mapel, sumKey, status, materi });
+      if (sumKey && materi) { const meta = getSumMeta(m, rombel, mapel, sumKey); if (!meta.materi) meta.materi = materi; }
       document.getElementById('jurnal-filter-rombel').value = rombel;
       saveState(); e.target.reset(); renderAll();
     });
 
     document.getElementById('profil-logo').addEventListener('change', e => {
       const file = e.target.files?.[0]; if (!file) return;
-      const m = getCurrentMadrasah();
-      const reader = new FileReader();
+      const m = getCurrentMadrasah(), reader = new FileReader();
       reader.onload = () => { m.logo = String(reader.result || ''); saveState(); renderAll(); };
       reader.readAsDataURL(file); e.target.value = '';
     });
@@ -2232,21 +2196,16 @@
       e.preventDefault();
       const m = getCurrentMadrasah();
       m.profil = {
-        nama: document.getElementById('p-nama').value.trim(),
-        nip: document.getElementById('p-nip').value.trim(),
-        tapel: document.getElementById('p-tapel').value.trim(),
-        kamad: document.getElementById('p-kamad').value.trim(),
-        kamadNip: document.getElementById('p-kamad-nip').value.trim(),
-        kota: document.getElementById('p-kota').value.trim(),
-        instansi: document.getElementById('p-instansi').value.trim(),
-        alamat: document.getElementById('p-alamat').value.trim()
+        nama: document.getElementById('p-nama').value.trim(), nip: document.getElementById('p-nip').value.trim(),
+        tapel: document.getElementById('p-tapel').value.trim(), kamad: document.getElementById('p-kamad').value.trim(),
+        kamadNip: document.getElementById('p-kamad-nip').value.trim(), kota: document.getElementById('p-kota').value.trim(),
+        instansi: document.getElementById('p-instansi').value.trim(), alamat: document.getElementById('p-alamat').value.trim()
       };
       saveState(); renderAll(); alert('Profil & Kop Surat tersimpan.');
     });
     document.getElementById('mapel-form').addEventListener('submit', e => {
       e.preventDefault();
-      const m = getCurrentMadrasah();
-      const val = cleanCell(document.getElementById('new-mapel').value);
+      const m = getCurrentMadrasah(), val = cleanCell(document.getElementById('new-mapel').value);
       if (!val) return;
       if (!m.mapelList.includes(val)) m.mapelList.push(val);
       saveState(); e.target.reset(); renderAll();
@@ -2257,86 +2216,42 @@
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          const cur = getCurrentMadrasah();
-          if (cur) saveSnapshot(cur, 'sebelum-pulih-json');
-          state = JSON.parse(String(reader.result));
-          saveState(); syncAuthView(); alert('Backup berhasil dipulihkan.');
+          const cur = getCurrentMadrasah(); if (cur) saveSnapshot(cur, 'sebelum-pulih-json');
+          state = JSON.parse(String(reader.result)); saveState(); syncAuthView(); alert('Backup berhasil dipulihkan.');
         } catch { alert('File JSON tidak valid.'); }
       };
       reader.readAsText(file);
     });
 
-    document.getElementById('btn-make-snapshot').addEventListener('click', () => {
-      const m = getCurrentMadrasah();
-      if (!m) return;
-      saveSnapshot(m, 'manual');
-      alert('Snapshot tersimpan di perangkat ini.');
-    });
-
+    document.getElementById('btn-make-snapshot').addEventListener('click', () => { const m = getCurrentMadrasah(); if (m) { saveSnapshot(m, 'manual'); alert('Snapshot tersimpan di perangkat ini.'); } });
     document.getElementById('btn-copy-code').addEventListener('click', async () => {
-      const m = getCurrentMadrasah();
-      if (!m) return;
+      const m = getCurrentMadrasah(); if (!m) return;
       const code = JSON.stringify({ kind: 'agmm_madrasah_v1', madrasah: m });
-      const area = document.getElementById('backup-code-area');
-      if (area) area.value = code;
-      try {
-        await navigator.clipboard.writeText(code);
-        alert('Kode backup disalin ke clipboard.');
-      } catch {
-        area?.select();
-        alert('Kode tampil di kotak—silakan salin manual.');
-      }
+      const area = document.getElementById('backup-code-area'); if (area) area.value = code;
+      try { await navigator.clipboard.writeText(code); alert('Kode backup disalin ke clipboard.'); }
+      catch { area?.select(); alert('Kode tampil di kotak—silakan salin manual.'); }
     });
-
     document.getElementById('btn-apply-code').addEventListener('click', () => {
-      const area = document.getElementById('backup-code-area');
-      const raw = (area?.value || '').trim();
+      const raw = (document.getElementById('backup-code-area')?.value || '').trim();
       if (!raw) return alert('Tempelkan kode backup terlebih dahulu.');
       try {
-        const parsed = JSON.parse(raw);
-        const incoming = parsed.kind === 'agmm_madrasah_v1' ? parsed.madrasah : parsed;
+        const parsed = JSON.parse(raw), incoming = parsed.kind === 'agmm_madrasah_v1' ? parsed.madrasah : parsed;
         if (!incoming || !incoming.nama) return alert('Format kode backup tidak dikenali.');
-
-        const current = getCurrentMadrasah();
-        if (current) saveSnapshot(current, 'sebelum-tempel-kode');
-
+        const current = getCurrentMadrasah(); if (current) saveSnapshot(current, 'sebelum-tempel-kode');
         const idx = state.madrasah.findIndex(x => x.id === incoming.id);
-        if (idx >= 0) {
-          if (!confirm(`Timpa data madrasah "${incoming.nama}" di perangkat ini?`)) return;
-          state.madrasah[idx] = incoming;
-          state.activeMadrasahId = incoming.id;
-        } else {
-          const existsSameName = state.madrasah.some(x => x.nama === incoming.nama);
-          if (existsSameName) incoming.id = 'm-' + Date.now();
-          state.madrasah.push(incoming);
-          state.activeMadrasahId = incoming.id;
-        }
-
-        saveState();
-        syncAuthView();
-        alert('Data berhasil dipulihkan dari kode.');
-      } catch {
-        alert('Kode JSON tidak valid atau terpotong.');
-      }
+        if (idx >= 0) { if (!confirm(`Timpa data madrasah "${incoming.nama}" di perangkat ini?`)) return; state.madrasah[idx] = incoming; state.activeMadrasahId = incoming.id; }
+        else { if (state.madrasah.some(x => x.nama === incoming.nama)) incoming.id = 'm-' + Date.now(); state.madrasah.push(incoming); state.activeMadrasahId = incoming.id; }
+        saveState(); syncAuthView(); alert('Data berhasil dipulihkan dari kode.');
+      } catch { alert('Kode JSON tidak valid atau terpotong.'); }
     });
 
     document.getElementById('btn-gdrive-login')?.addEventListener('click', () => requestGdriveToken());
     document.getElementById('btn-gdrive-logout')?.addEventListener('click', () => {
-      if (gdriveToken && window.google?.accounts?.oauth2) {
-        google.accounts.oauth2.revoke(gdriveToken, () => {});
-      }
-      gdriveToken = '';
-      gdriveTokenExp = 0;
-      updateGdriveUI();
+      if (gdriveToken && window.google?.accounts?.oauth2) google.accounts.oauth2.revoke(gdriveToken, () => {});
+      gdriveToken = ''; gdriveTokenExp = 0; updateGdriveUI();
     });
-    document.getElementById('btn-gdrive-push')?.addEventListener('click', () => {
-      const run = () => pushToGdrive().catch(err => alert(err.message));
-      if (Date.now() >= gdriveTokenExp) requestGdriveToken(run); else run();
-    });
-    document.getElementById('btn-gdrive-pull')?.addEventListener('click', () => {
-      const run = () => pullFromGdrive().catch(err => alert(err.message));
-      if (Date.now() >= gdriveTokenExp) requestGdriveToken(run); else run();
-    });
+    document.getElementById('btn-gdrive-push')?.addEventListener('click', () => { const run = () => pushToGdrive().catch(err => alert(err.message)); if (Date.now() >= gdriveTokenExp) requestGdriveToken(run); else run(); });
+    document.getElementById('btn-gdrive-pull')?.addEventListener('click', () => { const run = () => pullFromGdrive().catch(err => alert(err.message)); if (Date.now() >= gdriveTokenExp) requestGdriveToken(run); else run(); });
 
     document.getElementById('btn-tts').addEventListener('click', () => {
       const m = getCurrentMadrasah();
@@ -2348,9 +2263,7 @@
     function downloadFile(content, filename, mime) {
       const blob = new Blob([content], { type: mime });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = filename; a.click();
-      URL.revokeObjectURL(url);
+      const a = document.createElement('a'); a.href = url; a.download = filename; a.click(); URL.revokeObjectURL(url);
     }
 
     applyTheme(localStorage.getItem(THEME_KEY) || 'emerald-ivory');
