@@ -100,6 +100,7 @@
       background: var(--bg); color: var(--text); overflow-x: hidden;
     }
     .hidden { display: none !important; }
+    .print-only { display: none; }
 
     .login-wrap { min-height: 100dvh; display: grid; place-items: center; padding: 18px; }
     .login-card {
@@ -226,10 +227,45 @@
     }
     .manual-murid-summary::-webkit-details-marker { display: none; }
 
-    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    /* FREEZE HEADER & STICKY KOLOM NAMA */
+    .table-wrap {
+      max-height: 62dvh;
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      position: relative;
+    }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12.5px; }
     th, td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; white-space: nowrap; vertical-align: middle; }
-    th { background: var(--surface-subtle); font-weight: 700; }
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      background: var(--surface-subtle);
+      font-weight: 700;
+      box-shadow: inset 0 -1px 0 var(--border);
+    }
+    th.sticky-col, td.sticky-col {
+      position: sticky;
+      left: 0;
+      background: var(--surface);
+      box-shadow: 2px 0 6px -4px rgba(15, 23, 42, 0.25);
+    }
+    th.sticky-col {
+      z-index: 5;
+      background: var(--surface-subtle);
+    }
+    td.sticky-col {
+      z-index: 2;
+    }
+    @media (max-width: 639px) {
+      td.sticky-col {
+        max-width: 155px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+
     .th-sort {
       border: 0; background: transparent; color: inherit; font: inherit; font-weight: 700;
       cursor: pointer; display: inline-flex; align-items: center; gap: 4px; padding: 0;
@@ -261,10 +297,139 @@
       border-radius: 14px; padding: 12px; margin-bottom: 12px;
     }
 
+    /* =========================================================
+       FORMAT CETAK A4 RESMI (KOP SURAT, JUDUL, TABEL, TTD)
+       ========================================================= */
+    @page {
+      size: A4 portrait;
+      margin: 14mm 16mm 14mm 16mm;
+    }
+
     @media print {
-      .sidebar, .bottom-nav, .topbar, .no-print { display: none !important; }
-      .main-wrap { padding: 0; }
-      .card { box-shadow: none; border: 1px solid #cbd5e1; }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-family: "Times New Roman", Times, Georgia, serif !important;
+        font-size: 11pt !important;
+        line-height: 1.35 !important;
+      }
+      .sidebar, .bottom-nav, .topbar, .no-print,
+      .btn, button, .chips, .rombel-add-bar, .manual-murid-box,
+      .legend-bar, .notice, .sum-box, .lock-badge, .sort-ind,
+      #emis-status, #login-screen {
+        display: none !important;
+      }
+      .print-only { display: block !important; }
+      .app-shell, .main-wrap, .content {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: none !important;
+        width: 100% !important;
+      }
+      .card {
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: transparent !important;
+      }
+      .card > h2, .card > div:first-child { display: none !important; }
+      #tab-dashboard .hero-banner, #tab-dashboard .stats { display: flex !important; }
+      #tab-dashboard .stats { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 8px !important; }
+      #tab-dashboard .stat-box { border: 1px solid #000 !important; border-radius: 0 !important; box-shadow: none !important; }
+      #tab-dashboard .hero-banner { background: #fff !important; color: #000 !important; border: 1px solid #000 !important; border-radius: 0 !important; }
+
+      .print-kop {
+        display: flex !important;
+        align-items: center;
+        gap: 14px;
+        border-bottom: 3px double #000;
+        padding-bottom: 8px;
+        margin-bottom: 14px;
+      }
+      .print-kop-logo {
+        width: 68px;
+        height: 68px;
+        object-fit: contain;
+        flex-shrink: 0;
+        border: 1px solid #cbd5e1;
+        padding: 2px;
+      }
+      .print-kop-logo-fallback {
+        width: 68px;
+        height: 68px;
+        border: 1.5px solid #000;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 16pt;
+        flex-shrink: 0;
+      }
+      .print-kop-text { flex: 1; text-align: center; }
+      .print-kop-instansi { font-size: 11pt; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
+      .print-kop-nama { font-size: 15pt; font-weight: 800; text-transform: uppercase; margin: 2px 0; }
+      .print-kop-alamat { font-size: 9.5pt; color: #111; }
+      .print-doc-title { text-align: center; margin: 10px 0 12px; }
+      .print-doc-title h1 { font-size: 13pt; font-weight: 700; text-transform: uppercase; text-decoration: underline; margin: 0 0 3px; }
+      .print-doc-title p { font-size: 10pt; margin: 0; }
+      .print-meta { width: 100%; border: 0 !important; margin-bottom: 10px; font-size: 10pt; }
+      .print-meta td { border: 0 !important; padding: 1.5px 4px !important; white-space: normal !important; }
+
+      .table-wrap {
+        max-height: none !important;
+        overflow: visible !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+      }
+      table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 9.5pt !important;
+      }
+      thead th, th.sticky-col, td.sticky-col {
+        position: static !important;
+        box-shadow: none !important;
+      }
+      th, td {
+        border: 1px solid #000000 !important;
+        padding: 4px 6px !important;
+        color: #000000 !important;
+        background: #ffffff !important;
+        white-space: normal !important;
+        max-width: none !important;
+      }
+      th { background: #f1f5f9 !important; font-weight: 700 !important; text-align: center !important; }
+      td input, td select {
+        border: 0 !important; background: transparent !important; color: #000 !important;
+        padding: 0 !important; width: auto !important; font: inherit !important; text-align: center !important;
+      }
+      tr { page-break-inside: avoid; }
+
+      .print-ttd {
+        display: flex !important;
+        justify-content: space-between;
+        margin-top: 28px;
+        page-break-inside: avoid;
+        font-size: 10.5pt;
+      }
+      .print-ttd-col { width: 44%; text-align: center; }
+      .print-ttd-space { height: 58px; }
+      .print-ttd-name { font-weight: 700; text-decoration: underline; }
+
+      #tab-rombel th:last-child, #tab-rombel td:last-child { display: none !important; }
+      #tab-rombel .grid-3, #tab-absensi .grid-3, #tab-absensi #abs-summary,
+      #tab-absensi #abs-month-info, #tab-jurnal #jurnal-form { display: none !important; }
+      #jurnal-list > div {
+        border: 1px solid #000 !important; border-radius: 0 !important; background: #fff !important;
+        color: #000 !important; margin-bottom: 6px !important; padding: 8px 10px !important;
+        page-break-inside: avoid;
+      }
     }
   </style>
 </head>
@@ -333,11 +498,12 @@
         <button type="button" class="nav-btn" data-tab="absensi"><span>✅</span><span class="nav-label">Presensi 1 Ketuk</span></button>
         <button type="button" class="nav-btn" data-tab="rdm"><span>📊</span><span class="nav-label">Nilai RDM Merdeka</span></button>
         <button type="button" class="nav-btn" data-tab="jurnal"><span>📓</span><span class="nav-label">Jurnal Mengajar</span></button>
-        <button type="button" class="nav-btn" data-tab="profil"><span>⚙️</span><span class="nav-label">Profil, Tema & Backup</span></button>
+        <button type="button" class="nav-btn" data-tab="backup"><span>☁️</span><span class="nav-label">Backup & Sinkron</span></button>
+        <button type="button" class="nav-btn" data-tab="profil"><span>⚙️</span><span class="nav-label">Profil & Tema</span></button>
       </nav>
       <div class="sidebar-foot">
         <button type="button" id="btn-switch-madrasah" class="btn btn-sm"><span>⇄</span><span class="nav-label">Ganti Madrasah</span></button>
-        <button type="button" onclick="window.print()" class="btn btn-sm"><span>🖨️</span><span class="nav-label">Cetak A4</span></button>
+        <button type="button" id="btn-print-a4" class="btn btn-sm"><span>🖨️</span><span class="nav-label">Cetak A4 Resmi</span></button>
       </div>
     </aside>
 
@@ -352,12 +518,43 @@
           </div>
         </div>
         <div class="no-print" style="display:flex;gap:6px;">
+          <button type="button" class="btn btn-sm mobile-only" data-tab="backup">☁️ Backup</button>
           <button type="button" class="btn btn-sm mobile-only" data-tab="profil">⚙️ Profil</button>
           <button type="button" id="btn-logout" class="btn btn-sm">🚪 Keluar</button>
         </div>
       </header>
 
       <main class="content">
+        <!-- KOP SURAT RESMI (HANYA MUNCUL SAAT CETAK A4) -->
+        <div class="print-only" id="print-header-area">
+          <div class="print-kop">
+            <div id="print-kop-logo-wrap"></div>
+            <div class="print-kop-text">
+              <div class="print-kop-instansi" id="print-kop-instansi">KEMENTERIAN AGAMA REPUBLIK INDONESIA</div>
+              <div class="print-kop-nama" id="print-kop-nama">NAMA MADRASAH</div>
+              <div class="print-kop-alamat" id="print-kop-alamat">Alamat lengkap madrasah (isi di menu Profil & Tema)</div>
+            </div>
+          </div>
+          <div class="print-doc-title">
+            <h1 id="print-doc-heading">DOKUMEN ADMINISTRASI GURU</h1>
+            <p id="print-doc-sub">Tahun Pelajaran -</p>
+          </div>
+          <table class="print-meta">
+            <tr>
+              <td style="width:18%;"><strong>Guru Mata Pelajaran</strong></td>
+              <td style="width:32%;">: <span id="pm-guru">-</span></td>
+              <td style="width:18%;"><strong>Rombel / Kelas</strong></td>
+              <td style="width:32%;">: <span id="pm-rombel">Semua Rombel</span></td>
+            </tr>
+            <tr>
+              <td><strong>Mata Pelajaran</strong></td>
+              <td>: <span id="pm-mapel">-</span></td>
+              <td><strong>Tanggal Cetak</strong></td>
+              <td>: <span id="pm-tanggal">-</span></td>
+            </tr>
+          </table>
+        </div>
+
         <!-- BERANDA -->
         <section id="tab-dashboard" class="tab-panel">
           <div class="hero-banner">
@@ -374,7 +571,7 @@
             <div class="stat-box"><div style="font-size:11px;color:var(--muted);">📚 Mapel Terdaftar</div><div id="stat-mapel" style="font-size:24px;font-weight:800;">0</div></div>
             <div class="stat-box"><div style="font-size:11px;color:var(--muted);">📓 Jurnal Tercatat</div><div id="stat-jurnal" style="font-size:24px;font-weight:800;">0</div></div>
           </div>
-          <div class="card">
+          <div class="card no-print">
             <h3 style="margin:0 0 6px;font-size:15px;">🔔 Alarm Suara (TTS) & Pengingat</h3>
             <p style="margin:0 0 12px;font-size:13px;color:var(--muted);">Uji pelafalan pengingat mengajar. Untuk notifikasi saat layar terkunci, tetap gunakan alarm bawaan HP.</p>
             <button type="button" id="btn-tts" class="btn btn-primary btn-sm">🔊 Tes Alarm Suara (TTS)</button>
@@ -444,7 +641,7 @@
                   <tr>
                     <th><button type="button" class="th-sort" data-sort="index"># <span class="sort-ind" id="sort-ind-index"></span></button></th>
                     <th><button type="button" class="th-sort" data-sort="nisn">🔒 NISN <span class="sort-ind" id="sort-ind-nisn"></span></button></th>
-                    <th><button type="button" class="th-sort" data-sort="nama">🔒 Nama Lengkap <span class="sort-ind" id="sort-ind-nama"></span></button></th>
+                    <th class="sticky-col"><button type="button" class="th-sort" data-sort="nama">🔒 Nama Lengkap <span class="sort-ind" id="sort-ind-nama"></span></button></th>
                     <th><button type="button" class="th-sort" data-sort="lp">L/P <span class="sort-ind" id="sort-ind-lp"></span></button></th>
                     <th><button type="button" class="th-sort" data-sort="rombel">🏫 Rombel & Edit <span class="sort-ind" id="sort-ind-rombel"></span></button></th>
                     <th><button type="button" class="th-sort" data-sort="wali">👨‍👩‍👧 Nama Wali <span class="sort-ind" id="sort-ind-wali"></span></button></th>
@@ -491,9 +688,9 @@
               <div id="abs-month-info" style="font-size:12px;color:var(--muted);">Rekap perbulan otomatis terhitung</div>
             </div>
 
-            <div class="table-wrap" style="margin-bottom:16px;">
+            <div class="table-wrap no-print" style="margin-bottom:16px;">
               <table>
-                <thead><tr><th>#</th><th>👤 Nama Murid</th><th>⚡ Presensi Hari Ini</th></tr></thead>
+                <thead><tr><th>#</th><th class="sticky-col">👤 Nama Murid</th><th>⚡ Presensi Hari Ini</th></tr></thead>
                 <tbody id="abs-tbody"></tbody>
               </table>
             </div>
@@ -502,7 +699,7 @@
             <div class="table-wrap">
               <table>
                 <thead>
-                  <tr><th>#</th><th>NISN</th><th>Nama Murid</th><th>Rombel</th><th>✅ H</th><th>✉️ I</th><th>🤒 S</th><th>❌ A</th><th>% Hadir</th></tr>
+                  <tr><th>#</th><th>NISN</th><th class="sticky-col">Nama Murid</th><th>Rombel</th><th>H</th><th>I</th><th>S</th><th>A</th><th>% Hadir</th></tr>
                 </thead>
                 <tbody id="abs-month-tbody"></tbody>
               </table>
@@ -593,17 +790,75 @@
           </div>
         </section>
 
-        <!-- PROFIL, LOGO, MAPEL, TEMA & BACKUP -->
-        <section id="tab-profil" class="tab-panel hidden">
+        <!-- BACKUP & SINKRONISASI (TERPISAH DARI PROFIL) -->
+        <section id="tab-backup" class="tab-panel hidden no-print">
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
-              <h2 style="margin:0;font-size:17px;">⚙️ Profil Guru, Logo, Mapel & Backup</h2>
-              <button type="button" class="btn btn-sm" data-tab="dashboard">← Kembali ke Dashboard</button>
+              <div>
+                <h2 style="margin:0;font-size:17px;">☁️ Backup & Sinkronisasi Data</h2>
+                <p style="margin:2px 0 0;font-size:12.5px;color:var(--muted);">Pilih salah satu dari 3 cara cadangan berikut sesuai kebutuhan Anda.</p>
+              </div>
+              <button type="button" class="btn btn-sm" data-tab="dashboard">← Beranda</button>
+            </div>
+
+            <div id="gdrive-sync-box" class="sum-box" style="margin-bottom:14px;">
+              <h3 style="margin:0 0 6px;font-size:15px;">1️⃣ Cadangan Google Drive Pribadi Guru</h3>
+              <p id="gdrive-status" style="margin:0 0 10px;font-size:12.5px;color:var(--muted);">
+                Belum terhubung. Login dengan email Google masing-masing untuk menyimpan di ruang khusus aplikasi (appDataFolder).
+              </p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" id="btn-gdrive-login" class="btn btn-sm btn-primary">🔐 Masuk dengan Google</button>
+                <button type="button" id="btn-gdrive-push" class="btn btn-sm btn-gold" disabled>⬆️ Simpan ke Drive</button>
+                <button type="button" id="btn-gdrive-pull" class="btn btn-sm" disabled>⬇️ Tarik dari Drive</button>
+                <button type="button" id="btn-gdrive-logout" class="btn btn-sm" disabled>🚪 Lepas Drive</button>
+              </div>
+            </div>
+
+            <div id="local-recovery-box" class="sum-box" style="margin-bottom:14px;">
+              <h3 style="margin:0 0 6px;font-size:15px;">2️⃣ Snapshot 1-Klik & Kode Backup (Tanpa File)</h3>
+              <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);">
+                Data tetap 100% di browser perangkat ini. Gunakan snapshot untuk batal/pulih cepat, atau salin-tempel kode untuk pindah perangkat.
+              </p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                <button type="button" id="btn-make-snapshot" class="btn btn-sm btn-primary">📸 Buat Snapshot Sekarang</button>
+                <button type="button" id="btn-copy-code" class="btn btn-sm btn-gold">📋 Salin Kode Backup</button>
+                <button type="button" id="btn-apply-code" class="btn btn-sm">📥 Terapkan Kode Tempelan</button>
+              </div>
+              <div style="margin-bottom:12px;">
+                <label for="backup-code-area">Kode Backup / Pindah Perangkat (JSON Ringkas)</label>
+                <textarea id="backup-code-area" rows="3" placeholder="Klik 'Salin Kode Backup' untuk menyalin, atau tempel kode dari perangkat lain lalu klik 'Terapkan Kode Tempelan'..."></textarea>
+              </div>
+              <div style="font-size:12.5px;font-weight:700;margin-bottom:6px;">Riwayat Snapshot Perangkat Ini (Maks. 5)</div>
+              <div id="snapshot-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+            </div>
+
+            <div class="sum-box" style="margin-bottom:0;">
+              <h3 style="margin:0 0 6px;font-size:15px;">3️⃣ File Backup JSON (Arsip Semester / Tahunan)</h3>
+              <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);">
+                Unduh seluruh data madrasah menjadi 1 file <code>.json</code> untuk disimpan di laptop/flashdisk atau dipulihkan kapan saja.
+              </p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" id="btn-backup" class="btn btn-sm btn-primary">💾 Unduh Backup JSON</button>
+                <label class="btn btn-sm" style="cursor:pointer;">
+                  📤 Pulihkan Backup JSON
+                  <input id="restore-file" type="file" accept="application/json" style="display:none;" />
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROFIL, LOGO, KOP SURAT, MAPEL & TEMA -->
+        <section id="tab-profil" class="tab-panel hidden no-print">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+              <h2 style="margin:0;font-size:17px;">⚙️ Profil Guru, Kop Surat, Mapel & Tema</h2>
+              <button type="button" class="btn btn-sm" data-tab="dashboard">← Beranda</button>
             </div>
 
             <div class="grid-2" style="margin-bottom:14px;">
               <div>
-                <label for="profil-logo">🖼️ Unggah Logo Madrasah / Guru</label>
+                <label for="profil-logo">🖼️ Unggah Logo Madrasah / Kop Surat</label>
                 <input id="profil-logo" type="file" accept="image/*" />
                 <div style="margin-top:6px;display:flex;gap:8px;align-items:center;">
                   <div class="logo-box" id="profil-logo-preview" style="width:48px;height:48px;">AG</div>
@@ -630,10 +885,15 @@
             </div>
 
             <form id="profil-form" class="grid-2" style="margin-bottom:16px;">
-              <div><label for="p-nama">👤 Nama & Gelar</label><input id="p-nama" /></div>
+              <div><label for="p-nama">👤 Nama & Gelar Guru</label><input id="p-nama" /></div>
+              <div><label for="p-nip">🪪 NIP / NUPTK / PegID (untuk TTD)</label><input id="p-nip" placeholder="Opsional" /></div>
               <div><label for="p-tapel">📅 Tahun Pelajaran</label><input id="p-tapel" placeholder="2026/2027" /></div>
               <div><label for="p-kamad">🏛️ Kepala Madrasah</label><input id="p-kamad" /></div>
-              <div style="display:flex;align-items:flex-end;"><button type="submit" class="btn btn-primary btn-sm">💾 Simpan Profil</button></div>
+              <div><label for="p-kamad-nip">🪪 NIP Kepala Madrasah</label><input id="p-kamad-nip" placeholder="Opsional" /></div>
+              <div><label for="p-kota">📍 Kota / Kecamatan (untuk tanggal TTD)</label><input id="p-kota" placeholder="Contoh: Tanah Laut" /></div>
+              <div style="grid-column:1/-1;"><label for="p-instansi">🏢 Baris Atas Kop Surat</label><input id="p-instansi" placeholder="Contoh: KEMENTERIAN AGAMA REPUBLIK INDONESIA" /></div>
+              <div style="grid-column:1/-1;"><label for="p-alamat">📫 Alamat Kop Surat</label><input id="p-alamat" placeholder="Contoh: Jl. Ahmad Yani No. 12, Kec. ..., Kab. ..., Telp. ..." /></div>
+              <div style="display:flex;align-items:flex-end;"><button type="submit" class="btn btn-primary btn-sm">💾 Simpan Profil & Kop Surat</button></div>
             </form>
 
             <div style="border-top:1px solid var(--border);padding-top:14px;margin-bottom:14px;">
@@ -645,50 +905,6 @@
               <div id="mapel-chips" class="chips"></div>
             </div>
 
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
-              <button type="button" id="btn-backup" class="btn btn-sm btn-primary">💾 Unduh Backup JSON</button>
-              <label class="btn btn-sm" style="cursor:pointer;">
-                📤 Pulihkan Backup JSON
-                <input id="restore-file" type="file" accept="application/json" style="display:none;" />
-              </label>
-            </div>
-
-            <!-- SNAPSHOT 1-KLIK & KODE BACKUP -->
-            <div id="local-recovery-box" style="border-top:1px solid var(--border);padding-top:14px;margin-bottom:16px;">
-              <h3 style="margin:0 0 6px;font-size:15px;">🕒 Snapshot 1-Klik & Kode Backup (Tanpa File)</h3>
-              <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);">
-                Data tetap 100% di browser perangkat ini. Gunakan snapshot untuk batal/pulih cepat, atau salin-tempel kode untuk pindah perangkat.
-              </p>
-
-              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-                <button type="button" id="btn-make-snapshot" class="btn btn-sm btn-primary">📸 Buat Snapshot Sekarang</button>
-                <button type="button" id="btn-copy-code" class="btn btn-sm btn-gold">📋 Salin Kode Backup</button>
-                <button type="button" id="btn-apply-code" class="btn btn-sm">📥 Terapkan Kode Tempelan</button>
-              </div>
-
-              <div style="margin-bottom:12px;">
-                <label for="backup-code-area">Kode Backup / Pindah Perangkat (JSON Ringkas)</label>
-                <textarea id="backup-code-area" rows="3" placeholder="Klik 'Salin Kode Backup' untuk menyalin, atau tempel kode dari perangkat lain lalu klik 'Terapkan Kode Tempelan'..."></textarea>
-              </div>
-
-              <div style="font-size:12.5px;font-weight:700;margin-bottom:6px;">Riwayat Snapshot Perangkat Ini (Maks. 5)</div>
-              <div id="snapshot-list" style="display:flex;flex-direction:column;gap:6px;"></div>
-            </div>
-
-            <!-- CADANGAN GOOGLE DRIVE PRIBADI GURU -->
-            <div id="gdrive-sync-box" style="border-top:1px solid var(--border);padding-top:14px;margin-bottom:16px;">
-              <h3 style="margin:0 0 6px;font-size:15px;">☁️ Cadangan Google Drive Pribadi Guru</h3>
-              <p id="gdrive-status" style="margin:0 0 10px;font-size:12.5px;color:var(--muted);">
-                Belum terhubung. Login dengan email Google masing-masing untuk menyimpan di ruang khusus aplikasi (appDataFolder).
-              </p>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="button" id="btn-gdrive-login" class="btn btn-sm btn-primary">🔐 Masuk dengan Google</button>
-                <button type="button" id="btn-gdrive-push" class="btn btn-sm btn-gold" disabled>⬆️ Simpan ke Drive</button>
-                <button type="button" id="btn-gdrive-pull" class="btn btn-sm" disabled>⬇️ Tarik dari Drive</button>
-                <button type="button" id="btn-gdrive-logout" class="btn btn-sm" disabled>🚪 Lepas Drive</button>
-              </div>
-            </div>
-
             <div style="border-top:1px solid var(--border);padding-top:14px;">
               <h3 style="margin:0 0 6px;font-size:15px;color:var(--danger);">🏫 Kelola Jenjang / Madrasah Ini</h3>
               <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);">
@@ -698,6 +914,24 @@
             </div>
           </div>
         </section>
+
+        <!-- TANDA TANGAN RESMI (HANYA MUNCUL SAAT CETAK A4) -->
+        <div class="print-only print-ttd" id="print-footer-area">
+          <div class="print-ttd-col">
+            <div>Mengetahui,</div>
+            <div>Kepala Madrasah</div>
+            <div class="print-ttd-space"></div>
+            <div class="print-ttd-name" id="pt-kamad">______________________</div>
+            <div id="pt-kamad-nip"></div>
+          </div>
+          <div class="print-ttd-col">
+            <div id="pt-tempat-tgl">_______________, ___ ________ 2027</div>
+            <div>Guru Mata Pelajaran</div>
+            <div class="print-ttd-space"></div>
+            <div class="print-ttd-name" id="pt-guru">______________________</div>
+            <div id="pt-guru-nip"></div>
+          </div>
+        </div>
       </main>
     </div>
 
@@ -715,6 +949,7 @@
     const THEME_KEY = 'agmm_v4_theme';
     const SNAP_PREFIX = 'agmm_snap_v4_';
     const HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    const BULAN_ID = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
     const PRESENSI_META = [
       { code: 'H', icon: '✅', label: 'Hadir' },
       { code: 'I', icon: '✉️', label: 'Izin' },
@@ -722,7 +957,6 @@
       { code: 'A', icon: '❌', label: 'Alpa' }
     ];
 
-    // Google Drive appDataFolder (hanya client_id; jangan pernah taruh client_secret di kode publik)
     const GDRIVE_CLIENT_ID = '798908915584-p79jm9fq6u7n4vqfqp7lv851dtqtum5u.apps.googleusercontent.com';
     const GDRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.appdata';
     const GDRIVE_FILE_NAME = 'asisten_guru_backup.json';
@@ -734,7 +968,16 @@
         nama: 'MIS Darussalam',
         pin: '',
         logo: '',
-        profil: { nama: 'Ustadz/Ustadzah', tapel: '2026/2027', kamad: 'Kepala Madrasah' },
+        profil: {
+          nama: 'Ustadz/Ustadzah',
+          nip: '',
+          tapel: '2026/2027',
+          kamad: 'Kepala Madrasah',
+          kamadNip: '',
+          kota: '',
+          instansi: 'KEMENTERIAN AGAMA REPUBLIK INDONESIA',
+          alamat: ''
+        },
         mapelList: ['Ilmu Hadis', "Al-Qur'an Hadis", 'Fiqih'],
         customRombels: [],
         murid: [],
@@ -748,6 +991,7 @@
 
     let state = loadState();
     let selectedLoginId = state.madrasah[0]?.id || null;
+    let activeTab = 'dashboard';
     let inlineEditingKey = null;
     let sortCol = 'index';
     let sortDir = 'asc';
@@ -778,6 +1022,57 @@
     }
     function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
     function getCurrentMadrasah() { return state.madrasah.find(m => m.id === state.activeMadrasahId) || null; }
+
+    function formatTanggalId(d = new Date()) {
+      return `${d.getDate()} ${BULAN_ID[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    function updatePrintHeader() {
+      const m = getCurrentMadrasah();
+      if (!m) return;
+      const p = m.profil || {};
+      const initials = (m.nama || 'AG').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+      const logoWrap = document.getElementById('print-kop-logo-wrap');
+      if (logoWrap) {
+        logoWrap.innerHTML = m.logo
+          ? `<img class="print-kop-logo" src="${m.logo}" alt="Logo" />`
+          : `<div class="print-kop-logo-fallback">${initials}</div>`;
+      }
+      document.getElementById('print-kop-instansi').textContent = p.instansi || 'KEMENTERIAN AGAMA REPUBLIK INDONESIA';
+      document.getElementById('print-kop-nama').textContent = m.nama || 'MADRASAH';
+      document.getElementById('print-kop-alamat').textContent = p.alamat || '—';
+
+      const judulMap = {
+        dashboard: 'RINGKASAN ADMINISTRASI GURU',
+        rombel: 'DAFTAR PESERTA DIDIK / ROMBEL',
+        absensi: 'REKAPITULASI PRESENSI BULANAN PESERTA DIDIK',
+        rdm: 'DAFTAR NILAI SUMATIF & REKAP NILAI AKHIR (RDM)',
+        jurnal: 'JURNAL MENGAJAR GURU'
+      };
+      document.getElementById('print-doc-heading').textContent = judulMap[activeTab] || 'DOKUMEN ADMINISTRASI GURU';
+      document.getElementById('print-doc-sub').textContent = `Tahun Pelajaran ${p.tapel || '-'}`;
+
+      let rombelTxt = 'Semua Rombel';
+      let mapelTxt = (m.mapelList || []).join(', ') || '-';
+      if (activeTab === 'rombel') rombelTxt = document.getElementById('filter-rombel')?.value || 'Semua Rombel';
+      if (activeTab === 'absensi') rombelTxt = `${document.getElementById('abs-rombel')?.value || 'Semua Rombel'} (Bulan ${document.getElementById('abs-bulan')?.value || '-'})`;
+      if (activeTab === 'rdm') {
+        rombelTxt = document.getElementById('rdm-rombel')?.value || '-';
+        mapelTxt = document.getElementById('rdm-mapel')?.value || '-';
+      }
+      if (activeTab === 'jurnal') rombelTxt = document.getElementById('jurnal-filter-rombel')?.value || '-';
+
+      document.getElementById('pm-guru').textContent = p.nama || '-';
+      document.getElementById('pm-rombel').textContent = rombelTxt;
+      document.getElementById('pm-mapel').textContent = mapelTxt;
+      document.getElementById('pm-tanggal').textContent = formatTanggalId();
+
+      document.getElementById('pt-kamad').textContent = p.kamad || '______________________';
+      document.getElementById('pt-kamad-nip').textContent = p.kamadNip ? `NIP. ${p.kamadNip}` : '';
+      document.getElementById('pt-tempat-tgl').textContent = `${p.kota || '____________'}, ${formatTanggalId()}`;
+      document.getElementById('pt-guru').textContent = p.nama || '______________________';
+      document.getElementById('pt-guru-nip').textContent = p.nip ? `NIP/NUPTK. ${p.nip}` : '';
+    }
 
     function saveSnapshot(m, reason = 'manual') {
       if (!m) return;
@@ -810,7 +1105,7 @@
         return;
       }
       wrap.innerHTML = list.map(item => `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:12px;background:var(--surface-subtle);">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:12px;background:var(--surface);">
           <span><strong>${item.at}</strong> • ${item.muridCount} murid (${item.reason})</span>
           <button type="button" class="btn btn-sm" data-restore-snap="${item.id}">↩️ Pulihkan</button>
         </div>
@@ -1139,13 +1434,15 @@
     }
 
     function setActiveTab(tab) {
+      activeTab = tab;
       document.querySelectorAll('.tab-panel').forEach(el => el.classList.toggle('hidden', el.id !== 'tab-' + tab));
       document.querySelectorAll('.nav-btn, .bnav-btn').forEach(el => {
         if (el.dataset.tab) el.classList.toggle('active', el.dataset.tab === tab);
       });
       const titles = {
         dashboard: '🏠 Beranda', rombel: '👥 Rombel & EMIS 4.0', absensi: '✅ Presensi 1 Ketuk',
-        rdm: '📊 Nilai RDM Merdeka', jurnal: '📓 Jurnal Mengajar', profil: '⚙️ Profil, Tema & Backup'
+        rdm: '📊 Nilai RDM Merdeka', jurnal: '📓 Jurnal Mengajar',
+        backup: '☁️ Backup & Sinkron', profil: '⚙️ Profil & Tema'
       };
       document.getElementById('hdr-title').textContent = titles[tab] || '🏠 Beranda';
       renderAll();
@@ -1257,11 +1554,11 @@
           <tr>
             <td>${idx + 1}</td>
             <td><span class="lock-badge">🔒</span> ${s.nisn}</td>
-            <td style="font-weight:600;"><span class="lock-badge">🔒</span> ${s.nama}</td>
+            <td class="sticky-col" style="font-weight:600;"><span class="lock-badge">🔒</span> ${s.nama}</td>
             <td>
               <div class="inline-edit-wrap">
-                <span>${s.lp === 'P' ? '♀️ P' : '♂️ L'}</span>
-                ${!isEditing ? `<button type="button" class="btn btn-sm btn-gold" data-edit-inline="${key}">✏️ Edit Rombel</button>` : ''}
+                <span>${s.lp === 'P' ? 'P' : 'L'}</span>
+                ${!isEditing ? `<button type="button" class="btn btn-sm btn-gold no-print" data-edit-inline="${key}">✏️ Edit</button>` : ''}
               </div>
             </td>
             <td>${rombelCell}</td>
@@ -1311,7 +1608,7 @@
         return `
           <tr>
             <td>${idx + 1}</td>
-            <td>${s.nama} <span style="color:var(--muted);">(${s.rombel})</span></td>
+            <td class="sticky-col">${s.nama} <span style="color:var(--muted);">(${s.rombel})</span></td>
             <td>
               <div class="status-group">
                 ${PRESENSI_META.map(p => `<button type="button" class="pill-ico ${st===p.code?'active':''}" data-abs="${s.nisn}|${p.code}" title="${p.label} (${p.code})" aria-label="${p.label} (${p.code})">${p.icon}</button>`).join('')}
@@ -1344,7 +1641,18 @@
         });
         const total = mc.H + mc.I + mc.S + mc.A;
         const pct = total ? `${Math.round((mc.H / total) * 100)}%` : '-';
-        return `<tr><td>${idx + 1}</td><td>${s.nisn}</td><td style="font-weight:600;">${s.nama}</td><td>${s.rombel}</td><td>${mc.H}</td><td>${mc.I}</td><td>${mc.S}</td><td>${mc.A}</td><td><strong>${pct}</strong></td></tr>`;
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>${s.nisn}</td>
+            <td class="sticky-col" style="font-weight:600;">${s.nama}</td>
+            <td>${s.rombel}</td>
+            <td>${mc.H}</td>
+            <td>${mc.I}</td>
+            <td>${mc.S}</td>
+            <td>${mc.A}</td>
+            <td><strong>${pct}</strong></td>
+          </tr>`;
       }).join('') || '<tr><td colspan="9">Belum ada data rekap bulanan.</td></tr>';
 
       // RDM
@@ -1373,7 +1681,7 @@
       const nilaiMap = m.nilaiByRombelMapel[activeRdmRombel][activeRdmMapel];
 
       const rdmMurid = m.murid.filter(s => s.rombel === activeRdmRombel);
-      let headHtml = '<tr><th>#</th><th>NISN</th><th>🔒 Nama (Terkunci)</th>';
+      let headHtml = '<tr><th>#</th><th>NISN</th><th class="sticky-col">Nama Murid</th>';
       sumKeys.forEach(k => {
         const hasMateri = Boolean(getSumMeta(m, activeRdmRombel, activeRdmMapel, k).materi);
         headHtml += `<th title="${hasMateri ? 'Materi SUM sudah terisi' : 'Belum ada materi SUM'}">${k}${hasMateri ? ' 🔗' : ''}</th>`;
@@ -1388,7 +1696,7 @@
         const avgSum = sumVals.reduce((a, b) => a + b, 0) / sCount;
         const akhir = Math.round((avgSum + sas) / 2);
 
-        let row = `<td>${idx + 1}</td><td>${s.nisn}</td><td>${s.nama}</td>`;
+        let row = `<td>${idx + 1}</td><td>${s.nisn}</td><td class="sticky-col" style="font-weight:600;">${s.nama}</td>`;
         sumKeys.forEach((k, i) => {
           row += `<td><input type="number" min="0" max="100" value="${sumVals[i]}" data-rdm="${s.nisn}|s|${k}" style="width:68px;" /></td>`;
         });
@@ -1422,17 +1730,23 @@
       const jRows = m.jurnalByRombel[activeJurnalRombel] || [];
       document.getElementById('jurnal-list').innerHTML = jRows.map(j => `
         <div style="border:1px solid var(--border);border-radius:12px;padding:12px;font-size:13px;background:var(--surface-subtle);">
-          <strong>🗓️ ${j.hari}, ${j.tanggal}</strong> • <span class="chip" style="margin:0;">🏫 ${activeJurnalRombel}</span> • <strong>📚 ${j.mapel}</strong>
-          ${j.sumKey ? ` • <span class="chip" style="margin:0;">🔗 ${j.sumKey}</span>` : ''}
+          <strong>${j.hari}, ${j.tanggal}</strong> • <strong>${activeJurnalRombel}</strong> • <strong>${j.mapel}</strong>
+          ${j.sumKey ? ` • <span>[${j.sumKey}]</span>` : ''}
           ${j.status ? ` • <span style="color:var(--gold);font-weight:700;">${j.status}</span>` : ''}
           <div style="color:var(--muted);margin-top:4px;">${j.materi}</div>
         </div>
       `).join('') || `<div style="font-size:13px;color:var(--muted);">Belum ada jurnal untuk rombel ${activeJurnalRombel}.</div>`;
 
-      // Profil & Mapel
+      // Profil & Kop Surat
       document.getElementById('p-nama').value = m.profil.nama || '';
+      document.getElementById('p-nip').value = m.profil.nip || '';
       document.getElementById('p-tapel').value = m.profil.tapel || '';
       document.getElementById('p-kamad').value = m.profil.kamad || '';
+      document.getElementById('p-kamad-nip').value = m.profil.kamadNip || '';
+      document.getElementById('p-kota').value = m.profil.kota || '';
+      document.getElementById('p-instansi').value = m.profil.instansi || 'KEMENTERIAN AGAMA REPUBLIK INDONESIA';
+      document.getElementById('p-alamat').value = m.profil.alamat || '';
+
       document.getElementById('mapel-chips').innerHTML = m.mapelList.map((mp, idx) => `
         <span class="chip">📚 ${mp} ${m.mapelList.length > 1 ? `<button type="button" title="Hapus mapel" data-del-mp="${idx}">×</button>` : ''}</span>
       `).join('');
@@ -1450,12 +1764,18 @@
 
       renderSnapshots();
       updateGdriveUI();
+      updatePrintHeader();
     }
 
     // Events
     document.querySelectorAll('[data-tab]').forEach(btn => btn.addEventListener('click', () => setActiveTab(btn.dataset.tab)));
     document.getElementById('btn-toggle-sidebar').addEventListener('click', toggleSidebar);
     document.getElementById('btn-topbar-toggle').addEventListener('click', toggleSidebar);
+    document.getElementById('btn-print-a4').addEventListener('click', () => {
+      updatePrintHeader();
+      window.print();
+    });
+    window.addEventListener('beforeprint', updatePrintHeader);
     document.getElementById('login-theme').addEventListener('change', e => applyTheme(e.target.value));
     document.getElementById('profil-theme').addEventListener('change', e => applyTheme(e.target.value));
 
@@ -1482,7 +1802,10 @@
       const id = 'm-' + Date.now();
       state.madrasah.push({
         id, nama, pin, logo: '',
-        profil: { nama: 'Guru', tapel: '2026/2027', kamad: '' },
+        profil: {
+          nama: 'Guru', nip: '', tapel: '2026/2027', kamad: '', kamadNip: '',
+          kota: '', instansi: 'KEMENTERIAN AGAMA REPUBLIK INDONESIA', alamat: ''
+        },
         mapelList: ['Ilmu Hadis', 'Fiqih'],
         customRombels: [],
         murid: [], absensi: {}, sumatifCount: 4, nilaiByRombelMapel: {}, sumMetaByRombelMapel: {}, jurnalByRombel: {}
@@ -1592,7 +1915,6 @@
       saveState(); renderAll();
     });
 
-    // Presensi & Ekspor Bulanan .xlsx
     document.getElementById('abs-rombel').addEventListener('change', renderAll);
     document.getElementById('abs-tanggal').addEventListener('change', e => { document.getElementById('abs-bulan').value = e.target.value.slice(0, 7); renderAll(); });
     document.getElementById('abs-bulan').addEventListener('change', renderAll);
@@ -1651,7 +1973,6 @@
       XLSX.writeFile(wb, `Presensi_Bulanan_${ym}_${safeRom}.xlsx`);
     });
 
-    // RDM events & Ekspor .xlsx
     document.getElementById('rdm-rombel').addEventListener('change', renderAll);
     document.getElementById('rdm-mapel').addEventListener('change', renderAll);
     document.getElementById('rdm-sum-select').addEventListener('change', renderAll);
@@ -1739,7 +2060,6 @@
       XLSX.writeFile(wb, `Template Nilai Sumatif-${safeName}.xlsx`);
     });
 
-    // Jurnal
     document.getElementById('jurnal-filter-rombel').addEventListener('change', e => { document.getElementById('j-rombel').value = e.target.value; renderAll(); });
     document.getElementById('j-tgl').addEventListener('change', e => {
       const d = new Date(e.target.value + 'T00:00:00');
@@ -1772,7 +2092,6 @@
       saveState(); e.target.reset(); renderAll();
     });
 
-    // Logo, Profil, Mapel, Backup, Snapshot, Kode & Google Drive
     document.getElementById('profil-logo').addEventListener('change', e => {
       const file = e.target.files?.[0]; if (!file) return;
       const m = getCurrentMadrasah();
@@ -1784,8 +2103,17 @@
     document.getElementById('profil-form').addEventListener('submit', e => {
       e.preventDefault();
       const m = getCurrentMadrasah();
-      m.profil = { nama: document.getElementById('p-nama').value.trim(), tapel: document.getElementById('p-tapel').value.trim(), kamad: document.getElementById('p-kamad').value.trim() };
-      saveState(); renderAll(); alert('Profil tersimpan.');
+      m.profil = {
+        nama: document.getElementById('p-nama').value.trim(),
+        nip: document.getElementById('p-nip').value.trim(),
+        tapel: document.getElementById('p-tapel').value.trim(),
+        kamad: document.getElementById('p-kamad').value.trim(),
+        kamadNip: document.getElementById('p-kamad-nip').value.trim(),
+        kota: document.getElementById('p-kota').value.trim(),
+        instansi: document.getElementById('p-instansi').value.trim(),
+        alamat: document.getElementById('p-alamat').value.trim()
+      };
+      saveState(); renderAll(); alert('Profil & Kop Surat tersimpan.');
     });
     document.getElementById('mapel-form').addEventListener('submit', e => {
       e.preventDefault();
