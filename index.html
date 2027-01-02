@@ -571,6 +571,63 @@
             <div class="stat-box"><div style="font-size:11px;color:var(--muted);">📚 Mapel Terdaftar</div><div id="stat-mapel" style="font-size:24px;font-weight:800;">0</div></div>
             <div class="stat-box"><div style="font-size:11px;color:var(--muted);">📓 Jurnal Tercatat</div><div id="stat-jurnal" style="font-size:24px;font-weight:800;">0</div></div>
           </div>
+
+          <!-- JADWAL JAM MENGAJAR -->
+          <div class="card no-print">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <div>
+                <h3 style="margin:0;font-size:15px;">🗓️ Jadwal Jam Mengajar</h3>
+                <p style="margin:2px 0 0;font-size:12.5px;color:var(--muted);">Format: Hari, Jam, Kelas, Mapel • Tersimpan otomatis per madrasah.</p>
+              </div>
+              <span class="chip" id="jadwal-today-badge">Hari ini: -</span>
+            </div>
+
+            <form id="jadwal-form" class="grid-2" style="margin-bottom:12px;">
+              <div>
+                <label for="jd-hari">Hari</label>
+                <select id="jd-hari" required>
+                  <option value="Senin">Senin</option>
+                  <option value="Selasa">Selasa</option>
+                  <option value="Rabu">Rabu</option>
+                  <option value="Kamis">Kamis</option>
+                  <option value="Jumat">Jumat</option>
+                  <option value="Sabtu">Sabtu</option>
+                </select>
+              </div>
+              <div>
+                <label for="jd-jam">Jam</label>
+                <input id="jd-jam" type="text" placeholder="Contoh: 07:30 - 09:00" required />
+              </div>
+              <div>
+                <label for="jd-kelas">Kelas / Rombel</label>
+                <input id="jd-kelas" type="text" list="rombel-datalist" placeholder="Contoh: XI.11" required />
+              </div>
+              <div>
+                <label for="jd-mapel">Mapel</label>
+                <select id="jd-mapel" required></select>
+              </div>
+              <div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="submit" class="btn btn-primary btn-sm">➕ Simpan Jadwal</button>
+              </div>
+            </form>
+
+            <div class="table-wrap" style="max-height:45dvh;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Hari</th>
+                    <th>Jam</th>
+                    <th>Kelas</th>
+                    <th>Mapel</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="jadwal-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
           <div class="card no-print">
             <h3 style="margin:0 0 6px;font-size:15px;">🔔 Alarm Suara (TTS) & Pengingat</h3>
             <p style="margin:0 0 12px;font-size:13px;color:var(--muted);">Uji pelafalan pengingat mengajar. Untuk notifikasi saat layar terkunci, tetap gunakan alarm bawaan HP.</p>
@@ -949,6 +1006,7 @@
     const THEME_KEY = 'agmm_v4_theme';
     const SNAP_PREFIX = 'agmm_snap_v4_';
     const HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    const URUTAN_HARI = { Senin: 1, Selasa: 2, Rabu: 3, Kamis: 4, Jumat: 5, Sabtu: 6, Minggu: 7 };
     const BULAN_ID = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
     const PRESENSI_META = [
       { code: 'H', icon: '✅', label: 'Hadir' },
@@ -980,6 +1038,7 @@
         },
         mapelList: ['Ilmu Hadis', "Al-Qur'an Hadis", 'Fiqih'],
         customRombels: [],
+        jadwalMengajar: [],
         murid: [],
         absensi: {},
         sumatifCount: 4,
@@ -1264,6 +1323,7 @@
       const set = new Set([
         ...m.customRombels.filter(Boolean),
         ...m.murid.map(s => s.rombel).filter(Boolean),
+        ...(m.jadwalMengajar || []).map(j => j.kelas).filter(Boolean),
         ...Object.keys(m.nilaiByRombelMapel || {}),
         ...Object.keys(m.sumMetaByRombelMapel || {}),
         ...Object.keys(m.jurnalByRombel || {})
@@ -1298,6 +1358,7 @@
       if (!m.customRombels.includes(newClean)) m.customRombels.push(newClean);
 
       m.murid.forEach(s => { if (s.rombel === oldClean) s.rombel = newClean; });
+      (m.jadwalMengajar || []).forEach(j => { if (j.kelas === oldClean) j.kelas = newClean; });
 
       m.nilaiByRombelMapel = m.nilaiByRombelMapel || {};
       if (m.nilaiByRombelMapel[oldClean]) {
@@ -1445,6 +1506,11 @@
         backup: '☁️ Backup & Sinkron', profil: '⚙️ Profil & Tema'
       };
       document.getElementById('hdr-title').textContent = titles[tab] || '🏠 Beranda';
+      if (tab === 'dashboard') {
+        const hariIni = HARI[new Date().getDay()];
+        const jdHari = document.getElementById('jd-hari');
+        if (jdHari && URUTAN_HARI[hariIni]) jdHari.value = hariIni;
+      }
       renderAll();
     }
 
@@ -1474,11 +1540,50 @@
       if (keepValue && options.includes(prev)) selectEl.value = prev;
     }
 
+    function renderJadwal(m) {
+      m.jadwalMengajar = Array.isArray(m.jadwalMengajar) ? m.jadwalMengajar : [];
+      const hariIni = HARI[new Date().getDay()];
+      const badge = document.getElementById('jadwal-today-badge');
+      if (badge) badge.textContent = `Hari ini: ${hariIni}`;
+
+      const list = [...m.jadwalMengajar].sort((a, b) => {
+        const dh = (URUTAN_HARI[a.hari] || 99) - (URUTAN_HARI[b.hari] || 99);
+        if (dh !== 0) return dh;
+        return String(a.jam || '').localeCompare(String(b.jam || ''), 'id', { numeric: true });
+      });
+
+      const tbody = document.getElementById('jadwal-tbody');
+      if (!tbody) return;
+
+      tbody.innerHTML = list.map((item, i) => {
+        const isToday = item.hari === hariIni;
+        return `
+          <tr style="${isToday ? 'background:var(--accent-soft);font-weight:600;' : ''}">
+            <td>${i + 1}</td>
+            <td>${item.hari}${isToday ? ' •' : ''}</td>
+            <td>${item.jam}</td>
+            <td>${item.kelas}</td>
+            <td>${item.mapel}</td>
+            <td><button type="button" class="btn btn-sm" data-del-jadwal="${item.id}">🗑️ Hapus</button></td>
+          </tr>`;
+      }).join('') || '<tr><td colspan="6">Belum ada jadwal mengajar. Tambahkan di form atas.</td></tr>';
+
+      tbody.querySelectorAll('[data-del-jadwal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.delJadwal;
+          m.jadwalMengajar = m.jadwalMengajar.filter(x => x.id !== id);
+          saveState();
+          renderJadwal(m);
+        });
+      });
+    }
+
     function renderAll() {
       const m = getCurrentMadrasah();
       if (!m) return;
       m.mapelList = m.mapelList?.length ? m.mapelList : ['Ilmu Hadis'];
       m.customRombels = Array.isArray(m.customRombels) ? m.customRombels : [];
+      m.jadwalMengajar = Array.isArray(m.jadwalMengajar) ? m.jadwalMengajar : [];
       m.nilaiByRombelMapel = m.nilaiByRombelMapel || {};
       m.sumMetaByRombelMapel = m.sumMetaByRombelMapel || {};
       m.jurnalByRombel = m.jurnalByRombel || {};
@@ -1498,6 +1603,11 @@
       document.getElementById('stat-mapel').textContent = m.mapelList.length;
       const totalJurnal = Object.values(m.jurnalByRombel).reduce((sum, arr) => sum + (arr?.length || 0), 0);
       document.getElementById('stat-jurnal').textContent = totalJurnal;
+
+      // Jadwal mengajar di Beranda
+      const jdMapelSel = document.getElementById('jd-mapel');
+      if (jdMapelSel) fillSelect(jdMapelSel, m.mapelList);
+      renderJadwal(m);
 
       document.getElementById('rombel-datalist').innerHTML = rombels.map(r => `<option value="${r}"></option>`).join('');
 
@@ -1808,6 +1918,7 @@
         },
         mapelList: ['Ilmu Hadis', 'Fiqih'],
         customRombels: [],
+        jadwalMengajar: [],
         murid: [], absensi: {}, sumatifCount: 4, nilaiByRombelMapel: {}, sumMetaByRombelMapel: {}, jurnalByRombel: {}
       });
       selectedLoginId = id; saveState(); e.target.reset(); renderLogin();
@@ -1815,6 +1926,23 @@
 
     document.getElementById('btn-logout').addEventListener('click', () => { state.activeMadrasahId = null; saveState(); syncAuthView(); });
     document.getElementById('btn-switch-madrasah').addEventListener('click', () => { state.activeMadrasahId = null; saveState(); syncAuthView(); });
+
+    document.getElementById('jadwal-form')?.addEventListener('submit', e => {
+      e.preventDefault();
+      const m = getCurrentMadrasah();
+      if (!m) return;
+      m.jadwalMengajar = Array.isArray(m.jadwalMengajar) ? m.jadwalMengajar : [];
+      const hari = document.getElementById('jd-hari').value;
+      const jam = cleanCell(document.getElementById('jd-jam').value);
+      const kelas = cleanCell(document.getElementById('jd-kelas').value);
+      const mapel = document.getElementById('jd-mapel').value;
+      if (!jam || !kelas || !mapel) return;
+      addManualRombel(m, kelas);
+      m.jadwalMengajar.push({ id: 'jd-' + Date.now(), hari, jam, kelas, mapel });
+      saveState();
+      document.getElementById('jd-jam').value = '';
+      renderAll();
+    });
 
     document.getElementById('btn-delete-madrasah').addEventListener('click', () => {
       const m = getCurrentMadrasah();
